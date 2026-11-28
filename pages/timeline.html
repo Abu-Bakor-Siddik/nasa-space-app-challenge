@@ -1,0 +1,1363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Travel through the history of space exploration with NASA images and stories.">
+<meta name="theme-color" content="#100936">
+
+<title>Space Timeline | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+<style>
+:root {
+    --timeline-bg: #100936;
+    --timeline-purple: #26105d;
+    --timeline-pink: #ff63bd;
+    --timeline-yellow: #ffe75c;
+    --timeline-cyan: #61e7ed;
+    --timeline-white: #ffffff;
+    --timeline-muted: #d7d0f1;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--timeline-bg);
+    color: var(--timeline-white);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+.timeline-page {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-stars {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.timeline-star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .7;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .2; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* HERO */
+
+.timeline-hero {
+    position: relative;
+    padding: 100px 20px 75px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 10%, #54258d 0%, transparent 55%),
+        linear-gradient(180deg, #1b0b49, #100936);
+}
+
+.hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 18px;
+    border: 1px solid #ff63bd77;
+    border-radius: 30px;
+    background: #ff63bd15;
+    color: var(--timeline-pink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timeline-hero h1 {
+    margin: 25px 0 15px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 6vw, 68px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.timeline-hero h1 span {
+    color: var(--timeline-yellow);
+    text-shadow: 0 0 25px #ffe75c55;
+}
+
+.timeline-hero p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--timeline-muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.stat-item {
+    min-width: 130px;
+    padding: 16px 22px;
+    border: 1px solid #ffffff20;
+    border-radius: 15px;
+    background: #ffffff0b;
+}
+
+.stat-item strong {
+    display: block;
+    color: var(--timeline-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+}
+
+.stat-item span {
+    color: var(--timeline-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* INTRO */
+
+.timeline-intro {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 55px 20px 25px;
+    text-align: center;
+}
+
+.section-kicker {
+    color: var(--timeline-pink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.timeline-intro h2 {
+    margin: 12px 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(23px, 4vw, 35px);
+}
+
+.timeline-intro p {
+    color: var(--timeline-muted);
+    line-height: 1.8;
+}
+
+/* FILTERS */
+
+.timeline-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 20px;
+}
+
+.filter-btn {
+    padding: 11px 20px;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    background: #ffffff0c;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: var(--timeline-yellow);
+    background: var(--timeline-yellow);
+    color: #28145c;
+    transform: translateY(-2px);
+}
+
+/* API STATUS */
+
+.api-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-height: 35px;
+    padding: 5px 15px 20px;
+    color: var(--timeline-muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.api-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--timeline-yellow);
+    box-shadow: 0 0 10px #ffe75c;
+}
+
+.api-dot.success {
+    background: #65f5a7;
+    box-shadow: 0 0 10px #65f5a7;
+}
+
+.api-dot.error {
+    background: var(--timeline-pink);
+    box-shadow: 0 0 10px var(--timeline-pink);
+}
+
+/* TIMELINE */
+
+.timeline-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 25px 100px;
+    position: relative;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 25px;
+    bottom: 100px;
+    left: 50%;
+    width: 3px;
+    border-radius: 5px;
+    background: linear-gradient(
+        to bottom,
+        var(--timeline-pink),
+        var(--timeline-cyan),
+        var(--timeline-yellow),
+        var(--timeline-pink)
+    );
+    transform: translateX(-50%);
+    opacity: .7;
+}
+
+.timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    margin-bottom: 65px;
+    align-items: center;
+}
+
+.timeline-item:nth-child(even) .timeline-card {
+    grid-column: 2;
+}
+
+.timeline-item:nth-child(even) .timeline-year {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+}
+
+.timeline-item:nth-child(odd) .timeline-card {
+    grid-column: 1;
+}
+
+.timeline-item:nth-child(odd) .timeline-year {
+    grid-column: 2;
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 19px;
+    height: 19px;
+    border: 4px solid var(--timeline-bg);
+    border-radius: 50%;
+    background: var(--timeline-yellow);
+    box-shadow: 0 0 0 4px #ffe75c55, 0 0 20px #ffe75c99;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.timeline-year {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--timeline-cyan);
+    text-shadow: 0 0 20px #61e7ed44;
+}
+
+.timeline-card {
+    overflow: hidden;
+    border: 1px solid #ffffff20;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #29145b, #170c3d);
+    box-shadow: 0 15px 40px #00000025;
+    transition: .35s;
+}
+
+.timeline-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--timeline-pink);
+    box-shadow: 0 15px 35px #ff63bd20;
+}
+
+.timeline-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 50%, #512b85, #100936);
+}
+
+.timeline-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+}
+
+.timeline-card:hover .timeline-image img {
+    transform: scale(1.06);
+}
+
+.image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--timeline-muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.image-placeholder span {
+    font-size: 35px;
+}
+
+.timeline-image img:not([src=""]) + .image-placeholder {
+    display: none;
+}
+
+.image-credit {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #100936d9;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.timeline-content {
+    padding: 22px;
+}
+
+.era-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #ff63bd20;
+    color: var(--timeline-pink);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.timeline-content h3 {
+    margin: 12px 0 9px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.timeline-content p {
+    margin: 0;
+    color: var(--timeline-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.read-story {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    padding: 10px 19px;
+    border: 2px solid var(--timeline-yellow);
+    border-radius: 25px;
+    background: var(--timeline-yellow);
+    color: #28145c;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.read-story:hover {
+    border-color: var(--timeline-pink);
+    background: var(--timeline-pink);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.timeline-item.hidden {
+    display: none;
+}
+
+/* END SECTION */
+
+.timeline-end {
+    max-width: 850px;
+    margin: 0 auto 90px;
+    padding: 40px 25px;
+    border: 1px solid #61e7ed44;
+    border-radius: 25px;
+    background: linear-gradient(130deg, #25105b, #132c58);
+    text-align: center;
+}
+
+.timeline-end h2 {
+    margin: 0 0 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+}
+
+.timeline-end p {
+    color: var(--timeline-muted);
+    line-height: 1.8;
+}
+
+.timeline-end a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 23px;
+    border-radius: 30px;
+    background: var(--timeline-cyan);
+    color: #100936;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.timeline-end a:hover {
+    background: var(--timeline-yellow);
+    transform: translateY(-3px);
+}
+
+/* MODAL */
+
+.story-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #050217eF;
+    backdrop-filter: blur(8px);
+}
+
+.story-modal.show {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    border: 1px solid #ff63bd66;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #30146a, #100936);
+    box-shadow: 0 20px 70px #00000077;
+    animation: modalIn .3s ease;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffff33;
+    border-radius: 50%;
+    background: #ffffff12;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: var(--timeline-pink);
+}
+
+.modal-year {
+    color: var(--timeline-yellow);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.modal-box h2 {
+    margin: 12px 0;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.modal-box p {
+    color: var(--timeline-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.modal-source {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--timeline-cyan);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* LOADING */
+
+.loading-card {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    color: var(--timeline-muted);
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .timeline-hero {
+        padding: 75px 18px 55px;
+    }
+
+    .timeline-section {
+        padding: 20px 17px 70px;
+    }
+
+    .timeline-line {
+        left: 15px;
+        bottom: 80px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        display: block;
+        padding-left: 35px;
+        margin-bottom: 40px;
+    }
+
+    .timeline-dot {
+        top: 25px;
+        left: 15px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .timeline-year,
+    .timeline-item:nth-child(even) .timeline-year,
+    .timeline-item:nth-child(odd) .timeline-year {
+        margin-bottom: 13px;
+        text-align: left;
+        font-size: 28px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-card {
+        grid-column: auto;
+    }
+
+    .timeline-image {
+        height: 190px;
+    }
+
+    .timeline-content {
+        padding: 18px;
+    }
+
+    .modal-box {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-stats {
+        gap: 9px;
+    }
+
+    .stat-item {
+        min-width: 105px;
+        padding: 13px;
+    }
+
+    .filter-btn {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .timeline-content h3 {
+        font-size: 16px;
+    }
+}
+/* FOOTER — EXACT INDEX DESIGN */
+
+.site-footer {
+    background: #090522;
+    padding: 58px 6% 20px;
+    border-top: 1px solid #ffffff16;
+}
+
+.footer-top {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 45px;
+}
+
+.footer-brand {
+    display: inline-block;
+    margin-bottom: 13px;
+}
+
+.footer-brand-col p {
+    max-width: 290px;
+    color: #aaa0c9;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.social-dots {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.social-dots a {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #24134f;
+    color: var(--timeline-yellow);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.footer-made {
+    display: inline-block;
+    margin-top: 17px;
+    color: var(--timeline-pink);
+    font-size: 11px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--timeline-cyan);
+    margin: 5px 0 8px;
+}
+
+.footer-links a {
+    font-size: 12px;
+    color: #bcb3d5;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.footer-links a:hover {
+    color: var(--timeline-yellow);
+    transform: translateX(3px);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: auto;
+    border-top: 1px solid #ffffff18;
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #a39abf;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.footer-bottom b {
+    color: var(--timeline-pink);
+    font-size: 11px;
+}
+
+/* FOOTER RESPONSIVE */
+
+@media (max-width: 700px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        line-height: 1.8;
+    }
+}
+
+@media (max-width: 420px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .footer-links h4 {
+        font-size: 9px;
+    }
+
+    .footer-links a {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="timeline-page">
+
+    <div class="timeline-stars" id="timeline-stars"></div>
+
+    <!-- NAVBAR: Same structure as index -->
+    <header class="site-header">
+        <a class="brand" href="../index.html">
+            <span class="brand-mark">✦</span>
+            SPACE <span>ARCHIVE</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+            aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <nav class="main-nav" id="main-nav">
+            <a href="../index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="stories.html">Stories</a>
+            <a href="games.html">Games</a>
+            <a class="active" href="timeline.html">Timeline</a>
+            <a href="learn.html">Learn</a>
+        </nav>
+
+        <a class="nav-cta" href="explore.html">Start Adventure 🚀</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="timeline-hero">
+        <div class="hero-label">✦ A Journey Through Time ✦</div>
+
+        <h1>THE HISTORY OF <span>SPACE</span></h1>
+
+        <p>
+            From the first satellite orbiting Earth to exploring distant worlds,
+            discover the incredible milestones that changed humanity's place in
+            the universe.
+        </p>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <strong>1957</strong>
+                <span>FIRST SATELLITE</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>1969</strong>
+                <span>MOON LANDING</span>
+            </div>
+
+            <div class="stat-item">
+                <strong>2021+</strong>
+                <span>NEW EXPLORATION</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="timeline-intro">
+        <span class="section-kicker">THE SPACE STORY</span>
+        <h2>Every Mission Made History</h2>
+        <p>
+            Explore the missions, discoveries and spacecraft that brought us
+            closer to understanding the universe. Each image is requested
+            directly from NASA's Image and Video Library.
+        </p>
+    </section>
+
+    <!-- FILTERS -->
+    <div class="timeline-filters">
+        <button class="filter-btn active" data-filter="all">All Missions</button>
+        <button class="filter-btn" data-filter="early">Early Space Age</button>
+        <button class="filter-btn" data-filter="moon">Moon Era</button>
+        <button class="filter-btn" data-filter="robotic">Robotic Exploration</button>
+        <button class="filter-btn" data-filter="modern">Modern Space Age</button>
+    </div>
+
+    <div class="api-status" id="api-status" aria-live="polite">
+        <span class="api-dot" id="api-dot"></span>
+        <span id="api-message">Connecting to NASA Image Library...</span>
+    </div>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+        <div class="timeline-line"></div>
+        <div id="timeline-container"></div>
+    </section>
+
+    <!-- END -->
+    <section class="timeline-end">
+        <span class="section-kicker">THE JOURNEY CONTINUES</span>
+        <h2>Space Exploration Never Stops</h2>
+        <p>
+            Every discovery opens the door to a new question. Follow NASA's
+            missions and keep exploring the universe with SPACE ARCHIVE.
+        </p>
+        <a href="https://www.nasa.gov/missions/" target="_blank" rel="noopener">
+            Explore NASA Missions ↗
+        </a>
+    </section>
+
+    <!-- STORY MODAL -->
+    <div class="story-modal" id="story-modal" role="dialog"
+        aria-modal="true" aria-labelledby="modal-title">
+
+        <div class="modal-box">
+            <button class="modal-close" id="modal-close"
+                aria-label="Close story">×</button>
+
+            <div class="modal-year" id="modal-year"></div>
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+            <a class="modal-source" id="modal-source"
+                href="https://www.nasa.gov/" target="_blank" rel="noopener">
+                Explore NASA source ↗
+            </a>
+        </div>
+    </div>
+
+ <!-- Footer: Exact same as index.html -->
+<footer class="site-footer">
+
+    <div class="footer-top">
+
+        <div class="footer-brand-col">
+            <a class="brand footer-brand" href="../index.html">
+                <span class="brand-mark">✦</span>
+                SPACE <span>ARCHIVE</span>
+            </a>
+
+            <p>
+                A universe of stories waiting to be discovered.
+                Learn, explore and remember the forgotten heroes of space.
+            </p>
+
+            <div class="social-dots">
+                <a href="https://www.nasa.gov/"
+                   target="_blank" rel="noopener">N</a>
+
+                <a href="https://images.nasa.gov/"
+                   target="_blank" rel="noopener">✦</a>
+
+                <a href="sources.html">↗</a>
+            </div>
+
+            <span class="footer-made">Made with curiosity 💜</span>
+        </div>
+
+        <div class="footer-links">
+            <h4>EXPLORE WORLDS</h4>
+            <a href="moon.html">The Moon</a>
+            <a href="mars.html">Mars</a>
+            <a href="deep-space.html">Deep Space</a>
+            <a href="explore.html">All Destinations</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>DISCOVER</h4>
+            <a href="stories.html">Mission Stories</a>
+            <a href="learn.html">Learning Zone</a>
+            <a href="timeline.html">Timeline</a>
+            <a href="games.html">Space Games</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>SPACE ARCHIVE</h4>
+            <a href="ai-guide.html">AI Space Guide</a>
+            <a href="sources.html">Sources & Credits</a>
+            <a href="../index.html#destinations">About the project</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 SPACE ARCHIVE</span>
+        <span>Created for the NASA Space Apps Challenge</span>
+        <b>KEEP LOOKING UP! ✨</b>
+    </div>
+
+</footer>
+
+</div>
+
+<script src="../js/navigation.js" defer></script>
+<script src="../js/animations.js" defer></script>
+
+<script>
+/* =====================================
+   SPACE BACKGROUND STARS
+===================================== */
+
+const starContainer = document.getElementById("timeline-stars");
+
+for (let i = 0; i < 90; i++) {
+    const star = document.createElement("span");
+    star.className = "timeline-star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDuration = (2 + Math.random() * 4) + "s";
+    starContainer.appendChild(star);
+}
+
+/* =====================================
+   TIMELINE DATA
+===================================== */
+
+const missions = [
+    {
+        year: "1957",
+        title: "Sputnik 1 — The First Satellite",
+        category: "early",
+        query: "Sputnik 1 satellite",
+        description:
+            "On October 4, 1957, the Soviet Union launched Sputnik 1, the first artificial satellite to orbit Earth. Its launch marked the beginning of the Space Age and changed the future of science, technology and exploration.",
+        source: "https://www.nasa.gov/history/"
+    },
+    {
+        year: "1961",
+        title: "Yuri Gagarin — First Human in Space",
+        category: "early",
+        query: "Yuri Gagarin Vostok 1",
+        description:
+            "On April 12, 1961, Yuri Gagarin became the first human to travel into space. Aboard Vostok 1, he completed one orbit around Earth and opened a new chapter in human spaceflight.",
+        source: "https://www.nasa.gov/history/"
+    },
+    {
+        year: "1969",
+        title: "Apollo 11 — First Moon Landing",
+        category: "moon",
+        query: "Apollo 11 moon landing astronauts",
+        description:
+            "On July 20, 1969, NASA's Apollo 11 mission landed astronauts Neil Armstrong and Buzz Aldrin on the Moon. Armstrong became the first person to walk on the lunar surface, while Michael Collins orbited above in the command module.",
+        source: "https://www.nasa.gov/mission/apollo-11/"
+    },
+    {
+        year: "1971",
+        title: "Apollo 15 — The Lunar Rover",
+        category: "moon",
+        query: "Apollo 15 lunar rover Moon",
+        description:
+            "Apollo 15 introduced the Lunar Roving Vehicle to the Moon. Astronauts David Scott and James Irwin used the electric-powered rover to travel farther across the lunar surface and collect valuable geological samples.",
+        source: "https://www.nasa.gov/mission/apollo-15/"
+    },
+    {
+        year: "1977",
+        title: "Voyager 1 & 2 — Into Deep Space",
+        category: "robotic",
+        query: "Voyager spacecraft NASA",
+        description:
+            "NASA launched Voyager 2 on August 20, 1977, followed by Voyager 1 on September 5. The spacecraft explored the outer planets and continued into interstellar space. Each carries a Golden Record containing sounds and images representing life on Earth.",
+        source: "https://science.nasa.gov/mission/voyager/"
+    },
+    {
+        year: "1990",
+        title: "Hubble Space Telescope",
+        category: "modern",
+        query: "Hubble Space Telescope NASA",
+        description:
+            "Launched on April 24, 1990, the Hubble Space Telescope began observing the universe from above Earth's atmosphere. Its observations have transformed our understanding of galaxies, stars, nebulae and the expansion of the universe.",
+        source: "https://science.nasa.gov/mission/hubble/"
+    },
+    {
+        year: "1997",
+        title: "Sojourner — First Mars Rover",
+        category: "robotic",
+        query: "Mars Pathfinder Sojourner rover",
+        description:
+            "NASA's Mars Pathfinder mission landed on July 4, 1997. Its tiny Sojourner rover became the first successful wheeled robotic rover to explore the surface of Mars, testing technologies for future planetary missions.",
+        source: "https://science.nasa.gov/mission/mars-pathfinder/"
+    },
+    {
+        year: "2004",
+        title: "Spirit & Opportunity — Mars Exploration",
+        category: "robotic",
+        query: "Mars Exploration Rover Spirit Opportunity",
+        description:
+            "Spirit and Opportunity landed on Mars in January 2004. Designed for 90-day missions, both rovers operated far longer than expected and discovered evidence that liquid water had once existed on the Martian surface.",
+        source: "https://science.nasa.gov/mission/mars-exploration-rovers/"
+    },
+    {
+        year: "2012",
+        title: "Curiosity — A New Mars Explorer",
+        category: "robotic",
+        query: "Mars Curiosity rover NASA",
+        description:
+            "NASA's Curiosity rover landed inside Gale Crater on August 6, 2012. Its mission is to study Mars' climate and geology and investigate whether the planet once had conditions suitable for microbial life.",
+        source: "https://science.nasa.gov/mission/msl-curiosity/"
+    },
+    {
+        year: "2021",
+        title: "Perseverance — Searching for Ancient Life",
+        category: "modern",
+        query: "Mars Perseverance rover Jezero",
+        description:
+            "Perseverance landed on Mars on February 18, 2021. The rover explores Jezero Crater, studies ancient environments and collects rock samples that may eventually be returned to Earth. It also carried the Ingenuity helicopter.",
+        source: "https://science.nasa.gov/mission/mars-2020-perseverance/"
+    },
+    {
+        year: "2022",
+        title: "James Webb Space Telescope",
+        category: "modern",
+        query: "James Webb Space Telescope first images",
+        description:
+            "The James Webb Space Telescope released its first full-colour science images in July 2022. Designed to observe infrared light, Webb studies the earliest galaxies, star formation, planetary systems and the atmospheres of distant worlds.",
+        source: "https://science.nasa.gov/mission/webb/"
+    }
+];
+
+/* =====================================
+   NASA IMAGE API
+   No API key required.
+===================================== */
+
+const NASA_API = "https://images-api.nasa.gov/search";
+
+const timelineContainer = document.getElementById("timeline-container");
+const apiMessage = document.getElementById("api-message");
+const apiDot = document.getElementById("api-dot");
+
+let loadedImages = 0;
+let failedImages = 0;
+
+function setApiStatus(message, status = "") {
+    apiMessage.textContent = message;
+    apiDot.className = "api-dot " + status;
+}
+
+function createTimelineCards() {
+    timelineContainer.innerHTML = "";
+
+    missions.forEach((mission, index) => {
+        const item = document.createElement("article");
+        item.className = "timeline-item";
+        item.dataset.category = mission.category;
+
+        item.innerHTML = `
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-year">${mission.year}</div>
+
+            <div class="timeline-card">
+
+                <div class="timeline-image">
+                    <img
+                        id="nasa-image-${index}"
+                        src=""
+                        alt="${mission.title} - NASA image"
+                        loading="lazy"
+                    >
+
+                    <div class="image-placeholder" id="placeholder-${index}">
+                        <span>✦</span>
+                        <span>Loading NASA image...</span>
+                    </div>
+
+                    <div class="image-credit">NASA IMAGE LIBRARY</div>
+                </div>
+
+                <div class="timeline-content">
+                    <span class="era-tag">${getCategoryName(mission.category)}</span>
+
+                    <h3>${mission.title}</h3>
+
+                    <p>${mission.description.slice(0, 145)}...</p>
+
+                    <button class="read-story" data-index="${index}">
+                        Read Story →
+                    </button>
+                </div>
+
+            </div>
+        `;
+
+        timelineContainer.appendChild(item);
+    });
+}
+
+function getCategoryName(category) {
+    const names = {
+        early: "Early Space Age",
+        moon: "Moon Exploration",
+        robotic: "Robotic Exploration",
+        modern: "Modern Space Age"
+    };
+
+    return names[category] || "Space Exploration";
+}
+
+/* Search NASA's public image collection for each mission */
+
+async function loadNASAImage(mission, index) {
+    const imageElement = document.getElementById(`nasa-image-${index}`);
+    const placeholder = document.getElementById(`placeholder-${index}`);
+
+    try {
+        const url = `${NASA_API}?q=${encodeURIComponent(mission.query)}&media_type=image&page_size=10`;
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("NASA API request failed");
+        }
+
+        const result = await response.json();
+        const items = result.collection?.items || [];
+
+        const suitableItem = items.find(item => {
+            const data = item.data?.[0];
+            const link = item.links?.find(l =>
+                l.rel === "preview" && l.href
+            );
+
+            return data && link && link.href;
+        });
+
+        if (!suitableItem) {
+            throw new Error("No suitable image found");
+        }
+
+        const imageLink = suitableItem.links.find(
+            link => link.rel === "preview"
+        );
+
+        imageElement.onload = () => {
+            placeholder.style.display = "none";
+            loadedImages++;
+            updateApiCount();
+        };
+
+        imageElement.onerror = () => {
+            placeholder.innerHTML = "<span>✦</span><span>NASA image unavailable</span>";
+            failedImages++;
+            updateApiCount();
+        };
+
+        imageElement.src = imageLink.href;
+
+        // Add actual NASA image title as alt text.
+        imageElement.alt = suitableItem.data[0].title || mission.title;
+
+    } catch (error) {
+        console.warn(`NASA image unavailable for ${mission.title}:`, error);
+        placeholder.innerHTML = "<span>✦</span><span>Image unavailable</span>";
+        failedImages++;
+        updateApiCount();
+    }
+}
+
+function updateApiCount() {
+    const finished = loadedImages + failedImages;
+
+    if (finished >= missions.length) {
+        if (loadedImages > 0) {
+            setApiStatus(
+                `${loadedImages} NASA images loaded successfully${failedImages ? ` · ${failedImages} unavailable` : ""}`,
+                "success"
+            );
+        } else {
+            setApiStatus(
+                "NASA images could not be loaded. Please check your internet connection.",
+                "error"
+            );
+        }
+    } else {
+        setApiStatus(
+            `Loading NASA images... ${finished}/${missions.length}`
+        );
+    }
+}
+
+/* =====================================
+   FILTER BUTTONS
+===================================== */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        document.querySelectorAll(".timeline-item").forEach(item => {
+            if (filter === "all" || item.dataset.category === filter) {
+                item.classList.remove("hidden");
+            } else {
+                item.classList.add("hidden");
+            }
+        });
+    });
+});
+
+/* =====================================
+   STORY MODAL
+===================================== */
+
+const modal = document.getElementById("story-modal");
+const modalClose = document.getElementById("modal-close");
+
+function openStory(index) {
+    const mission = missions[index];
+
+    document.getElementById("modal-year").textContent =
+        `MISSION YEAR: ${mission.year}`;
+
+    document.getElementById("modal-title").textContent =
+        mission.title;
+
+    document.getElementById("modal-description").textContent =
+        mission.description;
+
+    document.getElementById("modal-source").href =
+        mission.source;
+
+    modal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeStory() {
+    modal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+timelineContainer.addEventListener("click", event => {
+    const button = event.target.closest(".read-story");
+
+    if (button) {
+        openStory(Number(button.dataset.index));
+    }
+});
+
+modalClose.addEventListener("click", closeStory);
+
+modal.addEventListener("click", event => {
+    if (event.target === modal) {
+        closeStory();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && modal.classList.contains("show")) {
+        closeStory();
+    }
+});
+
+/* =====================================
+   START TIMELINE
+===================================== */
+
+async function initializeTimeline() {
+    createTimelineCards();
+
+    setApiStatus("Connecting to NASA Image Library...");
+
+    // Fetch a NASA image for each timeline mission.
+    await Promise.allSettled(
+        missions.map((mission, index) =>
+            loadNASAImage(mission, index)
+        )
+    );
+
+    if (loadedImages === 0 && failedImages === 0) {
+        setApiStatus("NASA image loading finished.", "error");
+    }
+}
+
+initializeTimeline();
+</script>
+
+</body>
+</html>

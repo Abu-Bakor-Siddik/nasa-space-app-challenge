@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore forgotten NASA spacecraft, Moon missions, Mars rovers and deep space discoveries.">
+  <meta name="theme-color" content="#160b43">
+
+  <title>SPACE ARCHIVE | Abandoned but Not Forgotten</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/enhanced.css">
+</head>
+
+<body>
+
+  <!-- Animated Space Background -->
+  <div class="space-background" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="stars stars-two"></div>
+    <div class="stars stars-three"></div>
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✦</span>
+      SPACE <span>ARCHIVE</span>
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle"
+      aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="main-nav" id="main-nav">
+      <a class="active" href="index.html">Home</a>
+      <a href="pages/explore.html">Explore</a>
+      <a href="pages/stories.html">Stories</a>
+      <a href="pages/games.html">Games</a>
+      <a href="pages/timeline.html">Timeline</a>
+      <a href="pages/learn.html">Learn</a>
+    </nav>
+
+    <a class="nav-cta" href="pages/explore.html">
+      Start Adventure 🚀
+    </a>
+  </header>
+
+  <main>
+
+    <!-- Hero Section / Main Banner -->
+    <section class="hero">
+
+      <div class="planet planet-pink"></div>
+      <div class="planet planet-blue"></div>
+      <div class="planet planet-orange"></div>
+      <div class="planet planet-green"></div>
+
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <span class="sparkle sparkle-a">✦</span>
+      <span class="sparkle sparkle-b">✧</span>
+      <span class="sparkle sparkle-c">✦</span>
+      <span class="shooting-star"></span>
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          <i class="eyebrow-dot"></i>
+          WELCOME, LITTLE SPACE EXPLORER!
+        </span>
+
+        <!-- Only Banner Heading Changed -->
+        <h1>
+          ABANDONED<br>
+          <span>BUT NOT FORGOTTEN</span>
+        </h1>
+
+        <p class="hero-lead">
+          Big adventures. Tiny forgotten heroes.
+        </p>
+
+        <p class="hero-description">
+          Travel through space and discover the amazing stories
+          of forgotten NASA spacecraft, brave Mars rovers
+          and historic Moon missions.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-yellow"
+             href="pages/explore.html">
+            Explore the Universe →
+          </a>
+
+          <a class="text-link" href="pages/stories.html">
+            Discover their stories ↗
+          </a>
+        </div>
+
+        <a class="sa-hero-game" href="pages/robot-memory-quest.html">
+          <b>NEW!</b> 🎮 Play Robot Memory Quest →
+        </a>
+
+        <div class="hero-note">
+          ✧ Real missions. Amazing stories. Endless discoveries!
+        </div>
+
+      </div>
+
+      <!-- Realistic Astronaut -->
+      <div class="astronaut-wrap">
+
+        <div class="astronaut-glow"></div>
+
+        <img
+          class="hero-astronaut"
+          id="hero-astronaut"
+          src="assets/images/astronaut-realistic.png"
+          alt="Astronaut floating in outer space"
+        >
+
+        <div class="astronaut-caption">
+          <i class="caption-ping"></i>
+          SPACE EXPLORER ON BOARD
+        </div>
+
+      </div>
+
+      <div class="hero-bottom-label">
+        MISSION CONTROL <i></i> 01 / 08
+      </div>
+
+      <a class="scroll-cue" href="#destinations">↓</a>
+
+    </section>
+
+
+    <!-- NEW: Space Guides -->
+    <section class="sa-section" id="guides" aria-label="Meet your space guides">
+      <div class="sa-guides">
+        <div class="sa-guides-art" id="sa-guide-art" aria-hidden="true"></div>
+        <div>
+          <div class="sa-bubble" id="sa-guide-bubble" role="button" tabindex="0" aria-live="polite">
+            <span class="sa-name">Captain Mira</span>
+            <span id="sa-guide-text"></span>
+            <span class="sa-next">tap for more ▼</span>
+          </div>
+          <div class="sa-guide-actions">
+            <a class="sa-btn sa-yellow" href="#story-time">📖 Story Time</a>
+            <a class="sa-btn" href="pages/robot-memory-quest.html">🎮 Play the Game</a>
+            <button class="sa-btn sa-ghost" data-sa-read>🔊 Read to me: OFF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Destinations -->
+    <section class="mission-section" id="destinations">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🌎 PICK YOUR DESTINATION</span>
+          <h2>Where Shall We <span>Travel Today?</span></h2>
+          <p>
+            Choose a world and discover the machines
+            that helped humans explore it.
+          </p>
+        </div>
+
+        <a class="see-all" href="pages/explore.html">
+          View all destinations →
+        </a>
+      </div>
+
+      <div class="mission-grid">
+
+        <a class="mission-card card-moon"
+           href="pages/moon.html">
+          <div class="card-top">
+            <span>EARTH'S NEIGHBOR</span>
+            <span>↗</span>
+          </div>
+
+          <div class="world-art moon-art"></div>
+
+          <div class="card-info">
+            <h3>The Moon</h3>
+            <p>
+              Meet Apollo missions, lunar landers
+              and equipment left behind.
+            </p>
+            <span class="card-link">Explore Moon →</span>
+          </div>
+        </a>
+
+        <a class="mission-card card-mars"
+           href="pages/mars.html">
+          <div class="card-top">
+            <span>THE RED PLANET</span>
+            <span>↗</span>
+          </div>
+
+          <div class="world-art mars-art"></div>
+
+          <div class="card-info">
+            <h3>Mars</h3>
+            <p>
+              Discover Sojourner, Spirit, Opportunity
+              and their discoveries.
+            </p>
+            <span class="card-link">Explore Mars →</span>
+          </div>
+        </a>
+
+        <a class="mission-card card-deep"
+           href="pages/deep-space.html">
+          <div class="card-top">
+            <span>BEYOND OUR PLANETS</span>
+            <span>↗</span>
+          </div>
+
+          <div class="world-art deep-art">
+            <span>✦</span>
+          </div>
+
+          <div class="card-info">
+            <h3>Deep Space</h3>
+            <p>
+              Follow Voyager and Pioneer far beyond
+              our home planet.
+            </p>
+            <span class="card-link">Explore Deep Space →</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- Forgotten Heroes -->
+    <section class="story-strip">
+
+      <div class="story-orb">✦</div>
+
+      <div class="story-strip-copy">
+        <span class="section-kicker">
+          🛰️ THEY EXPLORED. THEY DISCOVERED. WE REMEMBER.
+        </span>
+
+        <h2>Meet the <em>Forgotten Heroes</em></h2>
+
+        <p>
+          Some machines stopped working. Some are still travelling.
+          Every one has a story worth telling.
+        </p>
+      </div>
+
+      <a class="button button-light" href="pages/stories.html">
+        Read their stories →
+      </a>
+
+    </section>
+
+
+    <!-- NEW: Story Time (storybook) -->
+    <section class="sa-section sa-center" id="story-time">
+      <span class="sa-kicker">📖 STORY TIME WITH CAPTAIN MIRA</span>
+      <h2 class="sa-title">Space <span>Storybook</span></h2>
+      <p class="sa-sub">Pick a story and turn the pages. Every page has a real space fact from a real NASA mission!</p>
+      <div class="sa-tabs" id="sa-tabs"></div>
+      <div class="sa-book" id="sa-book" tabindex="0" aria-label="Storybook. Use the left and right arrow keys to turn pages.">
+        <div class="sa-page" id="sa-page"></div>
+        <div class="sa-narration" id="sa-narration" aria-live="polite">
+          <p id="sa-narr-text"></p>
+          <div class="sa-fact" id="sa-fact"></div>
+        </div>
+      </div>
+      <div class="sa-controls" style="max-width:980px;margin:16px auto 0">
+        <button class="sa-btn sa-ghost" id="sa-prev">◀ Back</button>
+        <div class="sa-pagedots" id="sa-pagedots"></div>
+        <button class="sa-btn sa-ghost" data-sa-read>🔊 Read to me: OFF</button>
+        <button class="sa-btn" id="sa-next">Next page ▶</button>
+      </div>
+    </section>
+
+
+    <!-- Featured Rover -->
+    <section class="featured-section">
+
+      <div class="featured-copy">
+        <span class="section-kicker">
+          🤖 A LITTLE ROBOT WITH A GIANT STORY
+        </span>
+
+        <h2>Say hello to <span>Sojourner!</span></h2>
+
+        <p>
+          In 1997, Sojourner became the first rover to explore Mars.
+          This tiny robot helped us learn more about the Red Planet
+          and inspired the explorers that followed.
+        </p>
+
+       
+      </div>
+
+      <div class="rover-illustration">
+        <div class="rover-sun"></div>
+        <div class="mars-horizon"></div>
+        <div class="rover-star">✦</div>
+        <div class="rover-antenna"></div>
+
+        <div class="rover-body">
+          <i></i><b></b><span></span>
+        </div>
+
+        <div class="rover-wheel wheel-one"></div>
+        <div class="rover-wheel wheel-two"></div>
+        <div class="rover-wheel wheel-three"></div>
+      </div>
+
+    </section>
+
+
+    <!-- NEW: Robot Memory Quest game -->
+    <section class="sa-section" id="robot-quest">
+      <div class="sa-game">
+        <div>
+          <span class="sa-new">✦ NEW GAME ✦</span>
+          <h2 class="sa-title">Robot <span>Memory Quest</span></h2>
+          <p class="sa-sub">NASA's robots are fast asleep on the Moon, on Mars and in deep space. Fly your rocket, catch their Memory Stars, and wake them up to hear their true stories!</p>
+          <ul class="sa-feats">
+            <li><span>🚀</span>Fly and catch Memory Stars</li>
+            <li><span>💬</span>Robot story scenes</li>
+            <li><span>🧠</span>Quiz to test your memory</li>
+            <li><span>🃏</span>Collect 6 Hero Cards</li>
+            <li><span>🛡️</span>Shields, magnets and combos</li>
+            <li><span>🏆</span>Ranks, rockets and trophies</li>
+          </ul>
+          <a class="sa-btn sa-yellow" href="pages/robot-memory-quest.html">▶ Play Now</a>
+        </div>
+        <div class="sa-screen" aria-hidden="true">
+          <div class="sa-hud"><span>SCORE <b>2,400</b></span><span>⭐⭐⭐⭐☆☆</span></div>
+          <span class="sa-st" style="left:48%;top:24%">★</span>
+          <span class="sa-st" style="left:62%;top:52%;animation-delay:-2s">★</span>
+          <span class="sa-rocket">🚀</span>
+          <span class="sa-combo">COMBO x3</span>
+          <div class="sa-ground"></div>
+          <div class="sa-bot" id="sa-screen-bot"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- NEW: Robot Match mini-game -->
+    <section class="sa-section" id="robot-match">
+      <span class="sa-kicker">🃏 QUICK GAME</span>
+      <h2 class="sa-title">Robot <span>Match</span></h2>
+      <p class="sa-sub">Flip the cards and find the matching robots. Each match teaches you a real space fact!</p>
+      <div class="sa-match-wrap">
+        <div class="sa-board" id="sa-board"></div>
+        <aside class="sa-side">
+          <div class="sa-stats">
+            <div><b id="sa-moves">0</b>Moves</div>
+            <div><b id="sa-pairs">0/6</b>Pairs</div>
+            <div><b id="sa-time">0s</b>Time</div>
+          </div>
+          <div class="sa-factbox" id="sa-factbox" aria-live="polite"></div>
+          <div class="sa-win" id="sa-win"></div>
+          <button class="sa-btn sa-blue" id="sa-restart" style="width:100%;justify-content:center">↻ New Game</button>
+        </aside>
+      </div>
+      <div class="sa-dyk">
+        <span class="sa-bulb" aria-hidden="true">💡</span>
+        <div>
+          <h3>Did You Know?</h3>
+          <p id="sa-dyk-text" aria-live="polite"></p>
+        </div>
+        <button class="sa-btn sa-ghost" id="sa-dyk-btn">Another fact ✦</button>
+      </div>
+    </section>
+
+
+    <!-- NASA Gallery -->
+    <section class="nasa-section" id="gallery">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🔭 DIRECT FROM NASA</span>
+          <h2>Window to <span>Outer Space</span></h2>
+          <p>
+            Real photographs from NASA's public image collection.
+          </p>
+        </div>
+
+        <span class="gallery-source">NASA IMAGE LIBRARY</span>
+      </div>
+
+      <div class="nasa-gallery" id="nasa-gallery"
+           aria-live="polite">
+
+        <div class="gallery-loading">
+          <div class="loading-orbit">🪐</div>
+          <p>Loading space photographs...</p>
+        </div>
+
+      </div>
+
+      <p class="gallery-credit">
+        Images retrieved from NASA's Image and Video Library.
+      </p>
+
+    </section>
+
+
+    <!-- Learning Zone -->
+    <section class="learning-section">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">🧠 LEARN SOMETHING NEW</span>
+          <h2>Your Space <span>Learning Zone</span></h2>
+          <p>
+            Big discoveries become easy when we learn one little thing at a time.
+          </p>
+        </div>
+      </div>
+
+      <div class="learning-grid">
+
+        <a href="pages/learn.html"
+           class="learning-card learn-card">
+          <span class="learning-icon">📚</span>
+          <h3>Learn Space Facts</h3>
+          <p>
+            Understand space equipment and science in simple words.
+          </p>
+          <span class="learning-link">Start Learning →</span>
+        </a>
+
+        <a href="pages/timeline.html"
+           class="learning-card timeline-card">
+          <span class="learning-icon">⏳</span>
+          <h3>Mission Timeline</h3>
+          <p>
+            Travel through the history of space exploration.
+          </p>
+          <span class="learning-link">Travel Through Time →</span>
+        </a>
+
+        <a href="pages/games.html"
+           class="learning-card games-card">
+          <span class="learning-icon">🎮</span>
+          <h3>Play & Discover</h3>
+          <p>
+            Try fun space challenges and test your knowledge.
+          </p>
+          <span class="learning-link">Play Games →</span>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- Space Buddy -->
+    <section class="buddy-section">
+
+      <div class="buddy-content">
+        <span class="buddy-tag">
+          🤖 YOUR FRIENDLY SPACE HELPER
+        </span>
+
+        <h2>
+          Have a Space Question?
+          <span>Ask Space Buddy!</span>
+        </h2>
+
+        <p>
+          Why is Mars red? What happens to old spacecraft?
+          How do rovers explore other planets?
+          Visit our learning guide and discover the answers.
+        </p>
+
+        <a class="button button-yellow"
+           href="pages/ai-guide.html">
+          Meet Space Buddy 💬
+        </a>
+      </div>
+
+      <div class="buddy-decoration">
+        <div class="buddy-orbit"></div>
+        <div class="buddy-robot">🤖</div>
+        <span class="buddy-sparkle sparkle-one">✦</span>
+        <span class="buddy-sparkle sparkle-two">✧</span>
+      </div>
+
+    </section>
+
+
+    <!-- About -->
+    <section class="about-section">
+
+      <div class="about-content">
+        <span class="section-kicker">💜 OUR MISSION</span>
+
+        <h2>
+          Forgotten Machines.
+          <span>Unforgettable Discoveries.</span>
+        </h2>
+
+        <p>
+          SPACE ARCHIVE brings the stories of NASA's Moon,
+          Mars and deep-space equipment to young explorers.
+          These machines helped us understand other worlds.
+          Even when their missions ended, their discoveries
+          became part of human history.
+          Let's remember the forgotten heroes of space!
+        </p>
+
+        <a class="button button-light"
+           href="pages/sources.html">
+          Explore our sources →
+        </a>
+      </div>
+
+      <div class="about-sticker">
+        KEEP<br>LOOKING<br><b>UP!</b> ✨
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- Footer -->
+  <footer class="site-footer">
+
+    <div class="footer-top">
+
+      <div class="footer-brand-col">
+        <a class="brand footer-brand" href="index.html">
+          <span class="brand-mark">✦</span>
+          SPACE <span>ARCHIVE</span>
+        </a>
+
+        <p>
+          A universe of stories waiting to be discovered.
+          Learn, explore and remember the forgotten heroes of space.
+        </p>
+
+        <div class="social-dots">
+          <a href="https://www.nasa.gov/"
+             target="_blank" rel="noopener">N</a>
+          <a href="https://images.nasa.gov/"
+             target="_blank" rel="noopener">✦</a>
+          <a href="pages/sources.html">↗</a>
+        </div>
+
+        <span class="footer-made">Made with curiosity 💜</span>
+      </div>
+
+      <div class="footer-links">
+        <h4>EXPLORE WORLDS</h4>
+        <a href="pages/moon.html">The Moon</a>
+        <a href="pages/mars.html">Mars</a>
+        <a href="pages/deep-space.html">Deep Space</a>
+        <a href="pages/explore.html">All Destinations</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>DISCOVER</h4>
+        <a href="pages/stories.html">Mission Stories</a>
+        <a href="pages/learn.html">Learning Zone</a>
+        <a href="pages/timeline.html">Timeline</a>
+        <a href="pages/games.html">Space Games</a>
+        <a href="pages/robot-memory-quest.html">Robot Memory Quest</a>
+        <a href="#story-time">Story Time</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>SPACE ARCHIVE</h4>
+        <a href="pages/ai-guide.html">AI Space Guide</a>
+        <a href="pages/sources.html">Sources & Credits</a>
+        <a href="#destinations">About the project</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SPACE ARCHIVE</span>
+      <span>Created for the NASA Space Apps Challenge</span>
+      <b>KEEP LOOKING UP! ✨</b>
+    </div>
+
+  </footer>
+
+
+  <!-- Floating Space Buddy -->
+  <a class="floating-guide"
+     href="pages/ai-guide.html"
+     aria-label="Open Space Buddy">
+    💬 <span>Ask Space Buddy</span>
+  </a>
+
+
+  <!-- JavaScript -->
+  <script src="js/navigation.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/nasa-api.js" defer></script>
+  <script src="js/enhanced.js" defer></script>
+
+</body>
+</html>

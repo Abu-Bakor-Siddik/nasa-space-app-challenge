@@ -1,0 +1,1053 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the official sources, NASA references and credits behind SPACE ARCHIVE.">
+<meta name="theme-color" content="#160b43">
+
+<title>Sources & Credits | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --yellow:#ffe66d;
+  --pink:#ff77bd;
+  --cyan:#69e8f1;
+  --display:'Orbitron',sans-serif;
+  --body:'Nunito',sans-serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:var(--body);
+  background:#10072f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+a { text-decoration:none; color:inherit; }
+
+.space-background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:#10072f;
+}
+
+.stars {
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 80px 90px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 160px 40px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 240px 130px,#fff 98%,transparent);
+  background-size:280px 180px;
+  animation:drift 60s linear infinite;
+}
+
+.stars-two {
+  opacity:.35;
+  transform:scale(1.5);
+  animation-duration:90s;
+}
+
+.nebula {
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.13;
+}
+
+.nebula-one {
+  background:#a52bff;
+  top:5%;
+  left:-200px;
+}
+
+.nebula-two {
+  background:#ed329c;
+  right:-200px;
+  top:55%;
+}
+
+@keyframes drift {
+  to { background-position:280px 180px; }
+}
+
+/* HEADER */
+
+.site-header {
+  min-height:78px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#10072f;
+  border-bottom:1px solid #ffffff18;
+  position:relative;
+  z-index:20;
+}
+
+.brand {
+  font-family:var(--display);
+  font-size:17px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.brand > span:last-child { color:var(--pink); }
+
+.brand-mark {
+  color:var(--yellow);
+  margin-right:5px;
+}
+
+.main-nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.main-nav a {
+  color:#d0c7e8;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color:var(--yellow);
+}
+
+.nav-cta {
+  background:var(--yellow);
+  color:#29145c;
+  padding:12px 19px;
+  border-radius:25px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.page-hero {
+  max-width:1400px;
+  min-height:370px;
+  margin:auto;
+  padding:85px 8%;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 40%,#6422a0 0,transparent 40%),
+    linear-gradient(120deg,#16083f,#32106b,#55166f);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:720px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:900;
+}
+
+.page-hero h1 {
+  font-family:var(--display);
+  font-size:clamp(35px,6vw,65px);
+  line-height:1.2;
+  margin:22px 0;
+}
+
+.page-hero h1 span { color:var(--yellow); }
+
+.page-hero p {
+  color:#d5cbea;
+  max-width:580px;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.hero-decoration {
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:145px;
+  color:#ffffff20;
+  animation:float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform:translateY(-65% ) rotate(12deg); }
+}
+
+/* MAIN */
+
+.container {
+  max-width:1150px;
+  padding:0 5%;
+  margin:75px auto;
+}
+
+.section-heading {
+  margin-bottom:30px;
+}
+
+.kicker {
+  color:var(--cyan);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.section-heading h2 {
+  font-size:clamp(27px,4vw,39px);
+  margin:12px 0;
+  font-weight:900;
+}
+
+.section-heading h2 span { color:var(--pink); }
+
+.section-heading p {
+  color:#bdb2da;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* SOURCE CARDS */
+
+.source-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.source-card {
+  padding:27px;
+  border:1px solid #ffffff18;
+  background:linear-gradient(140deg,#21114e,#2c155d);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.source-card:hover {
+  transform:translateY(-6px);
+  border-color:var(--pink);
+  box-shadow:0 15px 35px #05021b55;
+}
+
+.source-icon {
+  width:52px;
+  height:52px;
+  display:grid;
+  place-items:center;
+  background:#ffffff12;
+  border-radius:15px;
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.source-card h3 {
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.source-card p {
+  color:#c1b7db;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.source-link {
+  display:inline-block;
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:900;
+}
+
+.source-link:hover { color:var(--cyan); }
+
+/* API SECTION */
+
+.api-box {
+  background:linear-gradient(110deg,#32106d,#72218b);
+  border-radius:25px;
+  padding:35px;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:25px;
+  align-items:center;
+  overflow:hidden;
+}
+
+.api-box h2 {
+  font-size:27px;
+  margin:12px 0;
+}
+
+.api-box p {
+  color:#e1d5f0;
+  font-size:13px;
+  line-height:1.9;
+  max-width:700px;
+}
+
+.api-icon {
+  font-size:85px;
+  color:var(--yellow);
+}
+
+.button {
+  display:inline-block;
+  margin-top:20px;
+  padding:13px 22px;
+  border-radius:25px;
+  background:var(--yellow);
+  color:#29145c;
+  font-size:11px;
+  font-weight:900;
+  transition:.3s;
+}
+
+.button:hover { transform:translateY(-4px); }
+
+/* CONTENT NOTES */
+
+.note-list {
+  display:grid;
+  gap:15px;
+}
+
+.note {
+  display:flex;
+  align-items:flex-start;
+  gap:17px;
+  background:#21114e;
+  padding:22px;
+  border-radius:17px;
+  border:1px solid #ffffff12;
+}
+
+.note-number {
+  width:35px;
+  height:35px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#7d35b0;
+  color:var(--yellow);
+  font-family:var(--display);
+  font-size:12px;
+  font-weight:900;
+}
+
+.note h3 {
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.note p {
+  font-size:12px;
+  color:#bdb2da;
+  line-height:1.8;
+}
+
+/* DISCLAIMER */
+
+.disclaimer {
+  padding:30px;
+  border-radius:20px;
+  border:1px solid #ffcf6c44;
+  background:#ffcf6c0d;
+}
+
+.disclaimer h3 {
+  color:var(--yellow);
+  margin-bottom:12px;
+  font-size:18px;
+}
+
+.disclaimer p {
+  color:#c8bedf;
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background:#090522;
+  padding:58px 6% 20px;
+  border-top:1px solid #ffffff16;
+}
+
+.footer-top {
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:45px;
+}
+
+.footer-brand {
+  display:inline-block;
+  margin-bottom:13px;
+}
+
+.footer-brand-col p {
+  max-width:290px;
+  color:#aaa0c9;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.social-dots {
+  display:flex;
+  gap:9px;
+  margin-top:20px;
+}
+
+.social-dots a {
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#24134f;
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:900;
+}
+
+.footer-made {
+  display:inline-block;
+  margin-top:17px;
+  color:var(--pink);
+  font-size:11px;
+}
+
+.footer-links {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.footer-links h4 {
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--cyan);
+  margin:5px 0 8px;
+}
+
+.footer-links a {
+  font-size:12px;
+  color:#bcb3d5;
+  transition:.2s;
+}
+
+.footer-links a:hover {
+  color:var(--yellow);
+  transform:translateX(3px);
+}
+
+.footer-bottom {
+  max-width:1200px;
+  margin:auto;
+  border-top:1px solid #ffffff18;
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#a39abf;
+  font-family:var(--display);
+  font-size:8px;
+  letter-spacing:1.3px;
+}
+
+.footer-bottom b {
+  color:var(--pink);
+  font-size:11px;
+}
+
+@media(max-width:900px) {
+  .main-nav {
+    gap:13px;
+  }
+
+  .main-nav a { font-size:10px; }
+
+  .footer-top {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .site-header {
+    min-height:70px;
+    padding:0 5%;
+  }
+
+  .menu-toggle { display:block; }
+
+  .main-nav {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#10072f;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    border-top:1px solid #ffffff18;
+  }
+
+  .main-nav.show { display:flex; }
+
+  .main-nav a {
+    padding:13px;
+    font-size:13px;
+  }
+
+  .nav-cta { display:none; }
+
+  .page-hero {
+    min-height:340px;
+    padding:70px 7%;
+  }
+
+  .hero-decoration {
+    right:5%;
+    top:75%;
+    font-size:85px;
+  }
+
+  .source-grid { grid-template-columns:1fr; }
+
+  .api-box {
+    grid-template-columns:1fr;
+    padding:27px;
+  }
+
+  .api-icon { display:none; }
+
+  .footer-top { grid-template-columns:1fr 1fr; }
+
+  .footer-bottom {
+    flex-direction:column;
+    line-height:1.8;
+  }
+}
+
+@media(max-width:400px) {
+  .footer-top { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="space-background" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="stars stars-two"></div>
+  <div class="nebula nebula-one"></div>
+  <div class="nebula nebula-two"></div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">Start Adventure 🚀</a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="page-hero">
+
+  <div class="hero-content">
+    <span class="eyebrow">✦ TRUSTED KNOWLEDGE · REAL DISCOVERIES</span>
+
+    <h1>Sources & <span>Credits</span></h1>
+
+    <p>
+      Every great space story begins with a discovery.
+      Explore the official sources, NASA resources and references
+      that help make SPACE ARCHIVE a universe of reliable information.
+    </p>
+  </div>
+
+  <div class="hero-decoration">✧</div>
+
+</section>
+
+
+<!-- OFFICIAL SOURCES -->
+<section class="container">
+
+  <div class="section-heading">
+    <span class="kicker">🔭 EXPLORE THE ORIGINAL SOURCES</span>
+    <h2>Official Space <span>Resources</span></h2>
+    <p>
+      Learn directly from the organizations and archives
+      that document humanity's journey into space.
+    </p>
+  </div>
+
+  <div class="source-grid">
+
+    <article class="source-card">
+      <div class="source-icon">🚀</div>
+      <h3>NASA Official Website</h3>
+      <p>
+        NASA's official website provides mission updates,
+        scientific discoveries, educational resources and
+        historical information about space exploration.
+      </p>
+      <a class="source-link" href="https://www.nasa.gov/"
+        target="_blank" rel="noopener noreferrer">
+        Visit NASA Website ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🖼️</div>
+      <h3>NASA Image and Video Library</h3>
+      <p>
+        Explore authentic photographs, videos and visual
+        materials from NASA missions, spacecraft, planets
+        and deep-space discoveries.
+      </p>
+      <a class="source-link" href="https://images.nasa.gov/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Image Library ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🌙</div>
+      <h3>NASA Moon to Mars</h3>
+      <p>
+        Discover lunar exploration, Apollo history,
+        Artemis missions and NASA's plans for future
+        human exploration of the Moon and Mars.
+      </p>
+      <a class="source-link" href="https://www.nasa.gov/moon-to-mars/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Moon to Mars ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🔴</div>
+      <h3>NASA Mars Exploration</h3>
+      <p>
+        Learn about Mars rovers, landers, orbiters and
+        scientific discoveries from missions exploring
+        the Red Planet.
+      </p>
+      <a class="source-link" href="https://science.nasa.gov/mars/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Mars ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🪐</div>
+      <h3>NASA Solar System Exploration</h3>
+      <p>
+        Find information about planets, moons, asteroids,
+        comets and robotic spacecraft exploring our
+        Solar System.
+      </p>
+      <a class="source-link" href="https://science.nasa.gov/solar-system/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Solar System ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">📡</div>
+      <h3>NASA Jet Propulsion Laboratory</h3>
+      <p>
+        Discover the engineering, science and history
+        behind robotic spacecraft, planetary exploration
+        and deep-space missions.
+      </p>
+      <a class="source-link" href="https://www.jpl.nasa.gov/"
+        target="_blank" rel="noopener noreferrer">
+        Visit NASA JPL ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🌌</div>
+      <h3>NASA Voyager Mission</h3>
+      <p>
+        Learn about Voyager 1 and Voyager 2, their
+        historic journeys and their exploration
+        of interstellar space.
+      </p>
+      <a class="source-link" href="https://science.nasa.gov/mission/voyager/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Voyager ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🏛️</div>
+      <h3>NASA History Office</h3>
+      <p>
+        Research the history of NASA, important space
+        missions, astronauts and the development
+        of space technology.
+      </p>
+      <a class="source-link" href="https://history.nasa.gov/"
+        target="_blank" rel="noopener noreferrer">
+        Visit NASA History ↗
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- NASA API -->
+<section class="container">
+
+  <div class="api-box">
+
+    <div>
+      <span class="kicker">💻 POWERED BY NASA DATA</span>
+
+      <h2>NASA API Integration</h2>
+
+      <p>
+        SPACE ARCHIVE uses NASA's publicly available data
+        and image resources to make space exploration more
+        interactive. NASA's Image and Video Library API can
+        provide photographs and information about real
+        space missions.
+      </p>
+
+      <a class="button"
+        href="https://images.nasa.gov/docs/images.nasa.gov_api_docs.pdf"
+        target="_blank" rel="noopener noreferrer">
+        Read API Documentation ↗
+      </a>
+    </div>
+
+    <div class="api-icon">⌘</div>
+
+  </div>
+
+</section>
+
+
+<!-- MISSION REFERENCES -->
+<section class="container">
+
+  <div class="section-heading">
+    <span class="kicker">🛰️ MISSION RESEARCH</span>
+    <h2>Our Featured <span>Mission References</span></h2>
+    <p>
+      Explore the original mission resources behind
+      some of the forgotten heroes featured in this project.
+    </p>
+  </div>
+
+  <div class="source-grid">
+
+    <article class="source-card">
+      <div class="source-icon">🌙</div>
+      <h3>Apollo Missions</h3>
+      <p>
+        Historical records of the Apollo program,
+        lunar landings and equipment left on the Moon.
+      </p>
+      <a class="source-link"
+        href="https://www.nasa.gov/the-apollo-program/"
+        target="_blank" rel="noopener noreferrer">
+        Read Apollo History ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🤖</div>
+      <h3>Mars Pathfinder & Sojourner</h3>
+      <p>
+        Discover the first successful Mars rover mission
+        and Sojourner's historic exploration of the
+        Martian surface in 1997.
+      </p>
+      <a class="source-link"
+        href="https://science.nasa.gov/mission/mars-pathfinder/"
+        target="_blank" rel="noopener noreferrer">
+        Read Mission Details ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🔴</div>
+      <h3>Spirit & Opportunity</h3>
+      <p>
+        Learn about the twin Mars Exploration Rovers
+        and their discoveries on the Red Planet.
+      </p>
+      <a class="source-link"
+        href="https://science.nasa.gov/mission/mer/"
+        target="_blank" rel="noopener noreferrer">
+        Read Rover History ↗
+      </a>
+    </article>
+
+    <article class="source-card">
+      <div class="source-icon">🌠</div>
+      <h3>Pioneer Missions</h3>
+      <p>
+        Explore the Pioneer spacecraft and their
+        pioneering journeys through the Solar System.
+      </p>
+      <a class="source-link"
+        href="https://science.nasa.gov/mission/pioneer-10/"
+        target="_blank" rel="noopener noreferrer">
+        Explore Pioneer 10 ↗
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- INFORMATION POLICY -->
+<section class="container">
+
+  <div class="section-heading">
+    <span class="kicker">📖 OUR RESEARCH APPROACH</span>
+    <h2>How We Use <span>Our Sources</span></h2>
+  </div>
+
+  <div class="note-list">
+
+    <article class="note">
+      <div class="note-number">01</div>
+      <div>
+        <h3>Official Information</h3>
+        <p>
+          We use NASA websites and mission archives
+          as primary references whenever possible.
+        </p>
+      </div>
+    </article>
+
+    <article class="note">
+      <div class="note-number">02</div>
+      <div>
+        <h3>Educational Content</h3>
+        <p>
+          Scientific information is presented in
+          simple language to help young explorers
+          understand complex space missions.
+        </p>
+      </div>
+    </article>
+
+    <article class="note">
+      <div class="note-number">03</div>
+      <div>
+        <h3>Images and Media</h3>
+        <p>
+          Images and videos are linked to their
+          original NASA resources whenever possible.
+          Individual media items may have separate
+          usage conditions.
+        </p>
+      </div>
+    </article>
+
+    <article class="note">
+      <div class="note-number">04</div>
+      <div>
+        <h3>Accuracy and Updates</h3>
+        <p>
+          Mission information is based on available
+          public references. Some historical records
+          and mission statuses may change as new
+          information becomes available.
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- DISCLAIMER -->
+<section class="container">
+
+  <div class="disclaimer">
+    <h3>Important Note</h3>
+    <p>
+      SPACE ARCHIVE is an independent educational project
+      created for the NASA Space Apps Challenge.
+      It is not an official NASA website and is not
+      affiliated with, endorsed by or sponsored by NASA.
+      NASA names, mission information and media remain
+      subject to their respective ownership and usage
+      policies. Please check the original source for
+      individual image and media credits.
+    </p>
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten heroes of space.
+      </p>
+
+      <div class="social-dots">
+        <a href="https://www.nasa.gov/"
+          target="_blank" rel="noopener">N</a>
+        <a href="https://images.nasa.gov/"
+          target="_blank" rel="noopener">✦</a>
+        <a href="sources.html">↗</a>
+      </div>
+
+      <span class="footer-made">Made with curiosity 💜</span>
+
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE WORLDS</h4>
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>DISCOVER</h4>
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>SPACE ARCHIVE</h4>
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACE ARCHIVE</span>
+    <span>Created for the NASA Space Apps Challenge</span>
+    <b>KEEP LOOKING UP! ✨</b>
+  </div>
+
+</footer>
+
+<script>
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("show");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".main-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.textContent = "☰";
+  });
+});
+</script>
+
+</body>
+</html>

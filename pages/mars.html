@@ -1,0 +1,2588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Meet the forgotten NASA Mars rovers through fun stories, videos and interactive learning.">
+<meta name="theme-color" content="#160b43">
+
+<title>Mars Museum | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+<style>
+:root {
+  --moon-purple: #160b43;
+  --moon-pink: #ff72b6;
+  --moon-yellow: #ffe66d;
+  --moon-blue: #70dcff;
+  --moon-text: #e8e2ff;
+  --mars-red: #ff806d;
+}
+
+body {
+  background: #0b0625;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.mars-space {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(95,60,180,.25), transparent 32%),
+    radial-gradient(circle at 85% 60%, rgba(255,100,80,.13), transparent 35%),
+    #0b0625;
+}
+
+.mars-stars,
+.mars-stars::before,
+.mars-stars::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, white, transparent),
+    radial-gradient(2px 2px at 150px 180px, #ffe66d, transparent),
+    radial-gradient(2px 2px at 280px 100px, white, transparent),
+    radial-gradient(2px 2px at 400px 250px, #70dcff, transparent),
+    radial-gradient(2px 2px at 550px 80px, white, transparent);
+  background-size: 600px 350px;
+  animation: marsTwinkle 5s ease-in-out infinite alternate;
+}
+
+.mars-stars::before {
+  transform: translateY(150px);
+  animation-delay: 1s;
+}
+
+.mars-stars::after {
+  transform: translateY(300px);
+  animation-delay: 2s;
+}
+
+@keyframes marsTwinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+/* HERO */
+
+.mars-hero {
+  min-height: 500px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(255,128,109,.16), transparent 30%),
+    linear-gradient(135deg, rgba(48,27,105,.8), rgba(12,7,43,.4));
+}
+
+.mars-hero-copy {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.mars-kicker,
+.mars-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--moon-yellow);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.mars-kicker {
+  border: 1px solid rgba(255,230,109,.4);
+  background: rgba(255,230,109,.1);
+  border-radius: 30px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+}
+
+.mars-hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(35px, 5vw, 64px);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+.mars-hero h1 span {
+  color: var(--moon-yellow);
+}
+
+.mars-hero-copy > p {
+  max-width: 570px;
+  color: var(--moon-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.mars-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.mars-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: var(--moon-yellow);
+  color: #160b43;
+  font-weight: 900;
+  transition: .3s;
+}
+
+.mars-button:hover {
+  transform: translateY(-4px);
+  background: var(--moon-pink);
+}
+
+.mars-button-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+}
+
+.mars-button-outline:hover {
+  background: rgba(255,255,255,.12);
+}
+
+/* MARS ART */
+
+.mars-hero-art {
+  width: 440px;
+  height: 400px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.big-mars {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 25%, #ffbd8c, #d65d43 48%, #82352f 85%);
+  box-shadow:
+    0 0 45px rgba(255,128,109,.3),
+    0 0 110px rgba(255,100,80,.2);
+  animation: marsFloat 6s ease-in-out infinite;
+}
+
+.big-mars::before,
+.big-mars::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(100,35,35,.25);
+}
+
+.big-mars::before {
+  width: 65px;
+  height: 65px;
+  top: 65px;
+  left: 70px;
+  box-shadow:
+    105px 85px 0 -15px rgba(100,35,35,.25),
+    30px 150px 0 -12px rgba(100,35,35,.25);
+}
+
+.big-mars::after {
+  width: 40px;
+  height: 40px;
+  top: 180px;
+  left: 205px;
+  box-shadow: -125px -100px 0 -12px rgba(100,35,35,.25);
+}
+
+.mars-astronaut {
+  position: absolute;
+  font-size: 85px;
+  right: 0;
+  bottom: 15px;
+  animation: astronautFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(112,220,255,.35));
+  z-index: 2;
+}
+
+.mars-orbit {
+  position: absolute;
+  width: 420px;
+  height: 150px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.mars-spark {
+  position: absolute;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.mars-spark.one { top: 20px; left: 20px; }
+.mars-spark.two { right: 5px; top: 60px; animation-delay: .8s; }
+.mars-spark.three { bottom: 20px; left: 50px; animation-delay: 1.2s; }
+
+@keyframes marsFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes astronautFloat {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .3; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* INTRO */
+
+.mars-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 25px 35px;
+  text-align: center;
+}
+
+.mars-intro h2,
+.mars-section-title h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 3vw, 35px);
+  margin: 13px 0;
+}
+
+.mars-intro h2 span,
+.mars-section-title h2 span {
+  color: var(--moon-yellow);
+}
+
+.mars-intro p {
+  color: var(--moon-text);
+  line-height: 1.9;
+}
+
+/* STATS */
+
+.mars-stat-strip {
+  max-width: 1000px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.mars-stat {
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+}
+
+.mars-stat strong {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--moon-yellow);
+  margin-bottom: 7px;
+}
+
+.mars-stat span {
+  color: var(--moon-text);
+  font-size: 13px;
+}
+
+/* SECTION HEADING */
+
+.mars-section-title {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 35px;
+  padding: 0 20px;
+}
+
+.mars-section-title p {
+  color: var(--moon-text);
+  line-height: 1.8;
+}
+
+/* MACHINE CARDS */
+
+.mars-machines {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 25px 70px;
+}
+
+.mars-machine {
+  margin-bottom: 38px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(47,32,94,.8), rgba(18,12,52,.92));
+  box-shadow: 0 15px 35px rgba(0,0,0,.18);
+}
+
+.machine-main {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: stretch;
+}
+
+.machine-photo-wrap {
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  background: #20164c;
+}
+
+.machine-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.mars-machine:hover .machine-photo {
+  transform: scale(1.04);
+}
+
+.machine-photo-tag {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(11,6,37,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 8px 13px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.machine-copy {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.machine-index {
+  color: var(--moon-pink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.machine-copy h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(22px, 3vw, 29px);
+  margin: 13px 0;
+  line-height: 1.35;
+}
+
+.machine-copy p {
+  color: var(--moon-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.machine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.machine-meta span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(112,220,255,.1);
+  border: 1px solid rgba(112,220,255,.2);
+  color: var(--moon-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.story-toggle {
+  align-self: flex-start;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: #1a0b3b;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.story-toggle:hover {
+  background: var(--moon-yellow);
+  transform: translateY(-3px);
+}
+
+/* STORY */
+
+.machine-story {
+  display: none;
+  padding: 32px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  background: rgba(8,5,30,.45);
+}
+
+.machine-story.open {
+  display: block;
+  animation: storyReveal .4s ease;
+}
+
+@keyframes storyReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story-intro {
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: rgba(255,114,182,.09);
+  border-left: 4px solid var(--moon-pink);
+}
+
+.story-intro strong {
+  display: block;
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.story-intro p,
+.story-block p {
+  color: var(--moon-text);
+  line-height: 1.95;
+  font-size: 14px;
+}
+
+.story-block {
+  margin: 25px 0;
+}
+
+.story-block h4 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-blue);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.story-block p + p {
+  margin-top: 12px;
+}
+
+.story-highlight {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 13px;
+  background: rgba(255,230,109,.09);
+  border: 1px solid rgba(255,230,109,.2);
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.story-highlight strong {
+  color: var(--moon-yellow);
+}
+
+.story-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.story-fact {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(112,220,255,.08);
+  border: 1px solid rgba(112,220,255,.16);
+}
+
+.story-fact span {
+  display: block;
+  font-size: 11px;
+  color: var(--moon-blue);
+  font-weight: 900;
+  margin-bottom: 7px;
+  letter-spacing: 1px;
+}
+
+.story-fact strong {
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* VIDEO */
+
+.machine-video {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px dashed rgba(255,255,255,.2);
+}
+
+.machine-video h4 {
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.machine-video p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+  border-radius: 15px;
+  background: #050313;
+}
+
+.video-caption {
+  margin-top: 9px;
+  color: #bcb4e5;
+  font-size: 11px;
+}
+
+/* NASA SOURCE */
+
+.nasa-source {
+  margin-top: 22px;
+  padding: 19px;
+  border-radius: 14px;
+  background: rgba(112,220,255,.08);
+  border: 1px solid rgba(112,220,255,.2);
+}
+
+.nasa-source strong {
+  display: block;
+  color: var(--moon-yellow);
+  margin-bottom: 10px;
+}
+
+.nasa-source a {
+  display: inline-block;
+  color: var(--moon-blue);
+  font-weight: 900;
+  font-size: 13px;
+  margin: 5px 14px 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* MARS FACTS */
+
+.mars-facts {
+  max-width: 1050px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.mars-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.mars-fact-card {
+  padding: 25px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+}
+
+.mars-fact-card .fact-icon {
+  font-size: 35px;
+}
+
+.mars-fact-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.mars-fact-card p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* QUIZ */
+
+.mars-quiz {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.quiz-panel {
+  padding: 35px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #35216f, #171044);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.quiz-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.quiz-heading .quiz-emoji {
+  font-size: 48px;
+}
+
+.quiz-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.quiz-heading p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-progress {
+  height: 9px;
+  background: rgba(255,255,255,.15);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--moon-yellow);
+  transition: width .3s;
+}
+
+.quiz-count {
+  color: var(--moon-blue);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 11px;
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--moon-yellow);
+  background: rgba(255,230,109,.12);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.correct {
+  border-color: #63e6a7;
+  background: rgba(99,230,167,.15);
+}
+
+.quiz-option.incorrect {
+  border-color: #ff7190;
+  background: rgba(255,113,144,.15);
+}
+
+.quiz-feedback {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 17px;
+  background: rgba(255,255,255,.09);
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-feedback.visible {
+  display: block;
+}
+
+.quiz-next {
+  display: none;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  margin-top: 18px;
+  background: var(--moon-yellow);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.quiz-next.visible {
+  display: inline-block;
+}
+
+.quiz-result {
+  display: none;
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.quiz-result.visible {
+  display: block;
+}
+
+.quiz-result .result-icon {
+  font-size: 65px;
+}
+
+.quiz-result h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.quiz-result p {
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.quiz-score {
+  color: var(--moon-blue);
+  font-size: 25px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.quiz-restart {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* RESOURCES */
+
+.mars-resources {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.resource-card {
+  display: block;
+  padding: 23px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.13);
+  transition: .3s;
+}
+
+.resource-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--moon-yellow);
+  background: rgba(255,230,109,.08);
+}
+
+.resource-card .resource-icon {
+  font-size: 32px;
+}
+
+.resource-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.resource-card p {
+  color: var(--moon-text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.resource-card span {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--moon-yellow);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* NEXT ADVENTURE */
+
+.mars-next {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #33206e, #173b70);
+}
+
+.mars-next .next-icon {
+  font-size: 48px;
+}
+
+.mars-next h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 14px 0;
+}
+
+.mars-next p {
+  max-width: 600px;
+  margin: 0 auto 22px;
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #090522;
+  padding: 58px 6% 20px;
+  border-top: 1px solid #ffffff16;
+}
+
+.footer-top {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 13px;
+}
+
+.footer-brand-col p {
+  max-width: 290px;
+  color: #aaa0c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.social-dots {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.social-dots a {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #24134f;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.footer-made {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--pink);
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links h4 {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  margin: 5px 0 8px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #bcb3d5;
+  transition: .2s;
+}
+
+.footer-links a:hover {
+  color: var(--yellow);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: auto;
+  border-top: 1px solid #ffffff18;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #a39abf;
+  font-family: var(--display);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.footer-bottom b {
+  color: var(--pink);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .mars-hero {
+    padding: 60px 5%;
+  }
+
+  .mars-hero-art {
+    width: 340px;
+    height: 340px;
+  }
+
+  .big-mars {
+    width: 270px;
+    height: 270px;
+  }
+
+  .mars-orbit {
+    width: 340px;
+  }
+
+  .machine-main {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-photo-wrap,
+  .machine-photo {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .mars-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 22px 35px;
+  }
+
+  .mars-hero-actions {
+    justify-content: center;
+  }
+
+  .mars-hero-art {
+    height: 300px;
+    width: 100%;
+  }
+
+  .big-mars {
+    width: 240px;
+    height: 240px;
+  }
+
+  .mars-orbit {
+    width: 290px;
+  }
+
+  .mars-astronaut {
+    font-size: 65px;
+  }
+
+  .mars-stat-strip {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+  }
+
+  .machine-copy {
+    padding: 23px;
+  }
+
+  .machine-story {
+    padding: 20px;
+  }
+
+  .story-facts,
+  .mars-facts-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-panel {
+    padding: 23px 18px;
+  }
+
+  .quiz-heading h2 {
+    font-size: 21px;
+  }
+
+  .quiz-question {
+    font-size: 17px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="mars-space" aria-hidden="true">
+  <div class="mars-stars"></div>
+</div>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">
+    Start Adventure 🚀
+  </a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="mars-hero">
+
+  <div class="mars-hero-copy">
+
+    <span class="mars-kicker">
+      🔴 MARS MUSEUM · MISSION 02
+    </span>
+
+    <h1>
+      THE RED PLANET'S<br>
+      <span>ROBOT HEROES</span>
+    </h1>
+
+    <p>
+      Far away from Earth, brave little robots travelled
+      across a red and dusty world. They climbed rocks,
+      explored craters, took amazing pictures and searched
+      for clues about ancient water. Some have gone silent,
+      but their discoveries will never be forgotten!
+    </p>
+
+    <div class="mars-hero-actions">
+      <a href="#mars-machines" class="mars-button">
+        Meet the Rovers ↓
+      </a>
+
+      <a href="#mars-quiz" class="mars-button mars-button-outline">
+        Take the Mars Quiz ✦
+      </a>
+    </div>
+
+  </div>
+
+  <div class="mars-hero-art" aria-hidden="true">
+    <div class="mars-orbit"></div>
+    <div class="big-mars"></div>
+    <div class="mars-astronaut">👨‍🚀</div>
+    <span class="mars-spark one">✦</span>
+    <span class="mars-spark two">✧</span>
+    <span class="mars-spark three">✦</span>
+  </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="mars-intro">
+
+  <span class="mars-label">✨ A JOURNEY TO THE RED PLANET</span>
+
+  <h2>Small Robots, <span>Big Adventures</span></h2>
+
+  <p>
+    Mars is a cold, dusty planet. Humans have not walked
+    on its surface yet, but our robotic explorers have!
+    These little machines have travelled across rocks,
+    studied strange soil and sent thousands of photographs
+    back to Earth. Let's meet the robots that made history.
+  </p>
+
+</section>
+
+<!-- STATS -->
+
+<section class="mars-stat-strip">
+
+  <div class="mars-stat">
+    <strong>1997</strong>
+    <span>First NASA rover explored Mars</span>
+  </div>
+
+  <div class="mars-stat">
+    <strong>4</strong>
+    <span>Rovers featured in this museum</span>
+  </div>
+
+  <div class="mars-stat">
+    <strong>1</strong>
+    <span>Active rover featured here</span>
+  </div>
+
+</section>
+
+<!-- MACHINES -->
+
+<section id="mars-machines">
+
+  <div class="mars-section-title">
+    <span class="mars-label">🤖 THE MARTIAN COLLECTION</span>
+    <h2>Meet Our <span>Mars Rovers</span></h2>
+    <p>
+      Open each rover's story, discover its adventures
+      and learn what happened after its mission.
+    </p>
+  </div>
+
+  <div class="mars-machines">
+
+    <!-- SOJOURNER -->
+
+    <article class="mars-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/sojourner.jpg"
+            alt="NASA Sojourner rover on Mars"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">MARS PATHFINDER · 1997</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MARS MACHINE 01</span>
+
+          <h3>🤖 Sojourner</h3>
+
+          <p>
+            Meet Sojourner, a tiny robot with a giant mission!
+            It became the first successful wheeled rover
+            to explore the surface of Mars.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1997</span>
+            <span>🤖 First Rover</span>
+            <span>🔴 Mars Pathfinder</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Sojourner's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF SOJOURNER</strong>
+          <p>
+            Imagine being the first little robot to drive
+            on another planet. There are no roads,
+            no people and no repair shops.
+            That was Sojourner's amazing adventure!
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🚀 A Tiny Traveller Leaves Earth</h4>
+
+          <p>
+            In 1997, NASA sent a spacecraft called
+            Mars Pathfinder toward the Red Planet.
+            Inside it was a small six-wheeled rover
+            named Sojourner.
+          </p>
+
+          <p>
+            Sojourner was much smaller than the rovers
+            we see today. It was about the size of a
+            microwave oven!
+          </p>
+
+          <p>
+            On July 4, 1997, Pathfinder safely landed
+            on Mars. Soon, Sojourner rolled down a ramp
+            and began exploring the dusty surface.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🪨 A Robot Rock Detective</h4>
+
+          <p>
+            Sojourner was a little scientist on wheels.
+            It moved around nearby rocks and studied
+            what they were made of.
+          </p>
+
+          <p>
+            It carried special tools to examine rocks
+            and soil. It also took photographs and
+            sent the information back to Earth.
+          </p>
+
+          <p>
+            Scientists used its discoveries to learn
+            more about the history of the Martian surface.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>👋 Sojourner Says Goodbye</h4>
+
+          <p>
+            Sojourner was originally expected to work
+            for only a short time. But it kept exploring
+            for 83 Martian days!
+          </p>
+
+          <p>
+            Eventually, communication with the Pathfinder
+            lander stopped. Sojourner's little adventure
+            came to an end.
+          </p>
+
+          <p>
+            It showed NASA that small robotic vehicles
+            could successfully explore another planet.
+            Future Mars rovers became much bigger and smarter.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Sojourner was the first successful rover
+          to explore Mars. It helped open the road
+          for a whole family of robotic explorers!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>July 4, 1997</strong>
+          </div>
+          <div class="story-fact">
+            <span>MISSION</span>
+            <strong>Mars Pathfinder</strong>
+          </div>
+          <div class="story-fact">
+            <span>WORKED FOR</span>
+            <strong>83 Martian Days</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch Sojourner Explore Mars</h4>
+          <p>
+            Discover NASA's historic Mars Pathfinder
+            mission and its little robotic explorer.
+          </p>
+
+          <a class="mars-button" href="https://science.nasa.gov/mission/mars-pathfinder/"
+             target="_blank" rel="noopener">
+            Explore the Mission Video & Media ↗
+          </a>
+
+          <div class="video-caption">
+            NASA · Mars Pathfinder Mission
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://science.nasa.gov/mission/mars-pathfinder/"
+             target="_blank" rel="noopener">
+            Mars Pathfinder →
+          </a>
+          <a href="https://science.nasa.gov/mars/"
+             target="_blank" rel="noopener">
+            NASA Mars Science →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- SPIRIT -->
+
+    <article class="mars-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/spirit-rover.jpg"
+            alt="NASA Spirit rover exploring Mars"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">MARS EXPLORATION ROVER · 2004</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MARS MACHINE 02</span>
+
+          <h3>❤️ Spirit</h3>
+
+          <p>
+            Spirit was a brave robot geologist.
+            It travelled across Mars, climbed hills
+            and discovered clues that water once existed
+            on the Red Planet.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 2004</span>
+            <span>⛰️ Hill Explorer</span>
+            <span>💧 Water Clues</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Spirit's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF SPIRIT</strong>
+          <p>
+            Spirit was one of two twin robot explorers.
+            It was sent to Mars with one big question:
+            Did water ever flow on this mysterious planet?
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>👯 Two Robot Twins</h4>
+
+          <p>
+            NASA launched Spirit in 2003.
+            Its twin robot was named Opportunity.
+            Both were designed to study rocks and soil
+            for clues about ancient water.
+          </p>
+
+          <p>
+            Spirit landed in Gusev Crater on January 3, 2004.
+            Scientists thought this area might have once
+            contained a lake.
+          </p>
+
+          <p>
+            After landing, Spirit rolled onto the surface
+            and began taking photographs of its new home.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>⛰️ The Little Climber</h4>
+
+          <p>
+            Spirit explored dusty plains, rocks and hills.
+            It even climbed a hill that scientists later
+            named Husband Hill.
+          </p>
+
+          <p>
+            Its cameras helped scientists see the landscape.
+            Its robotic arm touched rocks and examined
+            their ingredients.
+          </p>
+
+          <p>
+            Spirit discovered minerals that suggested
+            Mars had experienced water and hot spring
+            activity long ago.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌬️ A Difficult Winter</h4>
+
+          <p>
+            Spirit was designed to work for about
+            90 Martian days. But it kept going for years!
+          </p>
+
+          <p>
+            In 2009, Spirit became stuck in soft soil.
+            Its wheels could not free it.
+            NASA engineers tried different ways to move it,
+            but the rover remained trapped.
+          </p>
+
+          <p>
+            In 2010, communication with Spirit ended.
+            Its mission was officially concluded
+            after years of amazing discoveries.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Spirit worked for more than six years,
+          far longer than planned. It helped scientists
+          discover important clues about ancient water on Mars!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>January 3, 2004</strong>
+          </div>
+          <div class="story-fact">
+            <span>LANDING SITE</span>
+            <strong>Gusev Crater</strong>
+          </div>
+          <div class="story-fact">
+            <span>FINAL CONTACT</span>
+            <strong>March 2010</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Discover Spirit's Adventure</h4>
+          <p>
+            Explore NASA's mission archive and see
+            photographs from Spirit's journey.
+          </p>
+
+          <a class="mars-button" href="https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
+             target="_blank" rel="noopener">
+            Explore Spirit Mission Media ↗
+          </a>
+
+          <div class="video-caption">
+            NASA · Mars Exploration Rovers
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
+             target="_blank" rel="noopener">
+            Spirit and Opportunity →
+          </a>
+          <a href="https://spaceplace.nasa.gov/mars-spirit-opportunity/en/"
+             target="_blank" rel="noopener">
+            NASA Kids: Spirit and Opportunity →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- OPPORTUNITY -->
+
+    <article class="mars-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/opportunity-rover.jpg"
+            alt="NASA Opportunity rover on Mars"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">MARS EXPLORATION ROVER · 2004</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MARS MACHINE 03</span>
+
+          <h3>🌟 Opportunity</h3>
+
+          <p>
+            Spirit's twin had an extraordinary adventure.
+            Opportunity was expected to work for 90 days,
+            but it explored Mars for almost 15 years!
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 2004</span>
+            <span>🚙 Long Journey</span>
+            <span>🌪️ Dust Storm</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Opportunity's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF OPPORTUNITY</strong>
+          <p>
+            Imagine being sent on a three-month adventure
+            but continuing for almost fifteen years!
+            That is the incredible story of Opportunity.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🚀 A New Adventure Begins</h4>
+
+          <p>
+            Opportunity launched from Earth in 2003.
+            It was the twin of Spirit and carried
+            scientific tools to study Martian rocks.
+          </p>
+
+          <p>
+            On January 24, 2004, Opportunity landed
+            on a flat region called Meridiani Planum.
+            It bounced safely inside its protective
+            airbags before coming to rest.
+          </p>
+
+          <p>
+            Scientists were excited because the area
+            contained minerals that could have formed
+            when water was present.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>💧 Searching for Ancient Water</h4>
+
+          <p>
+            Opportunity explored rocks and craters.
+            It found tiny round mineral formations
+            that scientists nicknamed "blueberries."
+          </p>
+
+          <p>
+            These minerals helped scientists understand
+            that liquid water had once changed the rocks
+            in this region of Mars.
+          </p>
+
+          <p>
+            Opportunity travelled from place to place,
+            taking pictures and studying the ground
+            with its scientific instruments.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🏃 The Robot That Ran a Marathon</h4>
+
+          <p>
+            Opportunity travelled more than 28 miles
+            (45 kilometres) across Mars.
+            That is farther than a human marathon!
+          </p>
+
+          <p>
+            Its original mission was only 90 Martian days.
+            Instead, it kept working for almost 15 years.
+            What an incredible little explorer!
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌪️ The Great Dust Storm</h4>
+
+          <p>
+            In 2018, a huge dust storm spread across Mars.
+            The sky became dark and dusty.
+          </p>
+
+          <p>
+            Opportunity used solar panels to collect energy
+            from sunlight. But the thick dust blocked
+            much of the sunlight from reaching its panels.
+          </p>
+
+          <p>
+            On June 10, 2018, NASA received its last signal
+            from Opportunity. After many attempts to
+            reconnect, NASA declared the mission over
+            in February 2019.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Opportunity worked for almost 15 years
+          instead of its planned 90 days. It helped
+          scientists discover strong evidence that
+          ancient Mars once had liquid water!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>January 24, 2004</strong>
+          </div>
+          <div class="story-fact">
+            <span>TRAVELLED</span>
+            <strong>45.16 Kilometres</strong>
+          </div>
+          <div class="story-fact">
+            <span>FINAL CONTACT</span>
+            <strong>June 10, 2018</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch Opportunity's Journey</h4>
+          <p>
+            Explore NASA's mission archive for photographs,
+            discoveries and stories from Opportunity.
+          </p>
+
+          <a class="mars-button" href="https://science.nasa.gov/mission/mer-opportunity/"
+             target="_blank" rel="noopener">
+            Explore Opportunity Media ↗
+          </a>
+
+          <div class="video-caption">
+            NASA · Mars Exploration Rover Opportunity
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://science.nasa.gov/mission/mer-opportunity/"
+             target="_blank" rel="noopener">
+            Opportunity Mission →
+          </a>
+          <a href="https://www.jpl.nasa.gov/missions/mars-exploration-rover-opportunity-mer/"
+             target="_blank" rel="noopener">
+            NASA JPL Opportunity →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- CURIOSITY -->
+
+    <article class="mars-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/curiosity-rover.jpg"
+            alt="NASA Curiosity rover exploring Mars"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">MARS SCIENCE LABORATORY · 2012</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MARS MACHINE 04 · ACTIVE</span>
+
+          <h3>🔬 Curiosity</h3>
+
+          <p>
+            Meet Curiosity, the giant robot scientist!
+            It landed on Mars in 2012 and continues
+            investigating whether the planet once
+            had conditions suitable for tiny life forms.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 2012</span>
+            <span>🔬 Science Lab</span>
+            <span>🟢 Active Mission</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Curiosity's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF CURIOSITY</strong>
+          <p>
+            What if a robot could act like a science laboratory?
+            It could examine rocks, study the air and search
+            for clues about the planet's past.
+            That is exactly what Curiosity does!
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🚀 A Giant Robot Arrives</h4>
+
+          <p>
+            NASA launched Curiosity in November 2011.
+            It travelled through space for many months
+            before reaching Mars.
+          </p>
+
+          <p>
+            On August 6, 2012, Curiosity landed inside
+            Gale Crater. It was much larger than
+            the earlier Spirit and Opportunity rovers.
+          </p>
+
+          <p>
+            NASA used a special landing system called
+            the sky crane to lower Curiosity gently
+            onto the Martian surface.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🔬 A Laboratory on Wheels</h4>
+
+          <p>
+            Curiosity carries cameras, a robotic arm
+            and special science instruments.
+            It can drill into rocks and study
+            tiny pieces of material.
+          </p>
+
+          <p>
+            It explores Mount Sharp inside Gale Crater.
+            The layers of rock there help scientists
+            understand how Mars changed over time.
+          </p>
+
+          <p>
+            Curiosity has discovered evidence that
+            ancient Mars had environments that could
+            have supported tiny microbial life.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌟 Still Exploring!</h4>
+
+          <p>
+            Unlike Spirit and Opportunity, Curiosity
+            has not finished its mission.
+            It continues to send information and
+            photographs back to Earth.
+          </p>
+
+          <p>
+            Its discoveries help scientists understand
+            whether Mars was once a place where
+            microscopic life could have survived.
+          </p>
+
+          <p>
+            Curiosity reminds us that space exploration
+            is still happening every day!
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Curiosity found evidence of ancient environments
+          that could have supported microbial life.
+          Its scientific adventure continues!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>August 6, 2012</strong>
+          </div>
+          <div class="story-fact">
+            <span>LANDING SITE</span>
+            <strong>Gale Crater</strong>
+          </div>
+          <div class="story-fact">
+            <span>STATUS</span>
+            <strong>Active Mission</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch Curiosity's Landing</h4>
+          <p>
+            See the amazing landing sequence that
+            delivered Curiosity safely to Mars.
+          </p>
+
+          <a class="mars-button" href="https://science.nasa.gov/mission/msl-curiosity/"
+             target="_blank" rel="noopener">
+            Explore Curiosity Videos & Media ↗
+          </a>
+
+          <div class="video-caption">
+            NASA · Mars Science Laboratory
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://science.nasa.gov/mission/msl-curiosity/"
+             target="_blank" rel="noopener">
+            Curiosity Mission →
+          </a>
+          <a href="https://spaceplace.nasa.gov/mars-curiosity/en/"
+             target="_blank" rel="noopener">
+            NASA Kids: Curiosity →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+</section>
+
+<!-- MARS FACTS -->
+
+<section class="mars-facts">
+
+  <div class="mars-section-title">
+    <span class="mars-label">🔴 QUICK DISCOVERIES</span>
+    <h2>Little <span>Mars Facts</span></h2>
+    <p>Here are a few more things every Mars explorer should know!</p>
+  </div>
+
+  <div class="mars-facts-grid">
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">🔴</div>
+      <h3>The Red Planet</h3>
+      <p>
+        Mars looks red because its dusty surface
+        contains iron-rich minerals that have rusted.
+      </p>
+    </div>
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">❄️</div>
+      <h3>Very Cold</h3>
+      <p>
+        Mars is much colder than Earth.
+        Its thin atmosphere cannot keep much heat.
+      </p>
+    </div>
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">🌋</div>
+      <h3>Giant Volcano</h3>
+      <p>
+        Olympus Mons on Mars is the tallest known
+        volcano in our solar system.
+      </p>
+    </div>
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">💧</div>
+      <h3>Ancient Water</h3>
+      <p>
+        Scientists have found evidence that rivers
+        and lakes existed on Mars long ago.
+      </p>
+    </div>
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">🌪️</div>
+      <h3>Dust Storms</h3>
+      <p>
+        Mars can have enormous dust storms
+        that sometimes cover large parts of the planet.
+      </p>
+    </div>
+
+    <div class="mars-fact-card">
+      <div class="fact-icon">🛰️</div>
+      <h3>Robot Planet</h3>
+      <p>
+        Robotic explorers help scientists study Mars
+        because humans have not walked there yet.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="mars-quiz" id="mars-quiz">
+
+  <div class="quiz-panel">
+
+    <div class="quiz-heading">
+      <div class="quiz-emoji">🧠🔴</div>
+      <h2>MARS EXPLORER QUIZ</h2>
+      <p>
+        You have met the Mars robots.
+        Now let's see how much you remember!
+      </p>
+    </div>
+
+    <div id="quiz-game">
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="quiz-count" id="quiz-count">
+        QUESTION 1 OF 5
+      </div>
+
+      <h3 class="quiz-question" id="quiz-question"></h3>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+
+      <button class="quiz-next" id="quiz-next">
+        Next Question →
+      </button>
+
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <h3 id="result-title">Amazing Explorer!</h3>
+      <div class="quiz-score" id="quiz-score"></div>
+      <p id="result-message"></p>
+      <button class="quiz-restart" id="quiz-restart">
+        🔄 Play Again
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NASA RESOURCES -->
+
+<section class="mars-resources">
+
+  <div class="mars-section-title">
+    <span class="mars-label">🔭 KEEP EXPLORING</span>
+    <h2>Discover More with <span>NASA</span></h2>
+    <p>
+      Want to see more real Mars pictures, videos and discoveries?
+      Visit these official NASA learning resources.
+    </p>
+  </div>
+
+  <div class="resource-grid">
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mars/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🔴</div>
+      <h3>NASA Mars Science</h3>
+      <p>Explore the Red Planet, its surface and its secrets.</p>
+      <span>Explore Mars ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mission/mars-pathfinder/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🤖</div>
+      <h3>Mars Pathfinder</h3>
+      <p>Discover the mission that delivered Sojourner to Mars.</p>
+      <span>Explore Pathfinder ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mission/mars-exploration-rovers-spirit-and-opportunity/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">👯</div>
+      <h3>Spirit & Opportunity</h3>
+      <p>Meet the twin robots that explored Mars for years.</p>
+      <span>Explore the Twins ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mission/msl-curiosity/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🔬</div>
+      <h3>Curiosity Rover</h3>
+      <p>Follow the adventures of NASA's science laboratory on wheels.</p>
+      <span>Explore Curiosity ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://images.nasa.gov/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">📸</div>
+      <h3>NASA Image Library</h3>
+      <p>Explore real photographs and videos from Mars missions.</p>
+      <span>Explore Images ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://spaceplace.nasa.gov/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🎮</div>
+      <h3>NASA Space Place</h3>
+      <p>Fun space facts, activities and games for young explorers.</p>
+      <span>Play and Learn ↗</span>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- NEXT ADVENTURE -->
+
+<section class="mars-next">
+
+  <div class="next-icon">🌌</div>
+
+  <h2>Ready for Deep Space?</h2>
+
+  <p>
+    Our robots have explored the Moon and Mars.
+    But some spacecraft travelled much farther,
+    beyond the planets and into the mysterious universe!
+  </p>
+
+  <a href="deep-space.html" class="mars-button">
+    Explore Deep Space →
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten heroes of space.
+      </p>
+
+      <div class="social-dots">
+        <a href="https://www.nasa.gov/"
+           target="_blank" rel="noopener">N</a>
+
+        <a href="https://images.nasa.gov/"
+           target="_blank" rel="noopener">✦</a>
+
+        <a href="sources.html">↗</a>
+      </div>
+
+      <span class="footer-made">Made with curiosity 💜</span>
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE WORLDS</h4>
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>DISCOVER</h4>
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>SPACE ARCHIVE</h4>
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACE ARCHIVE</span>
+    <span>Created for the NASA Space Apps Challenge</span>
+    <b>KEEP LOOKING UP! ✨</b>
+  </div>
+
+</footer>
+
+<!-- FLOATING SPACE BUDDY -->
+
+<a class="floating-guide"
+   href="ai-guide.html"
+   aria-label="Open Space Buddy">
+  💬 <span>Ask Space Buddy</span>
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script src="../js/navigation.js" defer></script>
+<script src="../js/animations.js" defer></script>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+/* MACHINE STORY ACCORDION */
+
+const storyButtons = document.querySelectorAll(".story-toggle");
+
+storyButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const machine = button.closest(".mars-machine");
+    const story = machine.querySelector(".machine-story");
+    const wasOpen = story.classList.contains("open");
+
+    document.querySelectorAll(".machine-story").forEach(item => {
+      item.classList.remove("open");
+    });
+
+    document.querySelectorAll(".story-toggle").forEach(btn => {
+      btn.textContent = "Open Story ↓";
+      btn.setAttribute("aria-expanded", "false");
+    });
+
+    if (!wasOpen) {
+      story.classList.add("open");
+      button.textContent = "Close Story ↑";
+      button.setAttribute("aria-expanded", "true");
+    }
+
+  });
+
+});
+
+/* MARS EXPLORER QUIZ */
+
+const marsQuestions = [
+  {
+    question: "What was the name of the first successful Mars rover?",
+    options: [
+      "Curiosity",
+      "Sojourner",
+      "Opportunity",
+      "Spirit"
+    ],
+    answer: 1,
+    explanation:
+      "Correct! Sojourner became the first successful wheeled rover to explore Mars in 1997."
+  },
+
+  {
+    question: "Which two rovers were twin robots?",
+    options: [
+      "Spirit and Opportunity",
+      "Sojourner and Curiosity",
+      "Curiosity and Spirit",
+      "Opportunity and Sojourner"
+    ],
+    answer: 0,
+    explanation:
+      "That's right! Spirit and Opportunity were twin rovers that landed on Mars in 2004."
+  },
+
+  {
+    question: "What made Opportunity stop communicating with Earth?",
+    options: [
+      "It fell into an ocean",
+      "A huge dust storm blocked sunlight",
+      "It flew back to Earth",
+      "It ran out of wheels"
+    ],
+    answer: 1,
+    explanation:
+      "Amazing! A giant dust storm blocked sunlight from Opportunity's solar panels."
+  },
+
+  {
+    question: "Which rover is a science laboratory on wheels?",
+    options: [
+      "Sojourner",
+      "Spirit",
+      "Opportunity",
+      "Curiosity"
+    ],
+    answer: 3,
+    explanation:
+      "Correct! Curiosity carries special scientific instruments to study rocks, soil and the Martian environment."
+  },
+
+  {
+    question: "What are scientists looking for clues about on Mars?",
+    options: [
+      "Ancient water and possible past habitability",
+      "Hidden cities",
+      "Ocean fish",
+      "Trees and forests"
+    ],
+    answer: 0,
+    explanation:
+      "Fantastic! Scientists study ancient water and environments that might once have supported microbial life."
+  }
+];
+
+let questionIndex = 0;
+let quizScore = 0;
+let hasAnswered = false;
+
+const quizGame = document.getElementById("quiz-game");
+const quizQuestion = document.getElementById("quiz-question");
+const quizCount = document.getElementById("quiz-count");
+const quizOptions = document.getElementById("quiz-options");
+const quizFeedback = document.getElementById("quiz-feedback");
+const quizNext = document.getElementById("quiz-next");
+const quizProgress = document.getElementById("quiz-progress-fill");
+const quizResult = document.getElementById("quiz-result");
+
+function renderQuestion() {
+
+  hasAnswered = false;
+
+  const current = marsQuestions[questionIndex];
+
+  quizCount.textContent =
+    `QUESTION ${questionIndex + 1} OF ${marsQuestions.length}`;
+
+  quizQuestion.textContent = current.question;
+
+  quizOptions.innerHTML = "";
+  quizFeedback.textContent = "";
+  quizFeedback.classList.remove("visible");
+  quizNext.classList.remove("visible");
+
+  quizProgress.style.width =
+    `${(questionIndex / marsQuestions.length) * 100}%`;
+
+  current.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      selectAnswer(index, button);
+    });
+
+    quizOptions.appendChild(button);
+
+  });
+
+}
+
+function selectAnswer(selectedIndex, selectedButton) {
+
+  if (hasAnswered) return;
+
+  hasAnswered = true;
+
+  const current = marsQuestions[questionIndex];
+  const allOptions = quizOptions.querySelectorAll(".quiz-option");
+
+  allOptions.forEach((button, index) => {
+
+    button.disabled = true;
+
+    if (index === current.answer) {
+      button.classList.add("correct");
+    }
+
+  });
+
+  if (selectedIndex === current.answer) {
+
+    quizScore++;
+
+    quizFeedback.innerHTML =
+      "🎉 <strong>Brilliant! Correct answer!</strong><br>" +
+      current.explanation;
+
+  } else {
+
+    selectedButton.classList.add("incorrect");
+
+    quizFeedback.innerHTML =
+      "💫 <strong>Good try! Let's learn something new.</strong><br>" +
+      current.explanation;
+
+  }
+
+  quizFeedback.classList.add("visible");
+
+  quizProgress.style.width =
+    `${((questionIndex + 1) / marsQuestions.length) * 100}%`;
+
+  quizNext.textContent =
+    questionIndex === marsQuestions.length - 1
+      ? "See My Score 🏆"
+      : "Next Question →";
+
+  quizNext.classList.add("visible");
+
+}
+
+function showQuizResult() {
+
+  quizGame.style.display = "none";
+  quizResult.classList.add("visible");
+
+  document.getElementById("quiz-score").textContent =
+    `Your Score: ${quizScore} / ${marsQuestions.length}`;
+
+  let icon;
+  let title;
+  let message;
+
+  if (quizScore === 5) {
+
+    icon = "🏆";
+    title = "Super Mars Explorer!";
+    message =
+      "Amazing! You remembered everything. " +
+      "You are now a true Mars mission expert!";
+
+  } else if (quizScore >= 3) {
+
+    icon = "🌟";
+    title = "Fantastic Explorer!";
+    message =
+      "You did a great job! Keep learning and " +
+      "discovering more Mars secrets.";
+
+  } else {
+
+    icon = "🚀";
+    title = "Keep Exploring!";
+    message =
+      "Every explorer starts somewhere. " +
+      "Read the stories again and try the quiz one more time!";
+
+  }
+
+  document.getElementById("result-icon").textContent = icon;
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-message").textContent = message;
+
+}
+
+quizNext.addEventListener("click", () => {
+
+  if (!hasAnswered) return;
+
+  questionIndex++;
+
+  if (questionIndex < marsQuestions.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+
+});
+
+document.getElementById("quiz-restart").addEventListener("click", () => {
+
+  questionIndex = 0;
+  quizScore = 0;
+  hasAnswered = false;
+
+  quizResult.classList.remove("visible");
+  quizGame.style.display = "block";
+
+  renderQuestion();
+
+});
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>

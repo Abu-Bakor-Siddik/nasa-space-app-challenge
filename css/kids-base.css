@@ -1,0 +1,228 @@
+/* =========================================================
+   SPACE ARCHIVE — Built-in space theme (backup styling)
+   These rules only switch on when css/style.css is missing
+   (index.html adds the "sa-base" class to <html> in that case).
+   If your own style.css is there, YOUR design is used instead.
+   ========================================================= */
+html.sa-base{scroll-behavior:smooth;overflow-x:hidden}
+.sa-base .hero{overflow-x:clip}
+.sa-base body{margin:0;background:#160b43;color:#fffaff;font-family:'Nunito',system-ui,sans-serif;overflow-x:hidden;line-height:1.6}
+.sa-base a{color:inherit}
+.sa-base main,.sa-base .site-header,.sa-base .site-footer{position:relative;z-index:1}
+
+/* ---------- animated space background ---------- */
+.sa-base .space-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(ellipse at 50% -10%,#3a1f8f 0%,#160b43 55%,#0c0628 100%)}
+.sa-base .stars{position:absolute;inset:-50%;background-image:
+  radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(1px 1px at 120px 80px,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 200px 160px,#ffe 50%,transparent 51%),radial-gradient(1px 1px at 60px 200px,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 260px 40px,#ffd447 50%,transparent 51%);background-size:300px 240px;animation:sa-drift-bg 120s linear infinite,sa-twinkle-bg 4s ease-in-out infinite}
+.sa-base .stars-two{background-size:420px 360px;opacity:.7;animation-duration:180s,6s;animation-delay:0s,-2s}
+.sa-base .stars-three{background-size:520px 460px;opacity:.5;animation-duration:260s,5s;animation-delay:0s,-3s}
+@keyframes sa-drift-bg{to{transform:translate(300px,240px)}}
+@keyframes sa-twinkle-bg{50%{opacity:.35}}
+.sa-base .nebula{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:sa-nebula 18s ease-in-out infinite alternate}
+.sa-base .nebula-one{width:520px;height:520px;background:#ff5fa2;top:-120px;right:-120px}
+.sa-base .nebula-two{width:600px;height:600px;background:#5ee7ff;bottom:-200px;left:-200px;opacity:.25;animation-delay:-9s}
+@keyframes sa-nebula{to{transform:translate(-60px,50px) scale(1.15)}}
+
+/* ---------- header ---------- */
+.sa-base .site-header{display:flex;align-items:center;gap:18px;justify-content:space-between;padding:16px 28px;position:sticky;top:0;z-index:50;
+  background:rgba(22,11,67,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.sa-base .brand{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.25rem;letter-spacing:2px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.sa-base .brand span{color:#ffd447}
+.sa-base .brand-mark{display:inline-block;color:#ff5fa2;animation:sa-spin 6s linear infinite}
+@keyframes sa-spin{to{transform:rotate(360deg)}}
+.sa-base .main-nav{display:flex;gap:6px}
+.sa-base .main-nav a{text-decoration:none;font-weight:800;padding:8px 14px;border-radius:999px;transition:.2s}
+.sa-base .main-nav a:hover{background:rgba(255,255,255,.1)}
+.sa-base .main-nav a.active{background:#ffd447;color:#2a1a5e}
+.sa-base .nav-cta{text-decoration:none;font-weight:900;padding:10px 18px;border-radius:999px;background:linear-gradient(180deg,#ff7db6,#e83f8a);box-shadow:0 4px 0 #a3215d;transition:.15s}
+.sa-base .nav-cta:hover{transform:translateY(-2px)}
+.sa-base .menu-toggle{display:none;background:rgba(255,255,255,.12);border:0;color:#fff;font-size:1.4rem;border-radius:12px;width:44px;height:44px;cursor:pointer}
+
+/* ---------- buttons ---------- */
+.sa-base .button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;padding:14px 26px;border-radius:999px;transition:transform .15s}
+.sa-base .button:hover{transform:translateY(-3px) scale(1.02)}
+.sa-base .button-yellow{background:linear-gradient(180deg,#ffe680,#ffc81f);color:#2a1a5e;box-shadow:0 5px 0 #b38f00,0 10px 24px rgba(255,212,71,.35)}
+.sa-base .button-light{background:#fffaff;color:#2a1a5e;box-shadow:0 5px 0 #b9acf0}
+.sa-base .text-link{font-weight:800;text-decoration:none;border-bottom:2px dashed rgba(255,255,255,.4);padding-bottom:2px}
+
+/* ---------- hero ---------- */
+.sa-base .hero{position:relative;min-height:calc(100vh - 80px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px;
+  max-width:1240px;margin:0 auto;padding:60px 28px 90px;overflow:visible}
+.sa-base .planet{position:absolute;border-radius:50%;animation:sa-float 7s ease-in-out infinite;z-index:0}
+.sa-base .planet-pink{width:90px;height:90px;top:8%;left:42%;background:radial-gradient(circle at 30% 30%,#ffd1e6,#ff5fa2 60%,#a3215d);box-shadow:0 0 40px rgba(255,95,162,.5)}
+.sa-base .planet-blue{width:56px;height:56px;bottom:18%;left:4%;background:radial-gradient(circle at 30% 30%,#d6f9ff,#2fa8ff 60%,#1b4a9a);animation-delay:-2s}
+.sa-base .planet-orange{width:130px;height:130px;top:10%;right:3%;background:radial-gradient(circle at 30% 30%,#ffd6a8,#ff8f3d 55%,#9a3a12);box-shadow:0 0 0 14px rgba(255,180,120,.15);animation-delay:-4s}
+.sa-base .planet-green{width:40px;height:40px;bottom:12%;right:38%;background:radial-gradient(circle at 30% 30%,#e0ffe9,#3fd98a 60%,#127a45);animation-delay:-1s}
+@keyframes sa-float{50%{transform:translateY(-22px) rotate(8deg)}}
+.sa-base .orbit{position:absolute;border:2px dashed rgba(255,255,255,.14);border-radius:50%;animation:sa-spin 60s linear infinite;z-index:0}
+.sa-base .orbit-one{width:620px;height:620px;right:-120px;top:50%;margin-top:-310px}
+.sa-base .orbit-two{width:900px;height:900px;right:-270px;top:50%;margin-top:-450px;animation-direction:reverse;animation-duration:90s}
+.sa-base .sparkle{position:absolute;color:#ffd447;font-size:1.6rem;animation:sa-twinkle 2.4s ease-in-out infinite;z-index:1}
+.sa-base .sparkle-a{top:18%;left:6%}.sa-base .sparkle-b{top:62%;left:48%;animation-delay:-.8s;color:#5ee7ff}.sa-base .sparkle-c{bottom:10%;right:10%;animation-delay:-1.6s;color:#ff8fbf}
+@keyframes sa-twinkle{50%{opacity:.2;transform:scale(.5) rotate(45deg)}}
+.sa-base .shooting-star{position:absolute;top:12%;left:-10%;width:160px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);
+  animation:sa-shoot 6s ease-in infinite;opacity:0;z-index:1}
+@keyframes sa-shoot{0%,70%{opacity:0;transform:translate(0,0) rotate(18deg)}75%{opacity:1}100%{opacity:0;transform:translate(1100px,360px) rotate(18deg)}}
+.sa-base .hero-copy{position:relative;z-index:2}
+.sa-base .eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px;font-size:.85rem;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
+.sa-base .eyebrow-dot{width:10px;height:10px;border-radius:50%;background:#3fd98a;box-shadow:0 0 0 0 rgba(63,217,138,.7);animation:sa-ping 1.6s infinite}
+@keyframes sa-ping{70%{box-shadow:0 0 0 12px rgba(63,217,138,0)}100%{box-shadow:0 0 0 0 rgba(63,217,138,0)}}
+.sa-base .hero h1{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.02;margin:18px 0 12px;letter-spacing:1px;
+  text-shadow:0 6px 0 rgba(91,31,143,.6)}
+.sa-base .hero h1 span{background:linear-gradient(90deg,#ffd447,#ff8fbf,#5ee7ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sa-shine 5s linear infinite}
+@keyframes sa-shine{to{background-position:200% 0}}
+.sa-base .hero-lead{font-size:1.4rem;font-weight:900;color:#ffd447;margin:0 0 8px}
+.sa-base .hero-description{font-size:1.1rem;opacity:.9;max-width:540px;margin:0 0 24px}
+.sa-base .hero-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.sa-base .hero-note{margin-top:16px;font-weight:800;opacity:.85}
+.sa-base .astronaut-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.sa-base .astronaut-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(138,107,255,.55),transparent 70%);top:10%;animation:sa-pulse-glow 4s ease-in-out infinite}
+@keyframes sa-pulse-glow{50%{transform:scale(1.15);opacity:.7}}
+.sa-base .hero-astronaut,.sa-base .sa-astro-fallback{position:relative;width:min(420px,90%);animation:sa-astro 6s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+@keyframes sa-astro{50%{transform:translateY(-24px) rotate(-4deg)}}
+.sa-base .astronaut-caption{position:relative;margin-top:10px;display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:.8rem;letter-spacing:2px;
+  background:rgba(255,255,255,.1);padding:8px 16px;border-radius:999px}
+.sa-base .caption-ping{width:8px;height:8px;border-radius:50%;background:#ff5fa2;animation:sa-ping 1.4s infinite}
+.sa-base .hero-bottom-label{position:absolute;left:28px;bottom:24px;font-family:'Orbitron',sans-serif;font-size:.75rem;letter-spacing:3px;opacity:.6;display:flex;gap:10px;align-items:center}
+.sa-base .hero-bottom-label i{width:40px;height:2px;background:currentColor}
+.sa-base .scroll-cue{position:absolute;left:50%;bottom:20px;width:44px;height:44px;margin-left:-22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;background:rgba(255,255,255,.12);font-size:1.3rem;animation:sa-bounce 1.8s ease-in-out infinite}
+@keyframes sa-bounce{50%{transform:translateY(10px)}}
+
+/* ---------- shared section bits ---------- */
+.sa-base .mission-section,.sa-base .featured-section,.sa-base .nasa-section,.sa-base .learning-section,.sa-base .buddy-section,.sa-base .about-section,.sa-base .story-strip{
+  max-width:1180px;margin:0 auto;padding:70px 22px;position:relative}
+.sa-base .section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sa-base .section-heading p{opacity:.85;max-width:560px;margin:6px 0 0}
+.sa-base .section-kicker{display:inline-block;font-weight:900;letter-spacing:1.5px;font-size:.85rem;color:#ffd447;margin-bottom:8px}
+.sa-base h2{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15;margin:0}
+.sa-base h2 span,.sa-base h2 em{color:#ff8fbf;font-style:normal}
+.sa-base .see-all,.sa-base .gallery-source{font-weight:900;text-decoration:none;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.1)}
+
+/* ---------- destinations ---------- */
+.sa-base .mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sa-base .mission-card{position:relative;display:flex;flex-direction:column;text-decoration:none;border-radius:30px;padding:22px;min-height:380px;overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.15);transition:transform .25s}
+.sa-base .mission-card:hover{transform:translateY(-8px) rotate(-1deg)}
+.sa-base .card-moon{background:linear-gradient(160deg,#4b4f7a,#1d1850)}
+.sa-base .card-mars{background:linear-gradient(160deg,#c45a3a,#5a1d2a)}
+.sa-base .card-deep{background:linear-gradient(160deg,#4b2fc9,#0c0628)}
+.sa-base .card-top{display:flex;justify-content:space-between;font-weight:900;font-size:.78rem;letter-spacing:1.5px;opacity:.85}
+.sa-base .world-art{width:150px;height:150px;border-radius:50%;margin:26px auto;position:relative;animation:sa-float 6s ease-in-out infinite}
+.sa-base .moon-art{background:radial-gradient(circle at 35% 35%,#f3f3f7,#a9abbf 60%,#6d7090);box-shadow:inset -18px -10px 0 rgba(0,0,0,.15),0 0 40px rgba(255,255,255,.25)}
+.sa-base .moon-art::before,.sa-base .moon-art::after{content:"";position:absolute;border-radius:50%;background:rgba(0,0,0,.12)}
+.sa-base .moon-art::before{width:30px;height:30px;top:30%;left:28%}.sa-base .moon-art::after{width:18px;height:18px;top:58%;left:58%}
+.sa-base .mars-art{background:radial-gradient(circle at 35% 35%,#ffb27a,#d9582f 60%,#7a2416);box-shadow:0 0 40px rgba(255,120,60,.4);animation-delay:-2s}
+.sa-base .deep-art{background:radial-gradient(circle at 35% 35%,#c9b3ff,#6b4cff 55%,#2b1a7a);box-shadow:0 0 0 14px rgba(201,179,255,.18),0 0 50px rgba(138,107,255,.5);
+  display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#ffd447;animation-delay:-4s}
+.sa-base .deep-art span{animation:sa-spin 8s linear infinite}
+.sa-base .card-info h3{font-family:'Orbitron',sans-serif;font-size:1.5rem;margin:0 0 6px}
+.sa-base .card-info p{opacity:.9;margin:0 0 12px}
+.sa-base .card-link{font-weight:900;color:#ffd447}
+
+/* ---------- forgotten heroes strip ---------- */
+.sa-base .story-strip{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;border-radius:34px;
+  background:linear-gradient(135deg,#ff5fa2,#8a6bff);box-shadow:0 18px 40px rgba(0,0,0,.35);margin:20px auto;max-width:1136px}
+.sa-base .story-orb{width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#ffd447;
+  animation:sa-spin 10s linear infinite}
+.sa-base .story-strip p{margin:6px 0 0;font-weight:700}
+
+/* ---------- featured rover ---------- */
+.sa-base .featured-section{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sa-base .featured-copy p{font-size:1.1rem;opacity:.9}
+.sa-base .rover-illustration{position:relative;height:340px;border-radius:30px;overflow:hidden;background:linear-gradient(180deg,#f0b07f,#c96a45 62%,#8a3a22 62.5%,#5a1d14)}
+.sa-base .rover-sun{position:absolute;top:30px;right:40px;width:60px;height:60px;border-radius:50%;background:#fff3c4;box-shadow:0 0 40px #ffd447;animation:sa-pulse-glow 4s infinite}
+.sa-base .mars-horizon{position:absolute;left:-10%;right:-10%;top:58%;height:60px;border-radius:50%;background:#a3462b}
+.sa-base .rover-star{position:absolute;top:24px;left:30px;color:#fff;font-size:1.4rem;animation:sa-twinkle 2s infinite}
+.sa-base .rover-body{position:absolute;left:50%;top:52%;width:150px;height:56px;margin-left:-75px;border-radius:10px;background:#e3e5ee;box-shadow:0 -14px 0 0 #2b3b8f;animation:sa-rove 5s ease-in-out infinite}
+.sa-base .rover-body i,.sa-base .rover-body b{position:absolute;top:16px;width:14px;height:18px;border-radius:50%;background:#1b1340}
+.sa-base .rover-body i{left:48px}.sa-base .rover-body b{right:48px}
+.sa-base .rover-body span{position:absolute;left:50%;bottom:10px;width:24px;height:10px;margin-left:-12px;border-bottom:3px solid #1b1340;border-radius:0 0 20px 20px}
+.sa-base .rover-antenna{position:absolute;left:calc(50% + 50px);top:calc(52% - 70px);width:4px;height:56px;background:#8b90a8;animation:sa-rove 5s ease-in-out infinite}
+.sa-base .rover-antenna::after{content:"";position:absolute;top:-8px;left:-6px;width:16px;height:16px;border-radius:50%;background:#ff5fa2}
+.sa-base .rover-wheel{position:absolute;top:calc(52% + 50px);width:40px;height:40px;border-radius:50%;background:#4f5266;border:6px dotted #b9bccc;animation:sa-spin 2s linear infinite}
+.sa-base .wheel-one{left:calc(50% - 80px)}.sa-base .wheel-two{left:calc(50% - 20px)}.sa-base .wheel-three{left:calc(50% + 40px)}
+@keyframes sa-rove{50%{transform:translateX(16px)}}
+
+/* ---------- NASA gallery ---------- */
+.sa-base .nasa-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;min-height:200px}
+.sa-base .gallery-loading{grid-column:1/-1;text-align:center;padding:40px}
+.sa-base .loading-orbit{font-size:3rem;display:inline-block;animation:sa-spin 3s linear infinite}
+.sa-base .gallery-credit{opacity:.7;font-size:.9rem;margin-top:14px}
+
+/* ---------- learning zone ---------- */
+.sa-base .learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sa-base .learning-card{text-decoration:none;border-radius:28px;padding:26px;transition:transform .25s;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.sa-base .learning-card:hover{transform:translateY(-8px) rotate(1deg)}
+.sa-base .learn-card{background:linear-gradient(160deg,#2fa8ff,#1b4a9a)}
+.sa-base .timeline-card{background:linear-gradient(160deg,#ff8f3d,#a3215d)}
+.sa-base .games-card{background:linear-gradient(160deg,#3fd98a,#127a45)}
+.sa-base .learning-icon{font-size:2.6rem;display:inline-block;animation:sa-float 4s ease-in-out infinite}
+.sa-base .learning-card h3{font-family:'Orbitron',sans-serif;margin:10px 0 6px}
+.sa-base .learning-link{font-weight:900;color:#ffd447}
+
+/* ---------- space buddy ---------- */
+.sa-base .buddy-section{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;border-radius:34px;
+  background:linear-gradient(135deg,rgba(94,231,255,.2),rgba(138,107,255,.3));box-shadow:inset 0 0 0 2px rgba(94,231,255,.35);margin:30px auto;max-width:1136px}
+.sa-base .buddy-tag{display:inline-block;font-weight:900;font-size:.85rem;letter-spacing:1.5px;color:#5ee7ff;margin-bottom:8px}
+.sa-base .buddy-content h2 span{display:block}
+.sa-base .buddy-decoration{position:relative;height:220px;display:flex;align-items:center;justify-content:center}
+.sa-base .buddy-orbit{position:absolute;width:200px;height:200px;border-radius:50%;border:3px dashed rgba(255,255,255,.3);animation:sa-spin 20s linear infinite}
+.sa-base .buddy-robot{font-size:5rem;animation:sa-float 3.5s ease-in-out infinite}
+.sa-base .buddy-sparkle{position:absolute;color:#ffd447;font-size:1.6rem;animation:sa-twinkle 2s infinite}
+.sa-base .sparkle-one{top:20px;right:30%}.sa-base .sparkle-two{bottom:30px;left:28%;animation-delay:-1s}
+
+/* ---------- about ---------- */
+.sa-base .about-section{display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center}
+.sa-base .about-content h2 span{display:block}
+.sa-base .about-content p{opacity:.9;font-size:1.05rem}
+.sa-base .about-sticker{justify-self:center;width:200px;height:200px;border-radius:50%;background:#ffd447;color:#2a1a5e;display:block;padding-top:50px;box-sizing:border-box;
+  text-align:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.3rem;line-height:1.25;transform:rotate(-8deg);box-shadow:0 10px 0 #b38f00;animation:sa-wiggle 3s ease-in-out infinite}
+.sa-base .about-sticker b{color:#ff5fa2}
+@keyframes sa-wiggle{50%{transform:rotate(6deg) scale(1.05)}}
+
+/* ---------- footer ---------- */
+.sa-base .site-footer{background:#0c0628;margin-top:40px;padding:50px 28px 24px;border-top:1px solid rgba(255,255,255,.08)}
+.sa-base .footer-top{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:28px}
+.sa-base .footer-brand-col p{opacity:.8;max-width:340px}
+.sa-base .social-dots{display:flex;gap:10px;margin:12px 0}
+.sa-base .social-dots a{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);text-decoration:none;font-weight:900;transition:.2s}
+.sa-base .social-dots a:hover{background:#ff5fa2;transform:translateY(-3px)}
+.sa-base .footer-made{opacity:.7;font-size:.9rem}
+.sa-base .footer-links{display:flex;flex-direction:column;gap:8px}
+.sa-base .footer-links h4{font-family:'Orbitron',sans-serif;font-size:.85rem;letter-spacing:2px;color:#ffd447;margin:0 0 6px}
+.sa-base .footer-links a{text-decoration:none;opacity:.85}.sa-base .footer-links a:hover{opacity:1;color:#ff8fbf}
+.sa-base .footer-bottom{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem;opacity:.85}
+.sa-base .footer-bottom b{color:#ffd447}
+
+/* ---------- floating guide ---------- */
+.sa-base .floating-guide{position:fixed;right:18px;bottom:18px;z-index:60;text-decoration:none;font-weight:900;padding:12px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#6fe9ff,#2fa8ff);box-shadow:0 5px 0 #1b62a8,0 10px 24px rgba(0,0,0,.35);animation:sa-bounce 2.4s ease-in-out infinite}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .sa-base .hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
+  .sa-base .hero-description{margin-left:auto;margin-right:auto}
+  .sa-base .hero-actions{justify-content:center}
+  .sa-base .mission-grid,.sa-base .learning-grid{grid-template-columns:1fr 1fr}
+  .sa-base .featured-section,.sa-base .buddy-section,.sa-base .about-section{grid-template-columns:1fr}
+  .sa-base .story-strip{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .sa-base .footer-top{grid-template-columns:1fr 1fr}
+  .sa-base .orbit{display:none}
+}
+@media (max-width:860px){
+  .sa-base .menu-toggle{display:block}
+  .sa-base .nav-cta{display:none}
+  .sa-base .main-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:14px;background:rgba(22,11,67,.97)}
+  .sa-base .main-nav.sa-open{display:flex}
+}
+@media (max-width:600px){
+  .sa-base .mission-grid,.sa-base .learning-grid,.sa-base .footer-top{grid-template-columns:1fr}
+  .sa-base .floating-guide span{display:none}
+  .sa-base .hero-bottom-label{display:none}
+}

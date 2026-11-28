@@ -1,0 +1,1982 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Play fun space games, test your NASA knowledge and dodge asteroids in SPACE ARCHIVE.">
+<meta name="theme-color" content="#160b43">
+
+<title>Space Games | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --yellow:#ffe66d;
+  --pink:#ff77bd;
+  --cyan:#69e8f1;
+  --display:'Orbitron',sans-serif;
+  --body:'Nunito',sans-serif;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:var(--body);
+  background:#10072f;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button { font-family:inherit; }
+
+.space-background {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  overflow:hidden;
+  background:#10072f;
+}
+
+.stars {
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 80px 90px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 160px 40px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 240px 130px,#fff 98%,transparent);
+  background-size:280px 180px;
+  animation:star-drift 60s linear infinite;
+}
+
+.stars-two {
+  opacity:.35;
+  transform:scale(1.5);
+  animation-duration:90s;
+}
+
+.nebula {
+  position:absolute;
+  width:500px;
+  height:500px;
+  border-radius:50%;
+  filter:blur(120px);
+  opacity:.13;
+}
+
+.nebula-one {
+  background:#a52bff;
+  top:5%;
+  left:-200px;
+}
+
+.nebula-two {
+  background:#ed329c;
+  right:-200px;
+  top:55%;
+}
+
+@keyframes star-drift {
+  to { background-position:280px 180px; }
+}
+
+/* HEADER */
+
+.site-header {
+  min-height:78px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#10072f;
+  border-bottom:1px solid #ffffff18;
+  position:relative;
+  z-index:20;
+}
+
+.brand {
+  font-family:var(--display);
+  font-size:17px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.brand > span:last-child { color:var(--pink); }
+
+.brand-mark {
+  color:var(--yellow);
+  margin-right:5px;
+}
+
+.main-nav {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.main-nav a {
+  color:#d0c7e8;
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  color:var(--yellow);
+}
+
+.nav-cta {
+  background:var(--yellow);
+  color:#29145c;
+  padding:12px 19px;
+  border-radius:25px;
+  font-size:11px;
+  font-weight:900;
+  white-space:nowrap;
+}
+
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.games-hero {
+  max-width:1400px;
+  min-height:390px;
+  margin:auto;
+  padding:85px 8%;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 35%,#6422a0 0,transparent 40%),
+    linear-gradient(120deg,#16083f,#32106b,#55166f);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:900;
+}
+
+.games-hero h1 {
+  font-family:var(--display);
+  font-size:clamp(36px,6vw,67px);
+  line-height:1.2;
+  margin:22px 0;
+}
+
+.games-hero h1 span { color:var(--yellow); }
+
+.games-hero p {
+  color:#d5cbea;
+  max-width:550px;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.hero-decoration {
+  position:absolute;
+  right:12%;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:150px;
+  animation:planet-float 5s ease-in-out infinite;
+}
+
+@keyframes planet-float {
+  50% { transform:translateY(-60%) rotate(15deg); }
+}
+
+/* GENERAL */
+
+.container {
+  max-width:1150px;
+  padding:0 5%;
+  margin:75px auto;
+}
+
+.section-heading {
+  margin-bottom:30px;
+}
+
+.kicker {
+  color:var(--cyan);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:1.5px;
+}
+
+.section-heading h2 {
+  font-size:clamp(27px,4vw,39px);
+  margin:12px 0;
+  font-weight:900;
+}
+
+.section-heading h2 span { color:var(--pink); }
+
+.section-heading p {
+  color:#bdb2da;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* GAME SELECTOR */
+
+.game-selector {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+}
+
+.game-card {
+  position:relative;
+  padding:30px;
+  border-radius:24px;
+  overflow:hidden;
+  color:#24144c;
+  transition:.3s;
+}
+
+.game-card:hover {
+  transform:translateY(-8px);
+}
+
+.quiz-card {
+  background:linear-gradient(140deg,#ffe7a2,#ffb5cb);
+}
+
+.asteroid-card {
+  background:linear-gradient(140deg,#b7f5ee,#8ccef4);
+}
+
+.game-card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.game-art {
+  text-align:center;
+  font-size:75px;
+  padding:25px 0;
+  animation:planet-float 4s ease-in-out infinite;
+}
+
+.game-card h3 {
+  font-size:24px;
+  font-weight:900;
+  margin-bottom:8px;
+}
+
+.game-card p {
+  font-size:12px;
+  line-height:1.8;
+  opacity:.8;
+  margin-bottom:20px;
+}
+
+.game-button {
+  display:inline-block;
+  background:#28145e;
+  color:white;
+  padding:12px 21px;
+  border-radius:25px;
+  font-size:11px;
+  font-weight:900;
+  border:0;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.game-button:hover {
+  background:#6b248e;
+  transform:translateY(-3px);
+}
+
+/* GAME PANELS */
+
+.game-panel {
+  display:none;
+  background:linear-gradient(145deg,#1d104c,#2b145e);
+  border:1px solid #ffffff20;
+  border-radius:25px;
+  padding:35px;
+  margin-top:35px;
+  box-shadow:0 20px 55px #05021b66;
+  animation:panel-in .4s ease;
+}
+
+.game-panel.active { display:block; }
+
+@keyframes panel-in {
+  from { opacity:0; transform:translateY(15px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.game-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.game-top h2 {
+  font-family:var(--display);
+  font-size:20px;
+  color:var(--yellow);
+}
+
+.game-label {
+  color:var(--cyan);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.close-game {
+  border:1px solid #ffffff30;
+  background:#ffffff10;
+  color:#fff;
+  border-radius:20px;
+  padding:9px 15px;
+  cursor:pointer;
+  font-size:11px;
+}
+
+/* QUIZ */
+
+.quiz-stats {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.stat {
+  background:#ffffff10;
+  padding:12px 18px;
+  border-radius:12px;
+  flex:1;
+  text-align:center;
+}
+
+.stat small {
+  display:block;
+  color:#bdb2da;
+  font-size:10px;
+}
+
+.stat strong {
+  display:block;
+  color:var(--yellow);
+  font-size:19px;
+  margin-top:4px;
+}
+
+.progress-track {
+  width:100%;
+  height:8px;
+  background:#ffffff18;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:30px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--pink),var(--yellow));
+  transition:width .3s;
+}
+
+.question-number {
+  color:var(--cyan);
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-bottom:12px;
+}
+
+.question-text {
+  font-size:clamp(18px,3vw,25px);
+  font-weight:900;
+  line-height:1.5;
+  margin-bottom:25px;
+}
+
+.answer-options {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.answer-btn {
+  text-align:left;
+  padding:17px;
+  border-radius:14px;
+  border:1px solid #ffffff25;
+  background:#ffffff09;
+  color:#eee8ff;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+.answer-btn:hover:not(:disabled) {
+  background:#69339b;
+  border-color:var(--pink);
+  transform:translateY(-2px);
+}
+
+.answer-btn.correct {
+  background:#167e6577;
+  border-color:#60f2cf;
+  color:#8fffe1;
+}
+
+.answer-btn.wrong {
+  background:#b82d5977;
+  border-color:#ff719c;
+  color:#ffc1d3;
+}
+
+.answer-btn:disabled { cursor:default; }
+
+.feedback {
+  min-height:28px;
+  margin-top:20px;
+  font-size:13px;
+  font-weight:800;
+}
+
+.next-button {
+  display:none;
+  margin-top:15px;
+  padding:13px 25px;
+  border:none;
+  border-radius:25px;
+  background:var(--yellow);
+  color:#28145e;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.next-button.show { display:inline-block; }
+
+.result-screen {
+  display:none;
+  text-align:center;
+  padding:35px 10px;
+}
+
+.result-screen.show { display:block; }
+
+.result-emoji {
+  font-size:65px;
+  margin-bottom:15px;
+}
+
+.result-screen h2 {
+  font-family:var(--display);
+  font-size:clamp(24px,4vw,36px);
+  color:var(--yellow);
+  margin-bottom:15px;
+}
+
+.result-screen p {
+  color:#d5cbea;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.result-score {
+  font-size:50px;
+  font-weight:900;
+  color:var(--pink);
+  margin:15px 0;
+}
+
+/* ASTEROID GAME */
+
+.game-instructions {
+  text-align:center;
+  color:#bdb2da;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.arcade-screen {
+  position:relative;
+  width:100%;
+  height:440px;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #ffffff30;
+  background:
+    radial-gradient(circle at 50% 50%,#2e1b66,#10072f 80%);
+}
+
+.arcade-stars {
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 80px 90px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 160px 40px,#fff 98%,transparent);
+  background-size:180px 150px;
+  opacity:.6;
+}
+
+.arcade-score {
+  position:absolute;
+  z-index:3;
+  top:15px;
+  left:18px;
+  font-family:var(--display);
+  font-size:13px;
+  color:var(--yellow);
+}
+
+.arcade-best {
+  position:absolute;
+  z-index:3;
+  top:38px;
+  left:18px;
+  font-size:10px;
+  color:#c6b9e6;
+}
+
+.player {
+  position:absolute;
+  z-index:2;
+  width:52px;
+  height:52px;
+  left:50%;
+  bottom:30px;
+  transform:translateX(-50%);
+  display:grid;
+  place-items:center;
+  font-size:37px;
+  filter:drop-shadow(0 0 12px #69e8f1);
+  user-select:none;
+}
+
+.asteroid {
+  position:absolute;
+  z-index:2;
+  top:-55px;
+  font-size:35px;
+  user-select:none;
+  pointer-events:none;
+}
+
+.game-overlay {
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:#10072fbd;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+.game-overlay.hidden { display:none; }
+
+.game-overlay h3 {
+  font-family:var(--display);
+  color:var(--yellow);
+  font-size:clamp(22px,4vw,32px);
+  margin-bottom:12px;
+}
+
+.game-overlay p {
+  font-size:13px;
+  color:#e1d5f0;
+  line-height:1.8;
+  max-width:400px;
+}
+
+.arcade-start {
+  margin-top:20px;
+  padding:13px 27px;
+  border:0;
+  border-radius:25px;
+  background:var(--yellow);
+  color:#28145e;
+  font-size:12px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.arcade-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:20px;
+}
+
+.control-btn {
+  width:65px;
+  height:55px;
+  border-radius:15px;
+  background:#522080;
+  border:1px solid #ffffff30;
+  color:white;
+  font-size:24px;
+  cursor:pointer;
+  touch-action:none;
+  user-select:none;
+}
+
+.control-btn:active {
+  background:#a137a5;
+  transform:scale(.95);
+}
+
+.control-help {
+  font-size:11px;
+  color:#aaa0c9;
+  text-align:center;
+  margin-top:14px;
+}
+
+/* GAME TIPS */
+
+.tips-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.tip-card {
+  padding:23px;
+  border:1px solid #ffffff18;
+  border-radius:18px;
+  background:#21114e;
+}
+
+.tip-card span {
+  font-size:30px;
+}
+
+.tip-card h3 {
+  font-size:15px;
+  margin:12px 0 7px;
+}
+
+.tip-card p {
+  color:#bdb2da;
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background:#090522;
+  padding:58px 6% 20px;
+  border-top:1px solid #ffffff16;
+}
+
+.footer-top {
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  padding-bottom:45px;
+}
+
+.footer-brand {
+  display:inline-block;
+  margin-bottom:13px;
+}
+
+.footer-brand-col p {
+  max-width:290px;
+  color:#aaa0c9;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.social-dots {
+  display:flex;
+  gap:9px;
+  margin-top:20px;
+}
+
+.social-dots a {
+  width:31px;
+  height:31px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#24134f;
+  color:var(--yellow);
+  font-size:12px;
+  font-weight:900;
+}
+
+.footer-made {
+  display:inline-block;
+  margin-top:17px;
+  color:var(--pink);
+  font-size:11px;
+}
+
+.footer-links {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.footer-links h4 {
+  font-family:var(--display);
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--cyan);
+  margin:5px 0 8px;
+}
+
+.footer-links a {
+  font-size:12px;
+  color:#bcb3d5;
+  transition:.2s;
+}
+
+.footer-links a:hover {
+  color:var(--yellow);
+  transform:translateX(3px);
+}
+
+.footer-bottom {
+  max-width:1200px;
+  margin:auto;
+  border-top:1px solid #ffffff18;
+  padding-top:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#a39abf;
+  font-family:var(--display);
+  font-size:8px;
+  letter-spacing:1.3px;
+}
+
+.footer-bottom b {
+  color:var(--pink);
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .main-nav { gap:13px; }
+  .main-nav a { font-size:10px; }
+
+  .footer-top {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .site-header {
+    min-height:70px;
+    padding:0 5%;
+  }
+
+  .menu-toggle { display:block; }
+
+  .main-nav {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:20px;
+    background:#10072f;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    border-top:1px solid #ffffff18;
+  }
+
+  .main-nav.show { display:flex; }
+
+  .main-nav a {
+    padding:13px;
+    font-size:13px;
+  }
+
+  .nav-cta { display:none; }
+
+  .games-hero {
+    min-height:350px;
+    padding:65px 7%;
+  }
+
+  .hero-decoration {
+    right:5%;
+    top:80%;
+    font-size:85px;
+  }
+
+  .game-selector { grid-template-columns:1fr; }
+
+  .game-panel { padding:20px 15px; }
+
+  .answer-options { grid-template-columns:1fr; }
+
+  .quiz-stats { gap:8px; }
+
+  .stat { padding:10px 5px; }
+
+  .arcade-screen { height:390px; }
+
+  .tips-grid { grid-template-columns:1fr; }
+
+  .footer-top { grid-template-columns:1fr 1fr; }
+
+  .footer-bottom {
+    flex-direction:column;
+    line-height:1.8;
+  }
+}
+
+@media(max-width:400px) {
+  .footer-top { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="space-background" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="stars stars-two"></div>
+  <div class="nebula nebula-one"></div>
+  <div class="nebula nebula-two"></div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a class="active" href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">Start Adventure 🚀</a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="games-hero">
+
+  <div class="hero-content">
+    <span class="eyebrow">✦ PLAY · LEARN · DISCOVER</span>
+
+    <h1>Space <span>Game Zone!</span></h1>
+
+    <p>
+      Ready for an adventure, astronaut?
+      Test your space knowledge, dodge dangerous asteroids
+      and become a legendary space explorer!
+    </p>
+  </div>
+
+  <div class="hero-decoration">🪐</div>
+
+</section>
+
+
+<!-- GAME SELECTOR -->
+<section class="container">
+
+  <div class="section-heading">
+    <span class="kicker">🎮 CHOOSE YOUR ADVENTURE</span>
+    <h2>Two Games. <span>Endless Fun!</span></h2>
+    <p>
+      Pick a game and start your mission.
+      Every challenge is a new opportunity to explore.
+    </p>
+  </div>
+
+  <div class="game-selector">
+
+    <article class="game-card quiz-card">
+
+      <div class="game-card-top">
+        <span>KNOWLEDGE CHALLENGE</span>
+        <span>01 / 02</span>
+      </div>
+
+      <div class="game-art">🧠🚀</div>
+
+      <h3>Mission Control Quiz</h3>
+
+      <p>
+        How much do you know about NASA?
+        Answer 15 questions about the Moon, Mars,
+        Voyager and historic space missions.
+      </p>
+
+      <button class="game-button" onclick="openGame('quiz')">
+        Start Quiz →
+      </button>
+
+    </article>
+
+
+    <article class="game-card asteroid-card">
+
+      <div class="game-card-top">
+        <span>ARCADE SURVIVAL</span>
+        <span>02 / 02</span>
+      </div>
+
+      <div class="game-art">👨‍🚀☄️</div>
+
+      <h3>Save the Astronaut</h3>
+
+      <p>
+        An asteroid storm is coming!
+        Move your astronaut, avoid the falling rocks
+        and survive as long as possible.
+      </p>
+
+      <button class="game-button" onclick="openGame('arcade')">
+        Play Arcade →
+      </button>
+
+    </article>
+
+  </div>
+
+
+  <!-- QUIZ PANEL -->
+  <div class="game-panel" id="quiz-panel">
+
+    <div class="game-top">
+      <div>
+        <span class="game-label">MISSION 01 · KNOWLEDGE TEST</span>
+        <h2>Mission Control Quiz</h2>
+      </div>
+
+      <button class="close-game" onclick="closeGame('quiz')">
+        ✕ Close
+      </button>
+    </div>
+
+    <div id="quiz-play">
+
+      <div class="quiz-stats">
+
+        <div class="stat">
+          <small>QUESTION</small>
+          <strong id="question-count">1 / 15</strong>
+        </div>
+
+        <div class="stat">
+          <small>YOUR SCORE</small>
+          <strong id="quiz-score">0</strong>
+        </div>
+
+        <div class="stat">
+          <small>TIME LEFT</small>
+          <strong id="quiz-timer">20</strong>
+        </div>
+
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quiz-progress"></div>
+      </div>
+
+      <div class="question-number" id="question-number">
+        QUESTION 01
+      </div>
+
+      <h3 class="question-text" id="question-text">
+        Loading question...
+      </h3>
+
+      <div class="answer-options" id="answer-options"></div>
+
+      <div class="feedback" id="quiz-feedback" aria-live="polite"></div>
+
+      <button class="next-button" id="next-question">
+        Next Question →
+      </button>
+
+    </div>
+
+
+    <div class="result-screen" id="quiz-result">
+
+      <div class="result-emoji" id="result-emoji">🏆</div>
+
+      <h2 id="result-title">Mission Complete!</h2>
+
+      <div class="result-score" id="final-score">0 / 15</div>
+
+      <p id="result-message"></p>
+
+      <button class="game-button" onclick="startQuiz()">
+        Play Again ↻
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ARCADE PANEL -->
+  <div class="game-panel" id="arcade-panel">
+
+    <div class="game-top">
+      <div>
+        <span class="game-label">MISSION 02 · SURVIVAL MODE</span>
+        <h2>Save the Astronaut</h2>
+      </div>
+
+      <button class="close-game" onclick="closeGame('arcade')">
+        ✕ Close
+      </button>
+    </div>
+
+    <p class="game-instructions">
+      Move left and right to dodge the falling asteroids.
+      Don't let them hit your astronaut!
+    </p>
+
+    <div class="arcade-screen" id="arcade-screen">
+
+      <div class="arcade-stars"></div>
+
+      <div class="arcade-score">
+        SCORE: <span id="arcade-score">0</span>
+      </div>
+
+      <div class="arcade-best">
+        BEST: <span id="arcade-best">0</span>
+      </div>
+
+      <div class="player" id="player">👨‍🚀</div>
+
+      <div class="game-overlay" id="game-overlay">
+
+        <h3 id="overlay-title">Ready, Astronaut?</h3>
+
+        <p id="overlay-message">
+          Dodge the asteroids and survive the cosmic storm.
+          How long can you last?
+        </p>
+
+        <button class="arcade-start" id="arcade-start">
+          Start Mission 🚀
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="arcade-controls">
+
+      <button class="control-btn" id="move-left"
+        aria-label="Move left">←</button>
+
+      <button class="control-btn" id="move-right"
+        aria-label="Move right">→</button>
+
+    </div>
+
+    <p class="control-help">
+      Desktop: Use ← → arrow keys or A / D keys.
+      Mobile: Hold the buttons to move.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- TIPS -->
+<section class="container">
+
+  <div class="section-heading">
+    <span class="kicker">✨ EXPLORER TIPS</span>
+    <h2>Become a Space <span>Champion</span></h2>
+    <p>Some helpful tips before your next mission.</p>
+  </div>
+
+  <div class="tips-grid">
+
+    <article class="tip-card">
+      <span>🧠</span>
+      <h3>Think Carefully</h3>
+      <p>
+        Read every quiz question carefully.
+        Some answers may look similar!
+      </p>
+    </article>
+
+    <article class="tip-card">
+      <span>⚡</span>
+      <h3>Stay Alert</h3>
+      <p>
+        Watch the falling asteroids and move
+        before they reach your astronaut.
+      </p>
+    </article>
+
+    <article class="tip-card">
+      <span>🏆</span>
+      <h3>Keep Practicing</h3>
+      <p>
+        Replay the games, improve your score
+        and discover something new every time.
+      </p>
+    </article>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten heroes of space.
+      </p>
+
+      <div class="social-dots">
+        <a href="https://www.nasa.gov/"
+          target="_blank" rel="noopener">N</a>
+        <a href="https://images.nasa.gov/"
+          target="_blank" rel="noopener">✦</a>
+        <a href="sources.html">↗</a>
+      </div>
+
+      <span class="footer-made">Made with curiosity 💜</span>
+
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE WORLDS</h4>
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>DISCOVER</h4>
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>SPACE ARCHIVE</h4>
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACE ARCHIVE</span>
+    <span>Created for the NASA Space Apps Challenge</span>
+    <b>KEEP LOOKING UP! ✨</b>
+  </div>
+
+</footer>
+
+
+<script>
+
+/* NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("show");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".main-nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("show");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+
+/* GAME NAVIGATION */
+
+function openGame(game) {
+
+  document.getElementById("quiz-panel").classList.remove("active");
+  document.getElementById("arcade-panel").classList.remove("active");
+
+  if (game === "quiz") {
+    document.getElementById("quiz-panel").classList.add("active");
+    startQuiz();
+  }
+
+  if (game === "arcade") {
+    document.getElementById("arcade-panel").classList.add("active");
+    resetArcade();
+  }
+
+  setTimeout(() => {
+    document.getElementById(game === "quiz" ? "quiz-panel" : "arcade-panel")
+      .scrollIntoView({behavior:"smooth",block:"start"});
+  },100);
+}
+
+function closeGame(game) {
+
+  if (game === "quiz") {
+    clearInterval(quizInterval);
+    document.getElementById("quiz-panel").classList.remove("active");
+  }
+
+  if (game === "arcade") {
+    stopArcade();
+    document.getElementById("arcade-panel").classList.remove("active");
+  }
+
+}
+
+
+/* MISSION CONTROL QUIZ */
+
+const questions = [
+
+  {
+    q:"Which mission first landed humans on the Moon?",
+    options:["Apollo 8","Apollo 11","Apollo 13","Gemini 4"],
+    answer:1,
+    info:"Apollo 11 landed Neil Armstrong and Buzz Aldrin on the Moon in July 1969."
+  },
+
+  {
+    q:"What was the name of the first Mars rover?",
+    options:["Curiosity","Perseverance","Sojourner","Spirit"],
+    answer:2,
+    info:"Sojourner was the first successful rover to operate on Mars in 1997."
+  },
+
+  {
+    q:"Which planet is known as the Red Planet?",
+    options:["Venus","Mars","Jupiter","Mercury"],
+    answer:1,
+    info:"Mars appears reddish because of iron oxide, commonly called rust, on its surface."
+  },
+
+  {
+    q:"Which spacecraft carries the Golden Record?",
+    options:["Voyager 1 and 2","Apollo 11","Pioneer 10 only","Curiosity"],
+    answer:0,
+    info:"Both Voyager spacecraft carry a Golden Record containing sounds and images from Earth."
+  },
+
+  {
+    q:"What was the first artificial satellite in space?",
+    options:["Explorer 1","Sputnik 1","Vostok 1","Luna 2"],
+    answer:1,
+    info:"Sputnik 1 was launched by the Soviet Union on October 4, 1957."
+  },
+
+  {
+    q:"Which rover explored Mars and found evidence of ancient water?",
+    options:["Opportunity","Hubble","Voyager 2","Parker Solar Probe"],
+    answer:0,
+    info:"Opportunity discovered strong evidence that liquid water once existed on ancient Mars."
+  },
+
+  {
+    q:"What is the name of NASA's famous space telescope launched in 1990?",
+    options:["Kepler","Hubble","Webb","Chandra"],
+    answer:1,
+    info:"The Hubble Space Telescope was launched aboard Space Shuttle Discovery in 1990."
+  },
+
+  {
+    q:"Which spacecraft became the first human-made object to enter interstellar space?",
+    options:["Voyager 1","New Horizons","Pioneer 11","Cassini"],
+    answer:0,
+    info:"Voyager 1 crossed the heliopause and entered interstellar space in 2012."
+  },
+
+  {
+    q:"What is the main purpose of a rover?",
+    options:[
+      "To carry astronauts",
+      "To explore planetary surfaces",
+      "To create stars",
+      "To orbit Earth"
+    ],
+    answer:1,
+    info:"Rovers travel across planetary surfaces to study rocks, soil and the environment."
+  },
+
+  {
+    q:"Which mission successfully landed the first humans on the Moon?",
+    options:["Apollo 11","Apollo 12","Apollo 15","Apollo 17"],
+    answer:0,
+    info:"Apollo 11 achieved the first crewed lunar landing on July 20, 1969."
+  },
+
+  {
+    q:"What powers many spacecraft far from the Sun?",
+    options:[
+      "Wind turbines",
+      "Radioisotope power systems",
+      "Petrol engines",
+      "Coal"
+    ],
+    answer:1,
+    info:"Radioisotope power systems provide reliable electricity and heat for distant missions."
+  },
+
+  {
+    q:"Which planet has the largest volcano in our Solar System?",
+    options:["Earth","Venus","Mars","Saturn"],
+    answer:2,
+    info:"Olympus Mons on Mars is the largest known volcano in the Solar System."
+  },
+
+  {
+    q:"What is the name of NASA's Mars helicopter?",
+    options:["Dragonfly","Ingenuity","Spirit","Viking"],
+    answer:1,
+    info:"Ingenuity demonstrated powered, controlled flight on another planet."
+  },
+
+  {
+    q:"Which spacecraft visited Pluto in 2015?",
+    options:["Cassini","Galileo","New Horizons","Juno"],
+    answer:2,
+    info:"NASA's New Horizons spacecraft made the first close flyby of Pluto in July 2015."
+  },
+
+  {
+    q:"What is the name of the first reusable space shuttle?",
+    options:["Atlantis","Columbia","Endeavour","Discovery"],
+    answer:1,
+    info:"Space Shuttle Columbia was NASA's first space shuttle to fly into orbit in 1981."
+  }
+
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizTime = 20;
+let quizInterval = null;
+let answered = false;
+
+function startQuiz() {
+
+  clearInterval(quizInterval);
+
+  currentQuestion = 0;
+  quizScore = 0;
+  quizTime = 20;
+
+  document.getElementById("quiz-play").style.display = "block";
+  document.getElementById("quiz-result").classList.remove("show");
+
+  showQuestion();
+}
+
+function showQuestion() {
+
+  answered = false;
+  quizTime = 20;
+
+  const q = questions[currentQuestion];
+
+  document.getElementById("question-count").textContent =
+    `${currentQuestion + 1} / ${questions.length}`;
+
+  document.getElementById("quiz-score").textContent = quizScore;
+
+  document.getElementById("quiz-timer").textContent = quizTime;
+
+  document.getElementById("question-number").textContent =
+    `QUESTION ${String(currentQuestion + 1).padStart(2,"0")}`;
+
+  document.getElementById("question-text").textContent = q.q;
+
+  document.getElementById("quiz-progress").style.width =
+    `${(currentQuestion / questions.length) * 100}%`;
+
+  document.getElementById("quiz-feedback").textContent = "";
+
+  document.getElementById("next-question").classList.remove("show");
+
+  const optionsContainer = document.getElementById("answer-options");
+
+  optionsContainer.innerHTML = "";
+
+  q.options.forEach((option,index) => {
+
+    const btn = document.createElement("button");
+
+    btn.className = "answer-btn";
+    btn.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+
+    btn.addEventListener("click", () => checkAnswer(index));
+
+    optionsContainer.appendChild(btn);
+
+  });
+
+  clearInterval(quizInterval);
+
+  quizInterval = setInterval(() => {
+
+    quizTime--;
+
+    document.getElementById("quiz-timer").textContent = quizTime;
+
+    if (quizTime <= 0) {
+
+      clearInterval(quizInterval);
+
+      if (!answered) {
+        checkAnswer(-1);
+      }
+
+    }
+
+  },1000);
+
+}
+
+function checkAnswer(selected) {
+
+  if (answered) return;
+
+  answered = true;
+
+  clearInterval(quizInterval);
+
+  const q = questions[currentQuestion];
+
+  const buttons = document.querySelectorAll(".answer-btn");
+
+  buttons.forEach((btn,index) => {
+
+    btn.disabled = true;
+
+    if (index === q.answer) {
+      btn.classList.add("correct");
+    }
+
+    if (index === selected && selected !== q.answer) {
+      btn.classList.add("wrong");
+    }
+
+  });
+
+  const feedback = document.getElementById("quiz-feedback");
+
+  if (selected === q.answer) {
+
+    quizScore++;
+
+    feedback.style.color = "#60f2cf";
+    feedback.textContent = "✓ Correct! " + q.info;
+
+  } else if (selected === -1) {
+
+    feedback.style.color = "#ffb6c8";
+    feedback.textContent = "⏰ Time's up! " + q.info;
+
+  } else {
+
+    feedback.style.color = "#ffb6c8";
+    feedback.textContent = "✗ Not quite! " + q.info;
+
+  }
+
+  document.getElementById("quiz-score").textContent = quizScore;
+
+  const nextBtn = document.getElementById("next-question");
+
+  nextBtn.classList.add("show");
+
+  nextBtn.textContent =
+    currentQuestion === questions.length - 1
+      ? "See Final Result →"
+      : "Next Question →";
+
+}
+
+document.getElementById("next-question").addEventListener("click",() => {
+
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showQuizResult();
+  }
+
+});
+
+function showQuizResult() {
+
+  clearInterval(quizInterval);
+
+  document.getElementById("quiz-play").style.display = "none";
+
+  const result = document.getElementById("quiz-result");
+
+  result.classList.add("show");
+
+  document.getElementById("final-score").textContent =
+    `${quizScore} / ${questions.length}`;
+
+  let emoji = "🌟";
+  let title = "Mission Completed!";
+  let message = "Great effort! Keep exploring and learning about space.";
+
+  if (quizScore >= 13) {
+
+    emoji = "🏆";
+    title = "Space Genius!";
+    message = "Incredible! You are an expert space explorer!";
+
+  } else if (quizScore >= 9) {
+
+    emoji = "🚀";
+    title = "Amazing Explorer!";
+    message = "Excellent work! You know a lot about space missions.";
+
+  } else if (quizScore >= 5) {
+
+    emoji = "🌙";
+    title = "Good Job, Astronaut!";
+    message = "You are learning fast. Keep discovering new things!";
+
+  }
+
+  document.getElementById("result-emoji").textContent = emoji;
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-message").textContent = message;
+
+  document.getElementById("quiz-progress").style.width = "100%";
+
+}
+
+
+/* SAVE THE ASTRONAUT ARCADE GAME */
+
+const arcadeScreen = document.getElementById("arcade-screen");
+const player = document.getElementById("player");
+
+const overlay = document.getElementById("game-overlay");
+const arcadeStart = document.getElementById("arcade-start");
+
+let arcadeRunning = false;
+let arcadeScore = 0;
+let arcadeBest = 0;
+let playerX = 50;
+let moveDirection = 0;
+
+let asteroids = [];
+let animationFrame = null;
+let lastTime = 0;
+let spawnTimer = 0;
+let scoreTimer = 0;
+
+let arcadeDifficulty = 1;
+
+try {
+  arcadeBest = Number(localStorage.getItem("spaceArchiveBest")) || 0;
+} catch(error) {
+  arcadeBest = 0;
+}
+
+document.getElementById("arcade-best").textContent = arcadeBest;
+
+function resetArcade() {
+
+  stopArcade();
+
+  arcadeScore = 0;
+  playerX = 50;
+
+  asteroids.forEach(a => a.element.remove());
+  asteroids = [];
+
+  player.style.left = "50%";
+
+  document.getElementById("arcade-score").textContent = "0";
+
+  document.getElementById("overlay-title").textContent = "Ready, Astronaut?";
+
+  document.getElementById("overlay-message").textContent =
+    "Dodge the asteroids and survive the cosmic storm. How long can you last?";
+
+  arcadeStart.textContent = "Start Mission 🚀";
+
+  overlay.classList.remove("hidden");
+
+}
+
+function startArcade() {
+
+  if (arcadeRunning) return;
+
+  asteroids.forEach(a => a.element.remove());
+  asteroids = [];
+
+  arcadeScore = 0;
+  playerX = 50;
+  spawnTimer = 0;
+  scoreTimer = 0;
+  arcadeDifficulty = 1;
+
+  player.style.left = "50%";
+
+  document.getElementById("arcade-score").textContent = "0";
+
+  overlay.classList.add("hidden");
+
+  arcadeRunning = true;
+
+  lastTime = performance.now();
+
+  animationFrame = requestAnimationFrame(gameLoop);
+
+}
+
+function stopArcade() {
+
+  arcadeRunning = false;
+
+  if (animationFrame) {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  }
+
+}
+
+function createAsteroid() {
+
+  const asteroid = document.createElement("div");
+
+  asteroid.className = "asteroid";
+
+  const asteroidTypes = ["☄️","🪨","☄️","🪨","☄️"];
+
+  asteroid.textContent =
+    asteroidTypes[Math.floor(Math.random() * asteroidTypes.length)];
+
+  const width = arcadeScreen.clientWidth;
+
+  const x = 25 + Math.random() * (width - 50);
+
+  asteroid.style.left = x + "px";
+
+  arcadeScreen.appendChild(asteroid);
+
+  asteroids.push({
+    element:asteroid,
+    x:x,
+    y:-55,
+    speed:(160 + Math.random() * 100) * arcadeDifficulty,
+    size:35
+  });
+
+}
+
+function movePlayer() {
+
+  if (!arcadeRunning) return;
+
+  playerX += moveDirection * 0.75;
+
+  playerX = Math.max(6,Math.min(94,playerX));
+
+  player.style.left = playerX + "%";
+
+}
+
+function gameLoop(timestamp) {
+
+  if (!arcadeRunning) return;
+
+  const delta = Math.min((timestamp - lastTime) / 1000,0.05);
+
+  lastTime = timestamp;
+
+  arcadeDifficulty = 1 + Math.floor(arcadeScore / 100) * 0.15;
+
+  movePlayer();
+
+  spawnTimer += delta;
+  scoreTimer += delta;
+
+  const spawnDelay = Math.max(0.35,1.05 - arcadeScore / 800);
+
+  if (spawnTimer >= spawnDelay) {
+    createAsteroid();
+    spawnTimer = 0;
+  }
+
+  if (scoreTimer >= 0.5) {
+
+    arcadeScore += 5;
+    scoreTimer = 0;
+
+    document.getElementById("arcade-score").textContent = arcadeScore;
+
+  }
+
+  const screenHeight = arcadeScreen.clientHeight;
+  const screenWidth = arcadeScreen.clientWidth;
+
+  const playerRect = {
+    left:playerX / 100 * screenWidth - 16,
+    right:playerX / 100 * screenWidth + 16,
+    top:screenHeight - 75,
+    bottom:screenHeight - 25
+  };
+
+  for (let i = asteroids.length - 1; i >= 0; i--) {
+
+    const a = asteroids[i];
+
+    a.y += a.speed * delta;
+
+    a.element.style.top = a.y + "px";
+
+    const asteroidRect = {
+      left:a.x - 15,
+      right:a.x + 15,
+      top:a.y + 5,
+      bottom:a.y + 35
+    };
+
+    const collision =
+      playerRect.left < asteroidRect.right &&
+      playerRect.right > asteroidRect.left &&
+      playerRect.top < asteroidRect.bottom &&
+      playerRect.bottom > asteroidRect.top;
+
+    if (collision) {
+      endArcade();
+      return;
+    }
+
+    if (a.y > screenHeight + 60) {
+
+      a.element.remove();
+      asteroids.splice(i,1);
+
+    }
+
+  }
+
+  animationFrame = requestAnimationFrame(gameLoop);
+
+}
+
+function endArcade() {
+
+  stopArcade();
+
+  if (arcadeScore > arcadeBest) {
+
+    arcadeBest = arcadeScore;
+
+    try {
+      localStorage.setItem("spaceArchiveBest",arcadeBest);
+    } catch(error) {
+      console.warn("Best score could not be saved.");
+    }
+
+    document.getElementById("arcade-best").textContent = arcadeBest;
+
+  }
+
+  document.getElementById("overlay-title").textContent = "Mission Failed!";
+
+  document.getElementById("overlay-message").textContent =
+    `Your astronaut survived for a score of ${arcadeScore}. ` +
+    `Best score: ${arcadeBest}. Ready for another mission?`;
+
+  arcadeStart.textContent = "Try Again ↻";
+
+  overlay.classList.remove("hidden");
+
+}
+
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown",event => {
+
+  if (!arcadeRunning) return;
+
+  if (
+    ["ArrowLeft","ArrowRight"," "].includes(event.key)
+  ) {
+    event.preventDefault();
+  }
+
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    moveDirection = -1;
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    moveDirection = 1;
+  }
+
+});
+
+document.addEventListener("keyup",event => {
+
+  if (
+    event.key === "ArrowLeft" ||
+    event.key === "ArrowRight" ||
+    event.key.toLowerCase() === "a" ||
+    event.key.toLowerCase() === "d"
+  ) {
+    moveDirection = 0;
+  }
+
+});
+
+
+/* MOBILE TOUCH CONTROLS */
+
+function setupTouchButton(id,direction) {
+
+  const button = document.getElementById(id);
+
+  const startMove = event => {
+
+    event.preventDefault();
+    moveDirection = direction;
+
+  };
+
+  const stopMove = event => {
+
+    event.preventDefault();
+    if (moveDirection === direction) moveDirection = 0;
+
+  };
+
+  button.addEventListener("pointerdown",startMove);
+  button.addEventListener("pointerup",stopMove);
+  button.addEventListener("pointerleave",stopMove);
+  button.addEventListener("pointercancel",stopMove);
+
+}
+
+setupTouchButton("move-left",-1);
+setupTouchButton("move-right",1);
+
+arcadeStart.addEventListener("click",startArcade);
+
+
+/* RESET WHEN LEAVING PAGE */
+
+window.addEventListener("blur",() => {
+  moveDirection = 0;
+});
+
+</script>
+
+</body>
+</html>

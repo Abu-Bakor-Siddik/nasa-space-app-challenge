@@ -1,0 +1,183 @@
+/* =========================================================
+   SPACE ARCHIVE — Kid-friendly enhancements
+   Story Time, Space Guides, Robot Memory Quest, Robot Match
+   All classes start with "sa-" so they never clash with
+   style.css / home.css / responsive.css
+   ========================================================= */
+:root{
+  --sa-ink:#160b43; --sa-deep:#0c0628; --sa-pink:#ff5fa2; --sa-pink2:#ffb3d1;
+  --sa-cyan:#5ee7ff; --sa-gold:#ffd447; --sa-violet:#8a6bff; --sa-white:#fffaff;
+}
+.sa-section{position:relative;max-width:1180px;margin:0 auto;padding:70px 22px;color:var(--sa-white);font-family:'Nunito',system-ui,sans-serif}
+.sa-kicker{display:inline-block;font-weight:900;letter-spacing:1.5px;font-size:.85rem;color:var(--sa-gold);margin-bottom:8px}
+.sa-title{font-family:'Mochiy Pop One','Nunito',sans-serif;font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 10px}
+.sa-title span{background:linear-gradient(90deg,var(--sa-pink2),var(--sa-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa-sub{font-size:1.08rem;opacity:.9;max-width:640px;margin:0 0 28px;line-height:1.6}
+.sa-center{text-align:center}.sa-center .sa-sub{margin-left:auto;margin-right:auto}
+.sa-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Mochiy Pop One','Nunito',sans-serif;font-size:1.05rem;color:#fff;border:0;cursor:pointer;
+  padding:13px 26px;border-radius:999px;text-decoration:none;background:linear-gradient(180deg,#ff7db6,#e83f8a);
+  box-shadow:0 5px 0 #a3215d,0 8px 20px rgba(255,95,162,.4);transition:transform .12s}
+.sa-btn:hover{transform:translateY(-2px)}.sa-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a3215d}
+.sa-btn.sa-blue{background:linear-gradient(180deg,#6fe9ff,#2fa8ff);box-shadow:0 5px 0 #1b62a8,0 8px 20px rgba(94,231,255,.35)}
+.sa-btn.sa-yellow{color:#2a1a5e;background:linear-gradient(180deg,#ffe680,#ffc81f);box-shadow:0 5px 0 #b38f00,0 8px 20px rgba(255,212,71,.35)}
+.sa-btn.sa-ghost{background:rgba(255,255,255,.1);box-shadow:none;border:2px solid rgba(255,255,255,.35);font-size:.92rem;padding:9px 16px}
+.sa-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sa-btn:focus-visible,.sa-card:focus-visible,.sa-tab:focus-visible{outline:4px solid var(--sa-gold);outline-offset:3px}
+
+/* ---------- hero game badge ---------- */
+.sa-hero-game{display:inline-flex;align-items:center;gap:10px;margin:18px 0 6px;padding:10px 18px 10px 10px;border-radius:999px;text-decoration:none;
+  color:#fff;font-family:'Nunito',sans-serif;font-weight:900;background:rgba(255,95,162,.18);border:2px solid var(--sa-pink);
+  box-shadow:0 0 22px rgba(255,95,162,.35);animation:sa-glow 2.4s ease-in-out infinite;position:relative;z-index:3}
+.sa-hero-game b{background:var(--sa-gold);color:#2a1a5e;padding:3px 10px;border-radius:999px;font-size:.78rem;letter-spacing:1px}
+@keyframes sa-glow{50%{box-shadow:0 0 34px rgba(255,95,162,.7)}}
+
+/* ---------- guides strip ---------- */
+.sa-guides{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(138,107,255,.25),rgba(255,95,162,.18));
+  border-radius:34px;padding:26px 30px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.sa-guides-art{display:flex;align-items:flex-end;position:relative}
+.sa-guides-art .sa-mira{width:170px}
+.sa-guides-art .sa-bip{width:80px;margin-left:-14px;margin-bottom:90px;animation:sa-bob 2.2s ease-in-out infinite}
+@keyframes sa-bob{50%{transform:translateY(-10px)}}
+.sa-bubble{position:relative;background:#fffaff;color:#2a1a5e;border-radius:26px;padding:20px 24px 44px;font-weight:800;font-size:1.15rem;line-height:1.55;
+  box-shadow:0 0 0 4px var(--sa-pink),0 12px 30px rgba(0,0,0,.35);cursor:pointer;min-height:120px}
+.sa-bubble::before{content:"";position:absolute;left:-18px;top:40px;border:12px solid transparent;border-right:16px solid var(--sa-pink)}
+.sa-bubble .sa-name{position:absolute;top:-16px;left:20px;background:var(--sa-pink);color:#fff;font-family:'Mochiy Pop One',sans-serif;font-weight:400;
+  font-size:.9rem;padding:4px 14px;border-radius:12px;box-shadow:0 3px 0 #a3215d}
+.sa-bubble .sa-next{position:absolute;right:18px;bottom:12px;font-size:.85rem;color:var(--sa-pink);animation:sa-blink 1s infinite}
+@keyframes sa-blink{50%{opacity:.3}}
+.sa-guide-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ---------- story time ---------- */
+.sa-tabs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.sa-tab{border:0;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:900;font-size:1rem;color:#fff;padding:12px 20px;border-radius:20px;
+  background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2);transition:.15s}
+.sa-tab:hover{transform:translateY(-2px)}
+.sa-tab.on{background:linear-gradient(180deg,#ff7db6,#e83f8a);box-shadow:0 5px 0 #a3215d}
+.sa-tab small{display:block;font-weight:700;opacity:.8;font-size:.78rem}
+.sa-book{position:relative;max-width:980px;margin:0 auto;border-radius:30px;padding:10px;background:linear-gradient(135deg,#ffd447,#ff5fa2,#8a6bff,#5ee7ff);
+  box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.sa-page{position:relative;border-radius:22px;overflow:hidden;height:min(56vw,460px);min-height:330px}
+.sa-scene{position:absolute;inset:0;transition:background .5s}
+.sa-scene.moon{background:linear-gradient(180deg,#05031a 0%,#1d1850 62%,#8d8fa8 62.5%,#5d6080 100%)}
+.sa-scene.mars{background:linear-gradient(180deg,#f0b07f 0%,#c96a45 60%,#a3462b 60.5%,#6e2a1c 100%)}
+.sa-scene.deep{background:radial-gradient(ellipse at 70% 30%,#4b2fc9 0%,#160b43 45%,#05031a 100%)}
+.sa-scene .sa-dots{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 60% 12%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 85% 35%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 10% 50%,#fff 50%,transparent 51%);opacity:.8}
+.sa-scene.mars .sa-dots{opacity:0}
+.sa-prop{position:absolute;font-size:2.2rem}
+.sa-speed{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 40% 50%,rgba(255,255,255,.2) 0deg 2deg,transparent 2deg 9deg)}
+.sa-speed.on{animation:sa-lines .7s ease}
+@keyframes sa-lines{30%{opacity:1}100%{opacity:0}}
+.sa-hero-art{position:absolute;left:6%;bottom:12%;width:min(40%,330px);transition:transform .5s ease;animation:sa-bob 3s ease-in-out infinite}
+.sa-hero-art.sa-enter{animation:sa-enter .6s ease}
+@keyframes sa-enter{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+.sa-mira-art{position:absolute;right:3%;bottom:0;width:min(24%,190px);transition:filter .3s}
+.sa-say{position:absolute;max-width:min(46%,380px);background:#fff;color:#2a1a5e;border-radius:22px;padding:12px 16px;font-weight:900;font-size:clamp(.9rem,1.8vw,1.1rem);
+  line-height:1.4;box-shadow:0 0 0 3px #2a1a5e,0 8px 20px rgba(0,0,0,.3);animation:sa-pop .45s ease}
+.sa-say::after{content:"";position:absolute;bottom:-14px;border:9px solid transparent;border-top:14px solid #fff}
+.sa-say.robot{left:8%;top:8%}.sa-say.robot::after{left:40px}
+.sa-say.mira{right:4%;top:14%}.sa-say.mira::after{right:60px}
+.sa-say .sa-who{display:block;font-size:.72rem;letter-spacing:1px;color:var(--sa-pink)}
+@keyframes sa-pop{0%{transform:scale(0)}80%{transform:scale(1.06)}100%{transform:scale(1)}}
+.sa-sfx{position:absolute;top:44%;left:46%;font-family:'Mochiy Pop One',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);color:var(--sa-gold);
+  -webkit-text-stroke:2px #2a1a5e;transform:rotate(-8deg);animation:sa-pop .5s ease;pointer-events:none}
+.sa-narration{background:#fffaff;color:#2a1a5e;border-radius:0 0 22px 22px;margin-top:-4px;padding:18px 22px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.sa-narration p{margin:0;font-weight:800;font-size:clamp(1rem,2vw,1.2rem);line-height:1.55}
+.sa-fact{grid-column:1/-1;background:#fff4c2;border:2px dashed #e0a800;border-radius:16px;padding:10px 14px;font-weight:700;font-size:.95rem}
+.sa-fact b{color:#b36200}
+.sa-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sa-pagedots{display:flex;gap:8px}
+.sa-pagedots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3);transition:.2s}
+.sa-pagedots i.on{background:var(--sa-gold);transform:scale(1.3)}
+.sa-the-end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;
+  background:radial-gradient(circle,rgba(255,212,71,.35),rgba(22,11,67,.92) 70%)}
+.sa-the-end h3{font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);margin:0;color:var(--sa-gold);text-shadow:0 5px 0 #5b1f8f}
+.sa-the-end p{font-weight:800;font-size:1.1rem;max-width:520px;margin:0}
+.sa-the-end .sa-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* ---------- game feature ---------- */
+.sa-game{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;border-radius:36px;padding:34px;
+  background:linear-gradient(135deg,#2a1a7a 0%,#3b1f8f 50%,#5a1d6a 100%);box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.18);overflow:hidden;position:relative}
+.sa-game::before{content:"✦  ✧  ✦  ✧  ✦";position:absolute;top:14px;right:24px;color:var(--sa-gold);letter-spacing:8px;opacity:.6}
+.sa-new{display:inline-block;background:var(--sa-gold);color:#2a1a5e;font-weight:900;font-size:.8rem;letter-spacing:1.5px;padding:5px 12px;border-radius:999px;transform:rotate(-3deg);margin-bottom:10px}
+.sa-feats{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sa-feats li{background:rgba(255,255,255,.1);border-radius:16px;padding:10px 12px;font-weight:800;font-size:.95rem}
+.sa-feats li span{display:block;font-size:1.4rem}
+.sa-screen{position:relative;border-radius:26px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(180deg,#3b1230,#a3462b);
+  box-shadow:0 0 0 5px #fff,0 0 0 9px var(--sa-pink),0 18px 40px rgba(0,0,0,.5);transform:rotate(2deg)}
+.sa-screen .sa-hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-family:'Mochiy Pop One',sans-serif;font-size:.9rem}
+.sa-screen .sa-hud b{color:var(--sa-gold)}
+.sa-screen .sa-rocket{position:absolute;left:12%;top:44%;font-size:2.6rem;animation:sa-fly 3s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,95,162,.8))}
+@keyframes sa-fly{50%{transform:translate(30px,-26px) rotate(-6deg)}}
+.sa-screen .sa-st{position:absolute;color:var(--sa-gold);font-size:1.8rem;text-shadow:0 0 14px var(--sa-gold);animation:sa-drift 4s linear infinite}
+@keyframes sa-drift{from{transform:translateX(60px)}to{transform:translateX(-60px)}}
+.sa-screen .sa-bot{position:absolute;right:6%;bottom:6%;width:42%}
+.sa-screen .sa-combo{position:absolute;right:10%;top:22%;font-family:'Mochiy Pop One',sans-serif;font-size:1.5rem;color:#fff;-webkit-text-stroke:1.5px var(--sa-pink);transform:rotate(-8deg);animation:sa-pulse 1.2s infinite}
+@keyframes sa-pulse{50%{transform:rotate(-8deg) scale(1.12)}}
+.sa-ground{position:absolute;left:0;right:0;bottom:0;height:16%;background:#6e2a1c}
+
+/* ---------- robot match ---------- */
+.sa-section .ec,.sa-guides .ec{display:none}
+.sa-match-wrap{display:grid;grid-template-columns:minmax(0,640px) 300px;justify-content:center;gap:24px;align-items:start}
+.sa-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:900px}
+.sa-card{position:relative;aspect-ratio:1/1.12;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.sa-card.flip,.sa-card.done{transform:rotateY(180deg)}
+.sa-card .sa-face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.sa-card .sa-back{background:linear-gradient(135deg,#8a6bff,#ff5fa2);box-shadow:inset 0 0 0 4px rgba(255,255,255,.4),0 6px 0 #5b1f8f;color:#fff;font-size:2.4rem}
+.sa-card .sa-back small{font-family:'Mochiy Pop One',sans-serif;font-size:.7rem;margin-top:4px;opacity:.85}
+.sa-card .sa-front{transform:rotateY(180deg);background:#fffaff;box-shadow:inset 0 0 0 4px var(--sa-gold),0 6px 0 #b38f00;color:#2a1a5e;padding:6px}
+.sa-card .sa-front svg{width:92%;height:72%}
+.sa-card .sa-front b{font-family:'Nunito',sans-serif;font-weight:900;font-size:.85rem}
+.sa-card.done .sa-front{box-shadow:inset 0 0 0 4px #23a866,0 6px 0 #23a866;animation:sa-matched .5s ease}
+@keyframes sa-matched{50%{transform:rotateY(180deg) scale(1.08)}}
+.sa-side{background:rgba(255,255,255,.08);border-radius:26px;padding:20px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.sa-stats{display:flex;gap:10px;margin-bottom:14px}
+.sa-stats div{flex:1;background:rgba(0,0,0,.25);border-radius:16px;padding:10px;text-align:center;font-weight:800;font-size:.85rem}
+.sa-stats b{display:block;font-family:'Mochiy Pop One',sans-serif;font-weight:400;font-size:1.5rem;color:var(--sa-gold)}
+.sa-factbox{background:#fffaff;color:#2a1a5e;border-radius:18px;padding:14px;font-weight:800;line-height:1.5;min-height:120px;margin-bottom:14px}
+.sa-factbox .sa-who{display:block;color:var(--sa-pink);font-size:.8rem;letter-spacing:1px;margin-bottom:4px}
+.sa-win{text-align:center;padding:10px 0}
+.sa-win .sa-stars{font-size:2.2rem;color:var(--sa-gold);letter-spacing:4px;text-shadow:0 0 14px var(--sa-gold)}
+
+/* ---------- did you know ---------- */
+.sa-dyk{display:flex;gap:20px;align-items:center;margin-top:40px;background:linear-gradient(135deg,rgba(94,231,255,.18),rgba(138,107,255,.22));border-radius:30px;padding:22px 26px;
+  box-shadow:inset 0 0 0 3px rgba(94,231,255,.35)}
+.sa-dyk .sa-bulb{font-size:3rem;animation:sa-bob 2.6s ease-in-out infinite}
+.sa-dyk h3{font-family:'Mochiy Pop One',sans-serif;font-weight:400;margin:0 0 6px;color:var(--sa-cyan)}
+.sa-dyk p{margin:0;font-weight:800;font-size:1.08rem;line-height:1.5}
+.sa-dyk .sa-btn{margin-left:auto;flex-shrink:0}
+
+/* ---------- scroll reveal + sparkle trail ---------- */
+.sa-reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.sa-reveal.sa-in{opacity:1;transform:none}
+.sa-trail{position:fixed;pointer-events:none;z-index:9998;font-size:14px;color:#ffd447;animation:sa-trail .9s ease-out forwards;text-shadow:0 0 8px currentColor}
+@keyframes sa-trail{to{opacity:0;transform:translateY(24px) scale(.3) rotate(120deg)}}
+.sa-astro-fallback{display:block}
+.sa-gal-item{position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .25s}
+.sa-gal-item:hover{transform:translateY(-6px) rotate(-1deg)}
+.sa-gal-item img{width:100%;height:100%;object-fit:cover;display:block}
+.sa-gal-item .sa-gal-art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.sa-gal-item span{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font-weight:800;font-size:.9rem;background:linear-gradient(transparent,rgba(12,6,40,.9))}
+
+/* ---------- confetti ---------- */
+.sa-confetti{position:fixed;top:-20px;font-size:1.4rem;pointer-events:none;z-index:9999;animation:sa-fall linear forwards}
+@keyframes sa-fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .sa-game,.sa-match-wrap{grid-template-columns:1fr}
+  .sa-screen{transform:none}
+}
+@media (max-width:640px){
+  .sa-section{padding:50px 16px}
+  .sa-guides{grid-template-columns:1fr;justify-items:center;padding:22px 18px}
+  .sa-bubble::before{display:none}
+  .sa-board{grid-template-columns:repeat(3,1fr)}
+  .sa-feats{grid-template-columns:1fr}
+  .sa-say{max-width:58%;font-size:.85rem;padding:9px 12px}
+  .sa-mira-art{width:28%}
+  .sa-hero-art{width:46%;bottom:8%}
+  .sa-dyk{flex-direction:column;text-align:center}.sa-dyk .sa-btn{margin:0}
+  .sa-narration{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){[class*="sa-"],.sa-base *{animation:none!important;transition:none!important}.sa-reveal{opacity:1;transform:none}}

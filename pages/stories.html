@@ -1,0 +1,993 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the stories of forgotten Moon machines, Mars rovers, Voyager spacecraft and the Golden Record.">
+<meta name="theme-color" content="#100936">
+<title>Space Stories | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#fff;
+  --muted:#d7d0f1;
+  --night:#100936;
+  --purple:#26105d;
+  --pink:#ff63bd;
+  --yellow:#ffe75c;
+  --cyan:#61e7ed;
+  --font:'Nunito',sans-serif;
+  --display:'Orbitron',sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--ink);font-family:var(--font);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* BACKGROUND */
+.space-background{
+  position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:linear-gradient(135deg,#100936,#160a3c 55%,#10072e);
+}
+.stars,.stars-two,.stars-three{
+  position:absolute;inset:-100%;
+  background-image:
+    radial-gradient(2px 2px at 40px 60px,#fff 98%,transparent),
+    radial-gradient(1px 1px at 150px 180px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 300px 90px,#ffe75c 98%,transparent),
+    radial-gradient(1px 1px at 500px 250px,#fff 98%,transparent);
+  background-size:750px 350px;
+  animation:starMove 90s linear infinite;
+}
+.stars-two{opacity:.4;animation-duration:130s}
+.stars-three{opacity:.3;animation-duration:65s}
+@keyframes starMove{to{transform:translate(350px,350px)}}
+
+/* NAVBAR */
+.site-header{
+  min-height:82px;max-width:1500px;margin:auto;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:25px;position:relative;z-index:100;background:transparent;
+}
+.brand{
+  font-family:var(--display);font-size:19px;font-weight:900;
+  white-space:nowrap;display:flex;align-items:center;gap:5px;
+}
+.brand span:last-child{color:var(--pink)}
+.brand-mark{color:var(--yellow);font-size:25px;margin-right:4px}
+.main-nav{display:flex;align-items:center;gap:27px}
+.main-nav a{
+  font-size:12px;font-weight:900;color:#c9bfdf;
+  transition:.25s;position:relative;
+}
+.main-nav a:hover,.main-nav a.active{color:var(--yellow)}
+.main-nav a.active:after{
+  content:"";position:absolute;width:5px;height:5px;
+  border-radius:50%;background:var(--pink);bottom:-12px;left:50%;
+}
+.nav-cta{
+  background:var(--yellow);color:#29145c;padding:12px 19px;
+  border-radius:30px;font-size:11px;font-weight:900;transition:.3s;
+}
+.nav-cta:hover{transform:translateY(-3px);box-shadow:0 8px 25px #ffe75c55}
+.menu-toggle{
+  display:none;border:0;background:#28145c;color:white;
+  border-radius:10px;width:42px;height:42px;font-size:22px;cursor:pointer;
+}
+
+/* HERO */
+.stories-hero{
+  max-width:1500px;min-height:410px;margin:auto;
+  padding:90px 8% 80px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 100%,#68218c55,transparent 55%),transparent;
+}
+.hero-orbit{
+  position:absolute;width:500px;height:170px;border:1px solid #ffffff18;
+  border-radius:50%;left:50%;top:48%;
+  transform:translate(-50%,-50%) rotate(-20deg);pointer-events:none;
+}
+.hero-orbit.two{
+  width:650px;height:230px;
+  transform:translate(-50%,-50%) rotate(20deg);
+}
+.hero-star{position:absolute;color:var(--yellow);font-size:25px;animation:twinkle 2s infinite}
+.star-one{left:15%;top:25%}
+.star-two{right:17%;top:33%;animation-delay:.7s}
+.star-three{left:28%;bottom:15%;animation-delay:1.2s}
+@keyframes twinkle{
+  0%,100%{opacity:.4;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.2)}
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:9px;color:var(--cyan);
+  font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:20px;
+}
+.hero-label i{
+  width:7px;height:7px;border-radius:50%;background:var(--yellow);
+  box-shadow:0 0 12px var(--yellow);
+}
+.stories-hero h1{
+  font-family:var(--display);font-size:clamp(38px,6vw,68px);
+  line-height:1.15;margin-bottom:20px;
+}
+.stories-hero h1 span{color:var(--pink)}
+.stories-hero p{
+  max-width:620px;margin:auto;color:#d0c6e8;font-size:14px;line-height:1.9;
+}
+
+/* MAIN */
+.stories-container{max-width:1200px;margin:auto;padding:0 5% 100px}
+.story-intro{
+  display:flex;align-items:end;justify-content:space-between;
+  gap:20px;margin:0 0 27px;
+}
+.story-intro h2{font-size:32px;font-weight:900}
+.story-intro h2 span{color:var(--pink)}
+.story-intro p{color:#bdb2da;font-size:12px;margin-top:7px}
+
+/* FILTERS */
+.filter-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.filter-btn{
+  border:1px solid #ffffff2a;background:#21134b;color:#d8d0ed;
+  padding:10px 19px;border-radius:30px;font-size:11px;font-weight:900;
+  cursor:pointer;transition:.25s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:var(--yellow);color:#28145c;border-color:var(--yellow);
+}
+
+/* STORY CARDS */
+.story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.story-card{
+  overflow:hidden;border-radius:20px;
+  background:linear-gradient(150deg,#251253,#1a1042);
+  border:1px solid #ffffff17;transition:.3s;
+  display:flex;flex-direction:column;
+}
+.story-card:hover{
+  transform:translateY(-8px);border-color:#ff63bd88;
+  box-shadow:0 18px 40px #05021e55;
+}
+.story-card.hidden{display:none}
+.story-image{
+  width:100%;height:215px;position:relative;overflow:hidden;background:#29175b;
+}
+.story-image img{
+  width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;
+}
+.story-card:hover .story-image img{transform:scale(1.07)}
+.story-category{
+  position:absolute;left:15px;top:15px;padding:7px 12px;
+  background:#160b43dd;border:1px solid #ffffff30;color:var(--yellow);
+  border-radius:20px;font-size:9px;font-weight:900;letter-spacing:1px;
+  backdrop-filter:blur(10px);
+}
+.story-content{padding:22px;display:flex;flex-direction:column;flex:1}
+.story-meta{
+  color:var(--cyan);font-size:9px;font-family:var(--display);
+  letter-spacing:1px;margin-bottom:12px;
+}
+.story-content h3{font-size:20px;line-height:1.35;margin-bottom:10px;font-weight:900}
+.story-content p{color:#bdb3d6;font-size:12px;line-height:1.8;margin-bottom:20px;flex:1}
+.read-story{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:15px;border-top:1px solid #ffffff18;color:var(--yellow);
+  font-size:11px;font-weight:900;transition:.2s;background:none;
+  border-left:0;border-right:0;border-bottom:0;width:100%;
+  cursor:pointer;text-align:left;
+}
+.read-story:hover{color:var(--pink)}
+
+/* GOLDEN RECORD */
+.featured-story{
+  margin-top:75px;border-radius:25px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;
+  background:linear-gradient(110deg,#38136f,#8d267f);min-height:340px;
+}
+.featured-image{min-height:340px;overflow:hidden;background:#281052}
+.featured-image img{width:100%;height:100%;object-fit:cover;display:block}
+.featured-content{
+  padding:45px;display:flex;flex-direction:column;justify-content:center;
+}
+.featured-content .hero-label{margin-bottom:15px}
+.featured-content h2{font-size:34px;line-height:1.2;margin-bottom:15px}
+.featured-content h2 span{color:var(--yellow)}
+.featured-content p{color:#e0d4ed;font-size:13px;line-height:1.8;margin-bottom:22px}
+.primary-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:max-content;background:var(--yellow);color:#28145c;
+  padding:13px 20px;border-radius:30px;font-size:11px;
+  font-weight:900;transition:.3s;border:0;cursor:pointer;
+}
+.primary-btn:hover{
+  transform:translateY(-3px);box-shadow:0 8px 20px #ffe75c44;
+}
+
+/* VIDEO SECTION */
+.video-section{margin-top:85px}
+.section-heading{margin-bottom:28px}
+.section-heading .hero-label{margin-bottom:10px}
+.section-heading h2{font-size:35px;font-weight:900}
+.section-heading h2 span{color:var(--pink)}
+.section-heading p{color:#bdb2da;font-size:13px;margin-top:8px}
+.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.video-card{
+  border-radius:20px;overflow:hidden;background:#21134b;
+  border:1px solid #ffffff1c;
+}
+
+/* ACTUAL EMBEDDED VIDEO PLAYER */
+.video-preview{
+  position:relative;aspect-ratio:16/9;background:#08051c;
+  overflow:hidden;width:100%;
+}
+.video-preview iframe{
+  position:absolute;inset:0;width:100%;height:100%;
+  border:0;display:block;
+}
+.video-info{padding:20px}
+.video-info h3{font-size:17px;margin-bottom:8px}
+.video-info p{color:#bdb2da;font-size:12px;line-height:1.7}
+.video-link{
+  display:inline-block;color:var(--yellow);font-size:11px;
+  font-weight:900;margin-top:13px;
+}
+
+/* STORY MODAL */
+.story-modal{
+  position:fixed;inset:0;z-index:1000;background:#050218ef;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;overflow-y:auto;
+}
+.story-modal.open{display:flex}
+.modal-box{
+  width:100%;max-width:760px;max-height:90vh;overflow-y:auto;
+  background:linear-gradient(145deg,#281256,#160b3c);
+  border:1px solid #ffffff2a;border-radius:22px;
+  box-shadow:0 25px 80px #0009;position:relative;
+  animation:modalIn .3s ease;
+}
+@keyframes modalIn{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.modal-image{width:100%;height:280px;object-fit:cover;display:block;background:#31165f}
+.modal-content{padding:30px}
+.modal-meta{
+  color:var(--cyan);font-family:var(--display);
+  font-size:10px;letter-spacing:1px;margin-bottom:12px;
+}
+.modal-content h2{font-size:30px;line-height:1.25;margin-bottom:17px}
+.modal-content p{color:#d0c6e8;font-size:14px;line-height:1.9;margin-bottom:15px}
+.modal-fact{
+  margin:20px 0;padding:17px;border-left:3px solid var(--yellow);
+  border-radius:8px;background:#ffffff0b;color:#eee6ff;
+  font-size:13px;line-height:1.8;
+}
+.modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.modal-close{
+  position:absolute;top:13px;right:13px;z-index:5;
+  width:39px;height:39px;border:1px solid #ffffff55;
+  border-radius:50%;background:#100936dd;color:white;
+  font-size:22px;cursor:pointer;
+}
+
+/* BRIGHT CLOSE STORY BUTTON */
+.secondary-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 24px;border-radius:30px;
+  background:var(--yellow);border:2px solid var(--yellow);
+  color:#28145c;font-size:12px;font-weight:900;
+  cursor:pointer;transition:.3s;
+  box-shadow:0 5px 18px #ffe75c55;
+}
+.secondary-btn:hover{
+  background:var(--pink);border-color:var(--pink);
+  color:#fff;transform:translateY(-3px);
+  box-shadow:0 8px 22px #ff63bd66;
+}
+.secondary-btn:focus-visible{
+  outline:3px solid white;outline-offset:4px;
+}
+
+/* FOOTER */
+.site-footer{
+  background:#090522;padding:58px 6% 20px;
+  border-top:1px solid #ffffff16;
+}
+.footer-top{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:50px;padding-bottom:45px;
+}
+.footer-brand{display:inline-flex;margin-bottom:13px}
+.footer-brand-col p{
+  max-width:290px;color:#aaa0c9;font-size:12px;line-height:1.8;
+}
+.social-dots{display:flex;gap:9px;margin-top:20px}
+.social-dots a{
+  width:31px;height:31px;border-radius:50%;display:grid;
+  place-items:center;background:#24134f;color:var(--yellow);
+  font-size:12px;font-weight:900;
+}
+.footer-made{display:inline-block;margin-top:17px;color:var(--pink);font-size:11px}
+.footer-links{display:flex;flex-direction:column;gap:12px}
+.footer-links h4{
+  font-family:var(--display);font-size:10px;letter-spacing:1.5px;
+  color:var(--cyan);margin:5px 0 8px;
+}
+.footer-links a{font-size:12px;color:#bcb3d5;transition:.2s}
+.footer-links a:hover{color:var(--yellow);transform:translateX(3px)}
+.footer-bottom{
+  max-width:1200px;margin:auto;border-top:1px solid #ffffff18;
+  padding-top:18px;display:flex;justify-content:space-between;
+  gap:15px;color:#a39abf;font-family:var(--display);
+  font-size:8px;letter-spacing:1.3px;
+}
+.footer-bottom b{color:var(--pink);font-size:11px}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .main-nav{gap:15px}
+  .main-nav a{font-size:11px}
+  .nav-cta{display:none}
+  .footer-top{gap:25px}
+}
+@media(max-width:768px){
+  .site-header{min-height:72px;padding:0 5%}
+  .menu-toggle{display:block;margin-left:auto}
+  .main-nav{
+    position:absolute;top:72px;left:0;right:0;
+    background:#110831;border:1px solid #ffffff15;
+    padding:20px 5%;display:none;flex-direction:column;
+    align-items:flex-start;gap:20px;box-shadow:0 15px 30px #0005;
+  }
+  .main-nav.open{display:flex}
+  .main-nav a{font-size:13px}
+  .main-nav a.active:after{display:none}
+  .stories-hero{padding:75px 7% 65px}
+  .story-intro{flex-direction:column;align-items:flex-start}
+  .story-grid{grid-template-columns:repeat(2,1fr)}
+  .featured-story{grid-template-columns:1fr}
+  .featured-image{height:260px;min-height:260px}
+  .featured-content{padding:30px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:35px 20px}
+  .footer-bottom{flex-direction:column}
+}
+@media(max-width:520px){
+  .brand{font-size:15px}
+  .brand-mark{font-size:21px}
+  .stories-hero h1{font-size:38px}
+  .stories-hero p{font-size:12px}
+  .story-grid{grid-template-columns:1fr}
+  .story-image{height:220px}
+  .story-content{padding:20px}
+  .section-heading h2{font-size:29px}
+  .video-grid{grid-template-columns:1fr}
+  .featured-content h2{font-size:28px}
+  .footer-top{grid-template-columns:1fr}
+  .footer-brand-col p{max-width:100%}
+  .modal-content{padding:22px}
+  .modal-content h2{font-size:24px}
+  .modal-image{height:210px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="space-background" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="stars stars-two"></div>
+  <div class="stars stars-three"></div>
+</div>
+
+<!-- NAVBAR -->
+<header class="site-header">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a class="active" href="stories.html">Stories</a>
+    <a href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">Start Adventure 🚀</a>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="stories-hero">
+  <div class="hero-orbit"></div>
+  <div class="hero-orbit two"></div>
+  <span class="hero-star star-one">✦</span>
+  <span class="hero-star star-two">✧</span>
+  <span class="hero-star star-three">✦</span>
+
+  <span class="hero-label"><i></i> STORIES FROM THE FINAL FRONTIER</span>
+
+  <h1>EVERY MACHINE<br>HAS A <span>STORY</span></h1>
+
+  <p>
+    Meet the brave spacecraft, forgotten rovers and extraordinary machines
+    that explored worlds beyond Earth. Their missions may have ended,
+    but their stories live on.
+  </p>
+</section>
+
+<!-- STORY COLLECTION -->
+<section class="stories-container">
+
+  <div class="story-intro">
+    <div>
+      <h2>Explore the <span>Stories</span></h2>
+      <p>Discover the machines that changed our understanding of space.</p>
+    </div>
+  </div>
+
+  <div class="filter-buttons">
+    <button class="filter-btn active" data-filter="all">All Stories</button>
+    <button class="filter-btn" data-filter="moon">Moon Missions</button>
+    <button class="filter-btn" data-filter="mars">Mars Rovers</button>
+    <button class="filter-btn" data-filter="deep">Deep Space</button>
+  </div>
+
+  <div class="story-grid">
+
+    <article class="story-card" data-category="moon">
+      <div class="story-image">
+        <img src="../assets/images/apollo-lunar-module.jpg" alt="Apollo lunar module" loading="lazy">
+        <span class="story-category">MOON MISSION</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1969 · APOLLO 11</div>
+        <h3>The Eagle That Landed on the Moon</h3>
+        <p>Discover the historic lunar module that carried the first humans to the Moon.</p>
+        <button class="read-story" data-story="apollo">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="moon">
+      <div class="story-image">
+        <img src="../assets/images/lunokhod-rover.jpg" alt="Lunokhod lunar rover" loading="lazy">
+        <span class="story-category">MOON ROVER</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1970 · LUNOKHOD 1</div>
+        <h3>The Little Robot That Rolled on the Moon</h3>
+        <p>Meet the first successful remote-controlled rover to explore another world.</p>
+        <button class="read-story" data-story="lunokhod">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="moon">
+      <div class="story-image">
+        <img src="../assets/images/apollo-lunar-rover.jpg" alt="Apollo lunar rover" loading="lazy">
+        <span class="story-category">MOON VEHICLE</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1971 · APOLLO 15</div>
+        <h3>The Moon Buggy That Changed Exploration</h3>
+        <p>Explore the lunar rover that allowed astronauts to travel farther across the Moon.</p>
+        <button class="read-story" data-story="lunarrover">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="mars">
+      <div class="story-image">
+        <img src="../assets/images/sojourner-rover.jpg" alt="Sojourner Mars rover" loading="lazy">
+        <span class="story-category">MARS ROVER</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1997 · MARS PATHFINDER</div>
+        <h3>Sojourner: The Tiny Mars Pioneer</h3>
+        <p>The little rover that became the first successful wheeled robot on Mars.</p>
+        <button class="read-story" data-story="sojourner">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="mars">
+      <div class="story-image">
+        <img src="../assets/images/spirit-rover.jpg" alt="Spirit Mars rover" loading="lazy">
+        <span class="story-category">MARS ROVER</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">2004 · SPIRIT</div>
+        <h3>Spirit: The Rover That Wouldn't Give Up</h3>
+        <p>Discover the determined rover that explored Mars far beyond its planned mission.</p>
+        <button class="read-story" data-story="spirit">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="mars">
+      <div class="story-image">
+        <img src="../assets/images/opportunity-rover.jpg" alt="Opportunity Mars rover" loading="lazy">
+        <span class="story-category">MARS ROVER</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">2004 · OPPORTUNITY</div>
+        <h3>Opportunity: A Mission That Lasted Years</h3>
+        <p>A rover designed for a short mission that continued exploring Mars for nearly 15 years.</p>
+        <button class="read-story" data-story="opportunity">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="deep">
+      <div class="story-image">
+        <img src="../assets/images/voyager-spacecraft.jpg" alt="Voyager spacecraft" loading="lazy">
+        <span class="story-category">DEEP SPACE</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1977 · VOYAGER 1</div>
+        <h3>Voyager: The Spacecraft That Kept Going</h3>
+        <p>Follow the spacecraft that travelled beyond the planets and entered interstellar space.</p>
+        <button class="read-story" data-story="voyager">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="deep">
+      <div class="story-image">
+        <img src="../assets/images/pioneer-10.jpg" alt="Pioneer 10 spacecraft" loading="lazy">
+        <span class="story-category">DEEP SPACE</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">1972 · PIONEER 10</div>
+        <h3>Pioneer 10: The First Visitor to Jupiter</h3>
+        <p>Meet the spacecraft that opened the way for exploring the giant planets.</p>
+        <button class="read-story" data-story="pioneer">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+    <article class="story-card" data-category="deep">
+      <div class="story-image">
+        <img src="../assets/images/new-horizons.jpg" alt="New Horizons spacecraft" loading="lazy">
+        <span class="story-category">DEEP SPACE</span>
+      </div>
+      <div class="story-content">
+        <div class="story-meta">2006 · NEW HORIZONS</div>
+        <h3>New Horizons: A Journey to Pluto</h3>
+        <p>Discover the spacecraft that gave humanity its first close-up views of Pluto.</p>
+        <button class="read-story" data-story="newhorizons">Read Story <span>→</span></button>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- GOLDEN RECORD -->
+  <section class="featured-story">
+    <div class="featured-image">
+      <img src="../assets/images/voyager-golden-record.jpg" alt="Voyager Golden Record" loading="lazy">
+    </div>
+
+    <div class="featured-content">
+      <span class="hero-label"><i></i> FEATURED MISSION</span>
+      <h2>A Message for <span>the Universe</span></h2>
+      <p>
+        The Voyager Golden Record carries sounds, music, images and greetings
+        from Earth. It was created as a message to any life beyond our planet
+        that might someday find it.
+      </p>
+      <button class="primary-btn" data-story="golden">Discover the Golden Record →</button>
+      <a class="video-link" href="https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/" target="_blank" rel="noopener">
+        Explore the official NASA Golden Record page ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="video-section">
+    <div class="section-heading">
+      <span class="hero-label"><i></i> WATCH AND DISCOVER</span>
+      <h2>Space Mission <span>Videos</span></h2>
+      <p>Watch official space mission documentaries and explore the history of space.</p>
+    </div>
+
+    <div class="video-grid">
+
+      <!-- VOYAGER VIDEO - NASA JPL -->
+      <article class="video-card">
+        <div class="video-preview">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/UVP2tLl0fDU"
+            title="Voyager Spacecraft: Humanity's Farthest Journey - NASA JPL"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-info">
+          <h3>Voyager: Humanity's Farthest Journey</h3>
+          <p>
+            Explore NASA's twin Voyager spacecraft and discover their journey
+            through the outer planets toward interstellar space.
+          </p>
+          <a class="video-link"
+             href="https://www.youtube.com/watch?v=UVP2tLl0fDU"
+             target="_blank" rel="noopener">
+            Open video on YouTube →
+          </a>
+        </div>
+      </article>
+
+      <!-- APOLLO 11 VIDEO - OFFICIAL NASA -->
+      <article class="video-card">
+        <div class="video-preview">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/nOcDftgR5UQ"
+            title="Apollo 11: Landing on the Moon - NASA"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="video-info">
+          <h3>Apollo 11: Landing on the Moon</h3>
+          <p>
+            Watch NASA's video about the historic Apollo 11 mission
+            and humanity's first steps on the lunar surface.
+          </p>
+          <a class="video-link"
+             href="https://www.youtube.com/watch?v=nOcDftgR5UQ"
+             target="_blank" rel="noopener">
+            Open video on YouTube →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</section>
+</main>
+
+<!-- STORY POPUP -->
+<div class="story-modal" id="story-modal"
+     role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+  <div class="modal-box">
+    <button class="modal-close" id="modal-close" aria-label="Close story">×</button>
+
+    <img class="modal-image" id="modal-image" src="" alt="">
+
+    <div class="modal-content">
+      <div class="modal-meta" id="modal-meta"></div>
+      <h2 id="modal-title"></h2>
+      <div id="modal-description"></div>
+      <div class="modal-fact" id="modal-fact"></div>
+
+      <div class="modal-actions">
+        <a class="primary-btn" id="modal-source" href="#" target="_blank" rel="noopener">
+          Explore NASA Source →
+        </a>
+        <button class="secondary-btn" id="modal-done">Close Story</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten heroes of space.
+      </p>
+      <div class="social-dots">
+        <a href="https://www.nasa.gov/" target="_blank" rel="noopener">N</a>
+        <a href="https://images.nasa.gov/" target="_blank" rel="noopener">✦</a>
+        <a href="sources.html">↗</a>
+      </div>
+      <span class="footer-made">Made with curiosity 💜</span>
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE WORLDS</h4>
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>DISCOVER</h4>
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>SPACE ARCHIVE</h4>
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACE ARCHIVE</span>
+    <span>Created for the NASA Space Apps Challenge</span>
+    <b>KEEP LOOKING UP! ✨</b>
+  </div>
+</footer>
+
+<script>
+/* MOBILE NAVIGATION */
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.textContent = "☰";
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* STORY FILTER */
+const filterButtons = document.querySelectorAll(".filter-btn");
+const storyCards = document.querySelectorAll(".story-card");
+
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+    button.classList.add("active");
+
+    const selectedFilter = button.dataset.filter;
+
+    storyCards.forEach(card => {
+      const category = card.dataset.category;
+      card.classList.toggle(
+        "hidden",
+        selectedFilter !== "all" && category !== selectedFilter
+      );
+    });
+  });
+});
+
+/* STORY CONTENT */
+const stories = {
+  apollo:{
+    meta:"1969 · APOLLO 11",
+    title:"The Eagle That Landed on the Moon",
+    image:"../assets/images/apollo-lunar-module.jpg",
+    paragraphs:[
+      "On July 20, 1969, the Apollo 11 Lunar Module named Eagle touched down on the Moon. Astronauts Neil Armstrong and Buzz Aldrin became the first humans to walk on the lunar surface.",
+      "The Lunar Module was specially designed to travel from lunar orbit down to the Moon and later return the astronauts to the Command Module.",
+      "After the astronauts completed their exploration, the ascent stage lifted off from the lunar surface. The descent stage remained behind as a reminder of humanity's first Moon landing."
+    ],
+    fact:"Apollo 11 was the first crewed mission to land humans on the Moon.",
+    source:"https://science.nasa.gov/mission/apollo-11/"
+  },
+
+  lunokhod:{
+    meta:"1970 · LUNOKHOD 1",
+    title:"The Little Robot That Rolled on the Moon",
+    image:"../assets/images/lunokhod-rover.jpg",
+    paragraphs:[
+      "Lunokhod 1 was a robotic lunar rover that landed on the Moon in November 1970 aboard the Soviet Luna 17 spacecraft.",
+      "It was operated remotely by controllers on Earth and explored the lunar surface, taking photographs and studying the Moon's soil.",
+      "Its journey demonstrated that robotic vehicles could travel across another world's surface and perform useful scientific work."
+    ],
+    fact:"Lunokhod 1 was the first successful rover to operate on the surface of another celestial body.",
+    source:"https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1970-095A"
+  },
+
+  lunarrover:{
+    meta:"1971 · APOLLO 15",
+    title:"The Moon Buggy That Changed Exploration",
+    image:"../assets/images/apollo-lunar-rover.jpg",
+    paragraphs:[
+      "The Lunar Roving Vehicle was introduced during Apollo 15 in 1971. It allowed astronauts to travel much farther from their landing site than they could on foot.",
+      "The electric-powered vehicle carried two astronauts, scientific equipment and lunar samples across the Moon's surface.",
+      "The rover was also used on Apollo 16 and Apollo 17, helping astronauts explore more of the lunar landscape."
+    ],
+    fact:"NASA's Lunar Roving Vehicle was used on the final three Apollo Moon landing missions.",
+    source:"https://www.nasa.gov/"
+  },
+
+  sojourner:{
+    meta:"1997 · MARS PATHFINDER",
+    title:"Sojourner: The Tiny Mars Pioneer",
+    image:"../assets/images/sojourner-rover.jpg",
+    paragraphs:[
+      "Sojourner arrived on Mars on July 4, 1997, as part of NASA's Mars Pathfinder mission.",
+      "It was a small robotic rover that moved across the Martian surface, examined rocks and sent photographs and scientific information back to Earth.",
+      "Although it was designed for a short mission, Sojourner operated for 83 Martian days and helped prepare the way for larger Mars rovers."
+    ],
+    fact:"Sojourner was the first successful wheeled rover to operate on Mars.",
+    source:"https://science.nasa.gov/mission/mars-pathfinder/"
+  },
+
+  spirit:{
+    meta:"2004 · MARS EXPLORATION ROVER",
+    title:"Spirit: The Rover That Wouldn't Give Up",
+    image:"../assets/images/spirit-rover.jpg",
+    paragraphs:[
+      "NASA's Spirit rover landed on Mars in January 2004. It was designed to search for evidence of past water activity and study Martian rocks and soil.",
+      "Spirit explored the surface for years, travelling across the landscape and sending valuable scientific data to Earth.",
+      "In 2009, the rover became stuck in soft soil. NASA continued trying to communicate with it, but its mission officially ended in 2011."
+    ],
+    fact:"Spirit operated for more than six years, far beyond its original 90-Martian-day mission.",
+    source:"https://science.nasa.gov/mission/mer-spirit/"
+  },
+
+  opportunity:{
+    meta:"2004 · MARS EXPLORATION ROVER",
+    title:"Opportunity: A Mission That Lasted Years",
+    image:"../assets/images/opportunity-rover.jpg",
+    paragraphs:[
+      "Opportunity landed on Mars in January 2004. Like its twin Spirit, it was designed to explore rocks and search for clues about ancient water.",
+      "The rover travelled across the Martian plains, examined craters and discovered geological evidence that liquid water had once affected the planet.",
+      "A major dust storm in 2018 prevented its solar panels from generating enough power. After months without communication, NASA declared the mission complete in February 2019."
+    ],
+    fact:"Opportunity was designed for a 90-Martian-day mission but operated for almost 15 Earth years.",
+    source:"https://science.nasa.gov/mission/mer-opportunity/"
+  },
+
+  voyager:{
+    meta:"1977 · VOYAGER 1",
+    title:"Voyager: The Spacecraft That Kept Going",
+    image:"../assets/images/voyager-spacecraft.jpg",
+    paragraphs:[
+      "Voyager 1 launched in September 1977 to explore the outer planets. It sent back remarkable observations of Jupiter and Saturn.",
+      "After completing its planetary encounters, Voyager 1 continued travelling away from the Sun. In 2012, it became the first human-made spacecraft to enter interstellar space.",
+      "It carries a Golden Record containing sounds, images and greetings from Earth, a message intended for any intelligent life that might someday encounter it."
+    ],
+    fact:"Voyager 1 is the first spacecraft to enter interstellar space.",
+    source:"https://science.nasa.gov/mission/voyager/"
+  },
+
+  pioneer:{
+    meta:"1972 · PIONEER 10",
+    title:"Pioneer 10: The First Visitor to Jupiter",
+    image:"../assets/images/pioneer-10.jpg",
+    paragraphs:[
+      "Pioneer 10 launched in March 1972 and became the first spacecraft to travel through the asteroid belt and make direct observations of Jupiter.",
+      "It returned valuable information about the giant planet and helped scientists prepare for later missions to the outer Solar System.",
+      "The spacecraft also carried a small plaque showing information about humanity and the location of Earth."
+    ],
+    fact:"Pioneer 10 made the first close-up observations of Jupiter in December 1973.",
+    source:"https://science.nasa.gov/mission/pioneer-10/"
+  },
+
+  newhorizons:{
+    meta:"2006 · NEW HORIZONS",
+    title:"New Horizons: A Journey to Pluto",
+    image:"../assets/images/new-horizons.jpg",
+    paragraphs:[
+      "NASA launched New Horizons in January 2006 on a journey to Pluto and the distant Kuiper Belt.",
+      "In July 2015, it made the first close flyby of Pluto, revealing mountains, icy plains and a surprisingly complex world.",
+      "The spacecraft later flew past Arrokoth in 2019, giving scientists a closer look at a small object from the early Solar System."
+    ],
+    fact:"New Horizons performed the first-ever close flyby of Pluto in 2015.",
+    source:"https://science.nasa.gov/mission/new-horizons/"
+  },
+
+  golden:{
+    meta:"1977 · VOYAGER GOLDEN RECORD",
+    title:"A Message for the Universe",
+    image:"../assets/images/voyager-golden-record.jpg",
+    paragraphs:[
+      "When Voyager 1 and Voyager 2 launched in 1977, each spacecraft carried a special object: a gold-plated copper phonograph record known as the Golden Record.",
+      "The record was created to represent Earth and its people. It includes natural sounds such as waves, wind and birds, music from different cultures, greetings in 55 languages and 115 images.",
+      "A protective cover carries symbolic instructions explaining how the record could be played and how to locate the Solar System.",
+      "The Golden Record was not designed for a guaranteed recipient. Instead, it is a hopeful message from humanity, travelling with the Voyager spacecraft into interstellar space."
+    ],
+    fact:"Each Voyager spacecraft carries a 12-inch gold-plated record containing images, sounds, music and greetings from Earth.",
+    source:"https://science.nasa.gov/mission/voyager/voyager-golden-record-overview/"
+  }
+};
+
+/* OPEN STORY POPUP */
+const storyModal = document.getElementById("story-modal");
+const modalImage = document.getElementById("modal-image");
+const modalMeta = document.getElementById("modal-meta");
+const modalTitle = document.getElementById("modal-title");
+const modalDescription = document.getElementById("modal-description");
+const modalFact = document.getElementById("modal-fact");
+const modalSource = document.getElementById("modal-source");
+
+function openStory(storyId){
+  const story = stories[storyId];
+  if(!story) return;
+
+  modalImage.src = story.image;
+  modalImage.alt = story.title;
+  modalMeta.textContent = story.meta;
+  modalTitle.textContent = story.title;
+  modalDescription.innerHTML = "";
+
+  story.paragraphs.forEach(paragraph => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    modalDescription.appendChild(p);
+  });
+
+  modalFact.textContent = "DID YOU KNOW? " + story.fact;
+  modalSource.href = story.source;
+
+  storyModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modal-close").focus();
+}
+
+function closeStory(){
+  storyModal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-story]").forEach(button => {
+  button.addEventListener("click", () => openStory(button.dataset.story));
+});
+
+document.getElementById("modal-close").addEventListener("click", closeStory);
+document.getElementById("modal-done").addEventListener("click", closeStory);
+
+storyModal.addEventListener("click", event => {
+  if(event.target === storyModal) closeStory();
+});
+
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape" && storyModal.classList.contains("open")){
+    closeStory();
+  }
+});
+
+/* IMAGE FALLBACK */
+document.querySelectorAll(
+  ".story-image img, .featured-image img"
+).forEach(img => {
+  img.addEventListener("error", () => {
+    img.style.opacity = "0";
+    img.parentElement.style.background =
+      "linear-gradient(135deg,#32105f,#8c277d)";
+  });
+});
+</script>
+
+</body>
+</html>

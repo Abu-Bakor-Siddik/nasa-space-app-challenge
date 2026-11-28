@@ -1,0 +1,2857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Discover the amazing spacecraft exploring deep space, from Voyager to New Horizons.">
+<meta name="theme-color" content="#08051c">
+
+<title>Deep Space Museum | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+<style>
+
+:root {
+  --moon-purple: #08051c;
+  --moon-pink: #b18aff;
+  --moon-yellow: #71e5ff;
+  --moon-blue: #a38bff;
+  --moon-text: #e0dcfa;
+}
+
+body {
+  background: #08051c;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* DEEP SPACE BACKGROUND */
+
+.moon-space {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(91,45,170,.25), transparent 35%),
+    radial-gradient(circle at 85% 65%, rgba(25,95,180,.18), transparent 35%),
+    #08051c;
+}
+
+.moon-stars,
+.moon-stars::before,
+.moon-stars::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, white, transparent),
+    radial-gradient(2px 2px at 150px 180px, #71e5ff, transparent),
+    radial-gradient(2px 2px at 280px 100px, white, transparent),
+    radial-gradient(2px 2px at 400px 250px, #b18aff, transparent),
+    radial-gradient(2px 2px at 550px 80px, white, transparent);
+
+  background-size: 600px 350px;
+  animation: moonTwinkle 5s ease-in-out infinite alternate;
+}
+
+.moon-stars::before {
+  transform: translateY(150px);
+  animation-delay: 1s;
+}
+
+.moon-stars::after {
+  transform: translateY(300px);
+  animation-delay: 2s;
+}
+
+@keyframes moonTwinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+/* HERO */
+
+.moon-hero {
+  min-height: 500px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 80% 45%, rgba(113,229,255,.15), transparent 30%),
+    linear-gradient(135deg, rgba(45,25,100,.8), rgba(8,5,28,.4));
+}
+
+.moon-hero-copy {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.moon-kicker,
+.moon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--moon-yellow);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.moon-kicker {
+  border: 1px solid rgba(113,229,255,.4);
+  background: rgba(113,229,255,.1);
+  border-radius: 30px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+}
+
+.moon-hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(35px,5vw,64px);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+.moon-hero h1 span {
+  color: var(--moon-yellow);
+}
+
+.moon-hero-copy > p {
+  max-width: 570px;
+  color: var(--moon-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.moon-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.moon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: var(--moon-yellow);
+  color: #08051c;
+  font-weight: 900;
+  transition: .3s;
+}
+
+.moon-button:hover {
+  transform: translateY(-4px);
+  background: var(--moon-pink);
+}
+
+.moon-button-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+}
+
+.moon-button-outline:hover {
+  background: rgba(255,255,255,.12);
+}
+
+/* DEEP SPACE PLANET ART */
+
+.moon-hero-art {
+  width: 440px;
+  height: 400px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.big-moon {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  position: relative;
+
+  background:
+    radial-gradient(circle at 30% 25%, #6c54a8, #241451 60%, #09051f);
+
+  box-shadow:
+    0 0 45px rgba(139,107,255,.3),
+    0 0 120px rgba(79,130,255,.3);
+
+  animation: moonFloat 7s ease-in-out infinite;
+}
+
+.big-moon::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle at 30% 40%, rgba(255,255,255,.12), transparent 18%),
+    radial-gradient(circle at 70% 65%, rgba(113,229,255,.15), transparent 25%);
+}
+
+.big-moon::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(8,5,28,.25);
+  top: 70px;
+  left: 55px;
+  box-shadow:
+    130px 90px 0 -30px rgba(8,5,28,.3),
+    55px 160px 0 -25px rgba(8,5,28,.3);
+}
+
+.moon-astronaut {
+  position: absolute;
+  font-size: 80px;
+  right: -5px;
+  bottom: 20px;
+  animation: astronautFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(113,229,255,.5));
+  z-index: 2;
+}
+
+.moon-orbit {
+  position: absolute;
+  width: 420px;
+  height: 150px;
+  border: 1px solid rgba(113,229,255,.4);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.moon-spark {
+  position: absolute;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.moon-spark.one { top: 20px; left: 20px; }
+.moon-spark.two { right: 5px; top: 60px; animation-delay: .8s; }
+.moon-spark.three { bottom: 20px; left: 50px; animation-delay: 1.2s; }
+
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+@keyframes astronautFloat {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .3; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* INTRO */
+
+.moon-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 25px 35px;
+  text-align: center;
+}
+
+.moon-intro h2,
+.moon-section-title h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px,3vw,35px);
+  margin: 13px 0;
+}
+
+.moon-intro h2 span,
+.moon-section-title h2 span {
+  color: var(--moon-yellow);
+}
+
+.moon-intro p {
+  color: var(--moon-text);
+  line-height: 1.9;
+}
+
+/* STATS */
+
+.moon-stat-strip {
+  max-width: 1000px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
+
+.moon-stat {
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+}
+
+.moon-stat strong {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--moon-yellow);
+  margin-bottom: 7px;
+}
+
+.moon-stat span {
+  color: var(--moon-text);
+  font-size: 13px;
+}
+
+/* SECTION TITLES */
+
+.moon-section-title {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 35px;
+  padding: 0 20px;
+}
+
+.moon-section-title p {
+  color: var(--moon-text);
+  line-height: 1.8;
+}
+
+/* MACHINE CARDS */
+
+.moon-machines {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 25px 70px;
+}
+
+.moon-machine {
+  margin-bottom: 38px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 23px;
+  background: linear-gradient(145deg,rgba(47,32,94,.8),rgba(12,8,39,.92));
+  box-shadow: 0 15px 35px rgba(0,0,0,.18);
+}
+
+.machine-main {
+  display: grid;
+  grid-template-columns: 43% 57%;
+}
+
+.machine-photo-wrap {
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  background: #20164c;
+}
+
+.machine-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.moon-machine:hover .machine-photo {
+  transform: scale(1.04);
+}
+
+.machine-photo-tag {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(8,5,28,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 8px 13px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.machine-copy {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.machine-index {
+  color: var(--moon-pink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.machine-copy h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(22px,3vw,29px);
+  margin: 13px 0;
+  line-height: 1.35;
+}
+
+.machine-copy p {
+  color: var(--moon-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.machine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.machine-meta span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(113,229,255,.1);
+  border: 1px solid rgba(113,229,255,.2);
+  color: var(--moon-yellow);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.story-toggle {
+  align-self: flex-start;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: #08051c;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.story-toggle:hover {
+  background: var(--moon-yellow);
+  transform: translateY(-3px);
+}
+
+/* STORIES */
+
+.machine-story {
+  display: none;
+  padding: 32px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  background: rgba(8,5,30,.45);
+}
+
+.machine-story.open {
+  display: block;
+  animation: storyReveal .4s ease;
+}
+
+@keyframes storyReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story-intro {
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: rgba(177,138,255,.09);
+  border-left: 4px solid var(--moon-pink);
+}
+
+.story-intro strong {
+  display: block;
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.story-intro p,
+.story-block p {
+  color: var(--moon-text);
+  line-height: 1.95;
+  font-size: 14px;
+}
+
+.story-block {
+  margin: 25px 0;
+}
+
+.story-block h4 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-blue);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.story-block p + p {
+  margin-top: 12px;
+}
+
+.story-highlight {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 13px;
+  background: rgba(113,229,255,.08);
+  border: 1px solid rgba(113,229,255,.2);
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.story-highlight strong {
+  color: var(--moon-yellow);
+}
+
+.story-facts {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.story-fact {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(113,229,255,.08);
+  border: 1px solid rgba(113,229,255,.16);
+}
+
+.story-fact span {
+  display: block;
+  font-size: 11px;
+  color: var(--moon-blue);
+  font-weight: 900;
+  margin-bottom: 7px;
+  letter-spacing: 1px;
+}
+
+.story-fact strong {
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* VIDEO */
+
+.machine-video {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px dashed rgba(255,255,255,.2);
+}
+
+.machine-video h4 {
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.machine-video p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.video-frame,
+.video-file {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+  border-radius: 15px;
+  background: #050313;
+}
+
+.video-caption {
+  margin-top: 9px;
+  color: #bcb4e5;
+  font-size: 11px;
+}
+
+/* NASA SOURCES */
+
+.nasa-source {
+  margin-top: 22px;
+  padding: 19px;
+  border-radius: 14px;
+  background: rgba(113,229,255,.08);
+  border: 1px solid rgba(113,229,255,.2);
+}
+
+.nasa-source strong {
+  display: block;
+  color: var(--moon-yellow);
+  margin-bottom: 10px;
+}
+
+.nasa-source a {
+  display: inline-block;
+  color: var(--moon-blue);
+  font-weight: 900;
+  font-size: 13px;
+  margin: 5px 14px 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* FACTS */
+
+.moon-facts {
+  max-width: 1050px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.moon-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.moon-fact-card {
+  padding: 25px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+}
+
+.fact-icon {
+  font-size: 35px;
+}
+
+.moon-fact-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.moon-fact-card p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* QUIZ */
+
+.moon-quiz {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.quiz-panel {
+  padding: 35px;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#35216f,#10102f);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.quiz-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.quiz-emoji {
+  font-size: 48px;
+}
+
+.quiz-heading h2 {
+  font-family: 'Orbitron',sans-serif;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.quiz-heading p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-progress {
+  height: 9px;
+  background: rgba(255,255,255,.15);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--moon-yellow);
+  transition: width .3s;
+}
+
+.quiz-count {
+  color: var(--moon-blue);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 11px;
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--moon-yellow);
+  background: rgba(113,229,255,.12);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.correct {
+  border-color: #63e6a7;
+  background: rgba(99,230,167,.15);
+}
+
+.quiz-option.incorrect {
+  border-color: #ff7190;
+  background: rgba(255,113,144,.15);
+}
+
+.quiz-feedback {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 17px;
+  background: rgba(255,255,255,.09);
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-feedback.visible {
+  display: block;
+}
+
+.quiz-next {
+  display: none;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  margin-top: 18px;
+  background: var(--moon-yellow);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.quiz-next.visible {
+  display: inline-block;
+}
+
+.quiz-result {
+  display: none;
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.quiz-result.visible {
+  display: block;
+}
+
+.result-icon {
+  font-size: 65px;
+}
+
+.quiz-result h3 {
+  font-family: 'Orbitron',sans-serif;
+  color: var(--moon-yellow);
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.quiz-result p {
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.quiz-score {
+  color: var(--moon-blue);
+  font-size: 25px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.quiz-restart {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* RESOURCES */
+
+.moon-resources {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.resource-card {
+  display: block;
+  padding: 23px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.13);
+  transition: .3s;
+}
+
+.resource-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--moon-yellow);
+  background: rgba(113,229,255,.08);
+}
+
+.resource-icon {
+  font-size: 32px;
+}
+
+.resource-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.resource-card p {
+  color: var(--moon-text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.resource-card span {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--moon-yellow);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* NEXT ADVENTURE */
+
+.moon-next {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(120deg,#33206e,#173b70);
+}
+
+.next-icon {
+  font-size: 48px;
+}
+
+.moon-next h2 {
+  font-family: 'Orbitron',sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(24px,4vw,34px);
+  margin: 14px 0;
+}
+
+.moon-next p {
+  max-width: 600px;
+  margin: 0 auto 22px;
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background: #050318;
+  padding: 58px 6% 20px;
+  border-top: 1px solid #ffffff16;
+}
+
+.footer-top {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 13px;
+}
+
+.footer-brand-col p {
+  max-width: 290px;
+  color: #aaa0c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.social-dots {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.social-dots a {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #24134f;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.footer-made {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--pink);
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links h4 {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  margin: 5px 0 8px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #bcb3d5;
+  transition: .2s;
+}
+
+.footer-links a:hover {
+  color: var(--yellow);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: auto;
+  border-top: 1px solid #ffffff18;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #a39abf;
+  font-family: var(--display);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.footer-bottom b {
+  color: var(--pink);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .moon-hero { padding: 60px 5%; }
+
+  .moon-hero-art {
+    width: 340px;
+    height: 340px;
+  }
+
+  .big-moon {
+    width: 260px;
+    height: 260px;
+  }
+
+  .moon-orbit { width: 340px; }
+
+  .machine-main { grid-template-columns: 1fr; }
+
+  .machine-photo-wrap,
+  .machine-photo {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .resource-grid { grid-template-columns: repeat(2,1fr); }
+
+  .footer-top { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .moon-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 22px 35px;
+  }
+
+  .moon-hero-actions { justify-content: center; }
+
+  .moon-hero-art {
+    height: 300px;
+    width: 100%;
+  }
+
+  .big-moon {
+    width: 230px;
+    height: 230px;
+  }
+
+  .moon-orbit { width: 290px; }
+
+  .moon-astronaut { font-size: 65px; }
+
+  .moon-stat-strip {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+  }
+
+  .machine-copy { padding: 23px; }
+
+  .machine-story { padding: 20px; }
+
+  .story-facts,
+  .moon-facts-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-panel { padding: 23px 18px; }
+
+  .quiz-heading h2 { font-size: 21px; }
+
+  .quiz-question { font-size: 17px; }
+
+  .footer-top { grid-template-columns: 1fr; }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon-space" aria-hidden="true">
+  <div class="moon-stars"></div>
+</div>
+
+<!-- HEADER -->
+
+<header class="site-header">
+
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">
+    Start Adventure 🚀
+  </a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="moon-hero">
+
+  <div class="moon-hero-copy">
+
+    <span class="moon-kicker">
+      🌌 DEEP SPACE MUSEUM · MISSION 03
+    </span>
+
+    <h1>
+      BEYOND THE<br>
+      <span>EDGE OF SPACE</span>
+    </h1>
+
+    <p>
+      Far beyond Earth, amazing machines are travelling
+      through the darkness of space. Some have explored
+      distant planets, others have crossed the edge of
+      our Solar System. Their journeys are still part
+      of humanity's greatest adventures!
+    </p>
+
+    <div class="moon-hero-actions">
+
+      <a href="#moon-machines" class="moon-button">
+        Meet the Spacecraft ↓
+      </a>
+
+      <a href="#moon-quiz" class="moon-button moon-button-outline">
+        Take the Space Quiz ✦
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="moon-hero-art" aria-hidden="true">
+
+    <div class="moon-orbit"></div>
+    <div class="big-moon"></div>
+
+    <div class="moon-astronaut">🛰️</div>
+
+    <span class="moon-spark one">✦</span>
+    <span class="moon-spark two">✧</span>
+    <span class="moon-spark three">✦</span>
+
+  </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="moon-intro">
+
+  <span class="moon-label">✨ EXPLORE THE UNKNOWN</span>
+
+  <h2>Little Machines, <span>Big Adventures</span></h2>
+
+  <p>
+    Space is enormous, dark and full of mysteries.
+    Scientists build special spacecraft to explore places
+    that humans cannot reach yet. These robotic explorers
+    send pictures, discover new worlds and teach us
+    incredible things about our universe.
+  </p>
+
+</section>
+
+<!-- STATS -->
+
+<section class="moon-stat-strip">
+
+  <div class="moon-stat">
+    <strong>1977</strong>
+    <span>Voyager spacecraft launched</span>
+  </div>
+
+  <div class="moon-stat">
+    <strong>4</strong>
+    <span>Spacecraft to discover here</span>
+  </div>
+
+  <div class="moon-stat">
+    <strong>40+</strong>
+    <span>Years of deep space exploration</span>
+  </div>
+
+</section>
+
+<!-- SPACECRAFT -->
+
+<section id="moon-machines">
+
+  <div class="moon-section-title">
+
+    <span class="moon-label">🛰️ THE DEEP SPACE COLLECTION</span>
+
+    <h2>Meet Our <span>Space Explorers</span></h2>
+
+    <p>
+      Open their stories, watch videos and discover
+      how these tiny machines explored the universe.
+    </p>
+
+  </div>
+
+  <div class="moon-machines">
+
+    <!-- VOYAGER 1 -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+
+          <img
+            class="machine-photo"
+            src="../assets/images/voyager-1.jpg"
+            alt="Voyager 1 spacecraft"
+            loading="lazy"
+          >
+
+          <span class="machine-photo-tag">
+            VOYAGER 1 · 1977
+          </span>
+
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">SPACECRAFT 01</span>
+
+          <h3>🚀 Voyager 1</h3>
+
+          <p>
+            Meet the farthest human-made spacecraft!
+            Voyager 1 travelled past the giant planets
+            and became the first spacecraft to enter
+            interstellar space.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1977</span>
+            <span>🌌 Interstellar Space</span>
+            <span>🪐 Jupiter & Saturn</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Voyager's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+
+          <strong>📖 THE STORY OF VOYAGER 1</strong>
+
+          <p>
+            Imagine travelling farther and farther from Earth.
+            The Sun becomes a tiny light behind you.
+            The planets disappear into the distance.
+            That is the incredible journey of Voyager 1!
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🚀 A Journey Begins</h4>
+
+          <p>
+            NASA launched Voyager 1 on September 5, 1977.
+            Its mission was to explore the giant planets
+            Jupiter and Saturn and send photographs
+            and scientific information back to Earth.
+          </p>
+
+          <p>
+            Voyager 1 travelled through space using
+            a powerful rocket launch and carefully
+            planned paths around the planets.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🪐 Meeting Jupiter and Saturn</h4>
+
+          <p>
+            In 1979, Voyager 1 flew past Jupiter.
+            It discovered amazing details about the planet,
+            its moons and its giant storms.
+          </p>
+
+          <p>
+            One exciting discovery was volcanic activity
+            on Io, one of Jupiter's moons.
+            Scientists had never seen an active volcano
+            beyond Earth before!
+          </p>
+
+          <p>
+            In 1980, Voyager 1 reached Saturn.
+            It studied Saturn's beautiful rings
+            and its mysterious moon Titan.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🌌 Into Interstellar Space</h4>
+
+          <p>
+            After visiting Saturn, Voyager 1 continued
+            travelling away from the planets.
+            It eventually reached a region beyond
+            the Sun's protective bubble.
+          </p>
+
+          <p>
+            On August 25, 2012, Voyager 1 entered
+            interstellar space. This made it the first
+            human-made spacecraft to do so.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>💿 The Golden Record</h4>
+
+          <p>
+            Voyager 1 carries a special golden record.
+            It contains sounds, music, pictures and
+            greetings from Earth.
+          </p>
+
+          <p>
+            The record was created as a message
+            for any intelligent life that might
+            discover the spacecraft someday.
+          </p>
+
+        </div>
+
+        <div class="story-highlight">
+
+          <strong>✨ Amazing Discovery</strong><br>
+
+          Voyager 1 is the most distant human-made
+          spacecraft. It continues to be an explorer
+          far beyond the planets!
+
+        </div>
+
+        <div class="story-facts">
+
+          <div class="story-fact">
+            <span>LAUNCH</span>
+            <strong>September 5, 1977</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>FIRST</span>
+            <strong>Interstellar Spacecraft</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>FAMOUS FOR</span>
+            <strong>Golden Record</strong>
+          </div>
+
+        </div>
+
+        <div class="machine-video">
+
+          <h4>🎬 Watch Voyager's Journey</h4>
+
+          <p>
+            Explore the Voyager mission through NASA's
+            official video collection.
+          </p>
+
+         <iframe
+  class="video-frame"
+  src="https://www.youtube-nocookie.com/embed/8Ddt8xnnGGA"
+  title="NASA's Voyager 1 is in Interstellar Space"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+          <div class="video-caption">
+            Voyager mission · NASA
+          </div>
+
+        </div>
+
+        <div class="nasa-source">
+
+          <strong>🔭 Explore Voyager with NASA</strong>
+
+          <a href="https://science.nasa.gov/mission/voyager/"
+             target="_blank" rel="noopener">
+            Voyager Mission →
+          </a>
+
+          <a href="https://science.nasa.gov/mission/voyager/voyager-golden-record/"
+             target="_blank" rel="noopener">
+            Golden Record →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- VOYAGER 2 -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+
+          <img
+            class="machine-photo"
+            src="../assets/images/voyager-2.jpg"
+            alt="Voyager 2 spacecraft"
+            loading="lazy"
+          >
+
+          <span class="machine-photo-tag">
+            VOYAGER 2 · 1977
+          </span>
+
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">SPACECRAFT 02</span>
+
+          <h3>🛰️ Voyager 2</h3>
+
+          <p>
+            Voyager 2 is a space explorer that visited
+            all four giant planets of our Solar System.
+            It is the only spacecraft to have visited
+            Uranus and Neptune up close!
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1977</span>
+            <span>🪐 Four Giant Planets</span>
+            <span>🌌 Deep Space</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Voyager 2's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+
+          <strong>📖 THE STORY OF VOYAGER 2</strong>
+
+          <p>
+            One spacecraft visited four giant planets.
+            It travelled across the Solar System
+            and discovered things that scientists
+            had never seen before!
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🚀 The First Steps</h4>
+
+          <p>
+            Voyager 2 launched on August 20, 1977.
+            It actually launched before Voyager 1,
+            even though Voyager 1 reached space
+            destinations sooner.
+          </p>
+
+          <p>
+            Its special flight path allowed it
+            to visit several planets in one long journey.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🪐 Four Giant Worlds</h4>
+
+          <p>
+            Voyager 2 visited Jupiter in 1979.
+            It studied the planet and its moons.
+          </p>
+
+          <p>
+            In 1981, it reached Saturn and explored
+            the planet's rings and atmosphere.
+          </p>
+
+          <p>
+            In 1986, Voyager 2 flew past Uranus.
+            It discovered new details about the planet
+            and its unusual magnetic field.
+          </p>
+
+          <p>
+            In 1989, it reached Neptune.
+            It photographed the planet's deep blue
+            atmosphere and its giant storms.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🌌 Beyond the Planets</h4>
+
+          <p>
+            After exploring Neptune, Voyager 2 continued
+            its journey into deep space.
+          </p>
+
+          <p>
+            In November 2018, it entered interstellar space,
+            becoming the second spacecraft to do so.
+          </p>
+
+        </div>
+
+        <div class="story-highlight">
+
+          <strong>✨ Amazing Discovery</strong><br>
+
+          Voyager 2 is the only spacecraft that has
+          visited Uranus and Neptune up close.
+          It gave us our first detailed views of these
+          distant giant planets!
+
+        </div>
+
+        <div class="story-facts">
+
+          <div class="story-fact">
+            <span>LAUNCH</span>
+            <strong>August 20, 1977</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>PLANETS VISITED</span>
+            <strong>Four Giant Planets</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>NEPTUNE FLYBY</span>
+            <strong>1989</strong>
+          </div>
+
+        </div>
+
+        <div class="machine-video">
+
+          <h4>🎬 Watch Voyager 2 Explore the Planets</h4>
+
+          <p>
+            Discover the amazing discoveries made
+            by Voyager 2 during its planetary journey.
+          </p>
+
+         <iframe
+  class="video-frame"
+  src="https://www.youtube-nocookie.com/embed/l8TA7BU2Bvo"
+  title="NASA Voyager 2 Trajectory through the Solar System"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+          <div class="video-caption">
+            Voyager 2 planetary mission · NASA
+          </div>
+
+        </div>
+
+        <div class="nasa-source">
+
+          <strong>🔭 Explore Voyager 2 with NASA</strong>
+
+          <a href="https://science.nasa.gov/mission/voyager/"
+             target="_blank" rel="noopener">
+            Voyager Mission →
+          </a>
+
+          <a href="https://science.nasa.gov/uranus/"
+             target="_blank" rel="noopener">
+            Uranus Science →
+          </a>
+
+          <a href="https://science.nasa.gov/neptune/"
+             target="_blank" rel="noopener">
+            Neptune Science →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- PIONEER 10 -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+
+          <img
+            class="machine-photo"
+            src="../assets/images/pioneer-10.jpg"
+            alt="Pioneer 10 spacecraft"
+            loading="lazy"
+          >
+
+          <span class="machine-photo-tag">
+            PIONEER 10 · 1972
+          </span>
+
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">SPACECRAFT 03</span>
+
+          <h3>🌟 Pioneer 10</h3>
+
+          <p>
+            Pioneer 10 was the first spacecraft
+            to travel through the asteroid belt
+            and send close-up pictures of Jupiter
+            back to Earth.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1972</span>
+            <span>🪐 Jupiter</span>
+            <span>💌 Golden Plaque</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Pioneer 10's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+
+          <strong>📖 THE STORY OF PIONEER 10</strong>
+
+          <p>
+            Before Voyager, another brave spacecraft
+            travelled toward Jupiter. Its name was
+            Pioneer 10, and it helped open the road
+            for future deep space explorers.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🚀 The Big Adventure Begins</h4>
+
+          <p>
+            NASA launched Pioneer 10 on March 2, 1972.
+            Its main goal was to explore Jupiter
+            and discover more about the giant planet.
+          </p>
+
+          <p>
+            It travelled through the asteroid belt,
+            a region filled with rocky objects
+            between Mars and Jupiter.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🪐 First Close Look at Jupiter</h4>
+
+          <p>
+            In December 1973, Pioneer 10 flew past Jupiter.
+            It sent back important information about
+            the planet's atmosphere, magnetic field
+            and radiation environment.
+          </p>
+
+          <p>
+            It became the first spacecraft to make
+            close-up observations of Jupiter.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>💌 A Message for Aliens?</h4>
+
+          <p>
+            Pioneer 10 carries a special golden plaque.
+            It shows pictures of a man and a woman,
+            a diagram of the Solar System and
+            information about where Earth is located.
+          </p>
+
+          <p>
+            The plaque was designed as a message
+            for anyone who might find the spacecraft
+            far in the future.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>👋 Its Mission Ends</h4>
+
+          <p>
+            Pioneer 10 continued travelling outward
+            after its Jupiter encounter.
+            NASA received its last very weak signal
+            in January 2003.
+          </p>
+
+          <p>
+            The spacecraft is still travelling through
+            space, even though it no longer sends
+            useful signals to Earth.
+          </p>
+
+        </div>
+
+        <div class="story-highlight">
+
+          <strong>✨ Amazing Discovery</strong><br>
+
+          Pioneer 10 was the first spacecraft to make
+          close-up observations of Jupiter.
+          It also carries one of humanity's earliest
+          messages into deep space!
+
+        </div>
+
+        <div class="story-facts">
+
+          <div class="story-fact">
+            <span>LAUNCH</span>
+            <strong>March 2, 1972</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>JUPITER FLYBY</span>
+            <strong>December 1973</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>SPECIAL OBJECT</span>
+            <strong>Golden Plaque</strong>
+          </div>
+
+        </div>
+
+        <div class="machine-video">
+
+          <h4>🎬 Discover Pioneer 10</h4>
+
+          <p>
+            Learn about the spacecraft that opened
+            the way for deep space exploration.
+          </p>
+
+        <iframe
+  class="video-frame"
+  src="https://www.youtube-nocookie.com/embed/fdn9fXtgH28"
+  title="NASA Pioneer 10 Jupiter Odyssey archival film"
+  loading="lazy"
+  allowfullscreen>
+</iframe>
+
+          <div class="video-caption">
+            Pioneer 10 mission · NASA
+          </div>
+
+        </div>
+
+        <div class="nasa-source">
+
+          <strong>🔭 Explore Pioneer with NASA</strong>
+
+          <a href="https://science.nasa.gov/mission/pioneer-10/"
+             target="_blank" rel="noopener">
+            Pioneer 10 Mission →
+          </a>
+
+          <a href="https://science.nasa.gov/solar-system/"
+             target="_blank" rel="noopener">
+            Solar System →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- NEW HORIZONS -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+
+          <img
+            class="machine-photo"
+            src="../assets/images/new-horizons.jpg"
+            alt="New Horizons spacecraft"
+            loading="lazy"
+          >
+
+          <span class="machine-photo-tag">
+            NEW HORIZONS · 2006
+          </span>
+
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">SPACECRAFT 04</span>
+
+          <h3>❄️ New Horizons</h3>
+
+          <p>
+            Meet the spacecraft that gave us our first
+            close-up look at Pluto! It travelled billions
+            of kilometres to explore a tiny icy world
+            at the edge of our Solar System.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 2006</span>
+            <span>❄️ Pluto</span>
+            <span>🌌 Kuiper Belt</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open New Horizons' Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+
+          <strong>📖 THE STORY OF NEW HORIZONS</strong>
+
+          <p>
+            Pluto is very far away from the Sun.
+            For many years, scientists could only see
+            it as a tiny blurry dot.
+            Then a spacecraft travelled all that way
+            to take a closer look!
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🚀 A Mission to Pluto</h4>
+
+          <p>
+            NASA launched New Horizons on January 19, 2006.
+            Its mission was to study Pluto and its moons.
+          </p>
+
+          <p>
+            The spacecraft travelled through the Solar System
+            at an incredible speed.
+            It used Jupiter's gravity to help speed up
+            its journey toward Pluto.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>❄️ Meeting Pluto</h4>
+
+          <p>
+            On July 14, 2015, New Horizons made
+            its historic flyby of Pluto.
+            It captured the first detailed pictures
+            of this distant dwarf planet.
+          </p>
+
+          <p>
+            Scientists discovered mountains made of water ice,
+            unusual icy plains and a huge heart-shaped region
+            on Pluto's surface.
+          </p>
+
+          <p>
+            The pictures changed what scientists knew
+            about this tiny world.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🌌 Beyond Pluto</h4>
+
+          <p>
+            New Horizons did not stop after Pluto.
+            It continued travelling into the Kuiper Belt,
+            a distant region containing many icy objects.
+          </p>
+
+          <p>
+            On January 1, 2019, it flew past an object
+            called Arrokoth. It was the first close-up
+            exploration of a small Kuiper Belt object.
+          </p>
+
+        </div>
+
+        <div class="story-block">
+
+          <h4>🔭 Why Is It Important?</h4>
+
+          <p>
+            New Horizons helps scientists understand
+            how the outer Solar System formed.
+            It also studies the environment far beyond
+            the major planets.
+          </p>
+
+        </div>
+
+        <div class="story-highlight">
+
+          <strong>✨ Amazing Discovery</strong><br>
+
+          New Horizons gave humanity its first
+          close-up views of Pluto.
+          It showed us that even the smallest,
+          coldest worlds can be full of surprises!
+
+        </div>
+
+        <div class="story-facts">
+
+          <div class="story-fact">
+            <span>LAUNCH</span>
+            <strong>January 19, 2006</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>PLUTO FLYBY</span>
+            <strong>July 14, 2015</strong>
+          </div>
+
+          <div class="story-fact">
+            <span>FAMOUS FOR</span>
+            <strong>First Pluto Close-up</strong>
+          </div>
+
+        </div>
+
+        <div class="machine-video">
+
+          <h4>🎬 Watch New Horizons Explore Pluto</h4>
+
+          <p>
+            See the historic Pluto flyby and discover
+            the strange icy world revealed by NASA.
+          </p>
+
+          <iframe
+            class="video-frame"
+            src="https://www.youtube-nocookie.com/embed/g1fPhhTT2Oo"
+            title="NASA New Horizons Pluto mission"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+
+          <div class="video-caption">
+            New Horizons Pluto exploration · NASA
+          </div>
+
+        </div>
+
+        <div class="nasa-source">
+
+          <strong>🔭 Explore New Horizons with NASA</strong>
+
+          <a href="https://science.nasa.gov/mission/new-horizons/"
+             target="_blank" rel="noopener">
+            New Horizons Mission →
+          </a>
+
+          <a href="https://science.nasa.gov/dwarf-planets/pluto/"
+             target="_blank" rel="noopener">
+            Explore Pluto →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+<!-- DEEP SPACE FACTS -->
+
+<section class="moon-facts">
+
+  <div class="moon-section-title">
+
+    <span class="moon-label">🌌 QUICK DISCOVERIES</span>
+
+    <h2>Little <span>Space Facts</span></h2>
+
+    <p>
+      Ready for a few more amazing discoveries?
+    </p>
+
+  </div>
+
+  <div class="moon-facts-grid">
+
+    <div class="moon-fact-card">
+
+      <div class="fact-icon">🌌</div>
+
+      <h3>Interstellar Space</h3>
+
+      <p>
+        It is the space between stars.
+        Voyager spacecraft have travelled
+        beyond the Sun's protective bubble.
+      </p>
+
+    </div>
+
+    <div class="moon-fact-card">
+
+      <div class="fact-icon">💿</div>
+
+      <h3>Golden Record</h3>
+
+      <p>
+        Voyager carries sounds, music and pictures
+        from Earth as a message for possible
+        future discoverers.
+      </p>
+
+    </div>
+
+    <div class="moon-fact-card">
+
+      <div class="fact-icon">❄️</div>
+
+      <h3>Frozen Worlds</h3>
+
+      <p>
+        Far beyond the planets, the Kuiper Belt
+        contains many small icy objects
+        travelling around the Sun.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="moon-quiz" id="moon-quiz">
+
+  <div class="quiz-panel">
+
+    <div class="quiz-heading">
+
+      <div class="quiz-emoji">🧠🌌</div>
+
+      <h2>DEEP SPACE EXPLORER QUIZ</h2>
+
+      <p>
+        You have met the spacecraft.
+        Now let's see how much you remember!
+      </p>
+
+    </div>
+
+    <div id="quiz-game">
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="quiz-count" id="quiz-count">
+        QUESTION 1 OF 5
+      </div>
+
+      <h3 class="quiz-question" id="quiz-question"></h3>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+
+      <button class="quiz-next" id="quiz-next">
+        Next Question →
+      </button>
+
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+
+      <div class="result-icon" id="result-icon">🏆</div>
+
+      <h3 id="result-title">Amazing Explorer!</h3>
+
+      <div class="quiz-score" id="quiz-score"></div>
+
+      <p id="result-message"></p>
+
+      <button class="quiz-restart" id="quiz-restart">
+        🔄 Play Again
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NASA RESOURCES -->
+
+<section class="moon-resources">
+
+  <div class="moon-section-title">
+
+    <span class="moon-label">🔭 KEEP EXPLORING</span>
+
+    <h2>Discover More with <span>NASA</span></h2>
+
+    <p>
+      Explore real spacecraft, amazing discoveries
+      and deep space photographs.
+    </p>
+
+  </div>
+
+  <div class="resource-grid">
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mission/voyager/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">🚀</div>
+
+      <h3>Voyager Missions</h3>
+
+      <p>
+        Discover the spacecraft exploring
+        the outer Solar System and beyond.
+      </p>
+
+      <span>Explore Voyager ↗</span>
+
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/mission/new-horizons/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">❄️</div>
+
+      <h3>New Horizons</h3>
+
+      <p>
+        Learn about Pluto and the journey
+        of New Horizons.
+      </p>
+
+      <span>Explore Mission ↗</span>
+
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/solar-system/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">🪐</div>
+
+      <h3>Solar System</h3>
+
+      <p>
+        Explore planets, moons and distant
+        objects in our Solar System.
+      </p>
+
+      <span>Explore Worlds ↗</span>
+
+    </a>
+
+    <a class="resource-card"
+       href="https://images.nasa.gov/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">📸</div>
+
+      <h3>NASA Image Library</h3>
+
+      <p>
+        Discover real photographs and videos
+        from space missions.
+      </p>
+
+      <span>Explore Images ↗</span>
+
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/heliophysics/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">☀️</div>
+
+      <h3>Heliophysics</h3>
+
+      <p>
+        Discover the Sun, solar wind
+        and space weather.
+      </p>
+
+      <span>Explore Science ↗</span>
+
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/universe/"
+       target="_blank" rel="noopener">
+
+      <div class="resource-icon">🌌</div>
+
+      <h3>Explore the Universe</h3>
+
+      <p>
+        Discover stars, galaxies and
+        the mysteries of the universe.
+      </p>
+
+      <span>Explore Universe ↗</span>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- NEXT ADVENTURE -->
+
+<section class="moon-next">
+
+  <div class="next-icon">🌕</div>
+
+  <h2>Ready for Another Adventure?</h2>
+
+  <p>
+    Deep space is full of mysteries.
+    But our journey does not end here!
+    Let's return to the Moon and meet the machines
+    that helped humans explore another world.
+  </p>
+
+  <a href="moon.html" class="moon-button">
+    Explore the Moon →
+  </a>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten
+        heroes of space.
+      </p>
+
+      <div class="social-dots">
+
+        <a href="https://www.nasa.gov/"
+           target="_blank" rel="noopener">N</a>
+
+        <a href="https://images.nasa.gov/"
+           target="_blank" rel="noopener">✦</a>
+
+        <a href="sources.html">↗</a>
+
+      </div>
+
+      <span class="footer-made">
+        Made with curiosity 💜
+      </span>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h4>EXPLORE WORLDS</h4>
+
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h4>DISCOVER</h4>
+
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+
+    </div>
+
+    <div class="footer-links">
+
+      <h4>SPACE ARCHIVE</h4>
+
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <span>© 2026 SPACE ARCHIVE</span>
+
+    <span>Created for the NASA Space Apps Challenge</span>
+
+    <b>KEEP LOOKING UP! ✨</b>
+
+  </div>
+
+</footer>
+
+<!-- FLOATING SPACE BUDDY -->
+
+<a class="floating-guide"
+   href="ai-guide.html"
+   aria-label="Open Space Buddy">
+
+  💬 <span>Ask Space Buddy</span>
+
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script src="../js/navigation.js" defer></script>
+<script src="../js/animations.js" defer></script>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+if (menuToggle && mainNav) {
+
+  menuToggle.addEventListener("click", () => {
+
+    const isOpen = mainNav.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+  });
+
+  mainNav.querySelectorAll("a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      mainNav.classList.remove("active");
+
+      menuToggle.setAttribute("aria-expanded", "false");
+
+      menuToggle.textContent = "☰";
+
+    });
+
+  });
+
+}
+
+/* MACHINE STORY ACCORDION */
+
+const storyButtons = document.querySelectorAll(".story-toggle");
+
+storyButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const machine = button.closest(".moon-machine");
+
+    const story = machine.querySelector(".machine-story");
+
+    const wasOpen = story.classList.contains("open");
+
+    document.querySelectorAll(".machine-story").forEach(item => {
+      item.classList.remove("open");
+    });
+
+    document.querySelectorAll(".story-toggle").forEach(btn => {
+
+      btn.textContent = "Open Story ↓";
+
+      btn.setAttribute("aria-expanded", "false");
+
+    });
+
+    if (!wasOpen) {
+
+      story.classList.add("open");
+
+      button.textContent = "Close Story ↑";
+
+      button.setAttribute("aria-expanded", "true");
+
+    }
+
+  });
+
+});
+
+/* DEEP SPACE QUIZ */
+
+const moonQuestions = [
+
+  {
+    question: "Which spacecraft is the farthest human-made object from Earth?",
+
+    options: [
+      "New Horizons",
+      "Voyager 1",
+      "Pioneer 10",
+      "Voyager 2"
+    ],
+
+    answer: 1,
+
+    explanation:
+      "Correct! Voyager 1 is the most distant human-made spacecraft."
+  },
+
+  {
+    question: "Which spacecraft visited all four giant planets?",
+
+    options: [
+      "Pioneer 10",
+      "Voyager 1",
+      "Voyager 2",
+      "New Horizons"
+    ],
+
+    answer: 2,
+
+    explanation:
+      "That's right! Voyager 2 visited Jupiter, Saturn, Uranus and Neptune."
+  },
+
+  {
+    question: "What special object does Pioneer 10 carry?",
+
+    options: [
+      "A Moon rock",
+      "A Golden Plaque",
+      "A telescope",
+      "A robot"
+    ],
+
+    answer: 1,
+
+    explanation:
+      "Amazing! Pioneer 10 carries a golden plaque showing information about Earth and humanity."
+  },
+
+  {
+    question: "Which spacecraft gave us the first close-up pictures of Pluto?",
+
+    options: [
+      "Voyager 1",
+      "Pioneer 10",
+      "Voyager 2",
+      "New Horizons"
+    ],
+
+    answer: 3,
+
+    explanation:
+      "Fantastic! New Horizons flew past Pluto in July 2015."
+  },
+
+  {
+    question: "What is interstellar space?",
+
+    options: [
+      "The space between stars",
+      "The surface of Mars",
+      "The inside of the Sun",
+      "The Moon's atmosphere"
+    ],
+
+    answer: 0,
+
+    explanation:
+      "Correct! Interstellar space is the region of space between stars."
+  }
+
+];
+
+let questionIndex = 0;
+let quizScore = 0;
+let hasAnswered = false;
+
+const quizGame = document.getElementById("quiz-game");
+
+const quizQuestion = document.getElementById("quiz-question");
+
+const quizCount = document.getElementById("quiz-count");
+
+const quizOptions = document.getElementById("quiz-options");
+
+const quizFeedback = document.getElementById("quiz-feedback");
+
+const quizNext = document.getElementById("quiz-next");
+
+const quizProgress = document.getElementById("quiz-progress-fill");
+
+const quizResult = document.getElementById("quiz-result");
+
+/* RENDER QUESTION */
+
+function renderQuestion() {
+
+  hasAnswered = false;
+
+  const current = moonQuestions[questionIndex];
+
+  quizCount.textContent =
+    `QUESTION ${questionIndex + 1} OF ${moonQuestions.length}`;
+
+  quizQuestion.textContent = current.question;
+
+  quizOptions.innerHTML = "";
+
+  quizFeedback.textContent = "";
+
+  quizFeedback.classList.remove("visible");
+
+  quizNext.classList.remove("visible");
+
+  quizProgress.style.width =
+    `${(questionIndex / moonQuestions.length) * 100}%`;
+
+  current.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      selectAnswer(index, button);
+    });
+
+    quizOptions.appendChild(button);
+
+  });
+
+}
+
+/* CHECK ANSWER */
+
+function selectAnswer(selectedIndex, selectedButton) {
+
+  if (hasAnswered) return;
+
+  hasAnswered = true;
+
+  const current = moonQuestions[questionIndex];
+
+  const allOptions =
+    quizOptions.querySelectorAll(".quiz-option");
+
+  allOptions.forEach((button, index) => {
+
+    button.disabled = true;
+
+    if (index === current.answer) {
+      button.classList.add("correct");
+    }
+
+  });
+
+  if (selectedIndex === current.answer) {
+
+    quizScore++;
+
+    quizFeedback.innerHTML =
+      "🎉 <strong>Brilliant! Correct answer!</strong><br>" +
+      current.explanation;
+
+  } else {
+
+    selectedButton.classList.add("incorrect");
+
+    quizFeedback.innerHTML =
+      "💫 <strong>Good try! Let's learn something new.</strong><br>" +
+      current.explanation;
+
+  }
+
+  quizFeedback.classList.add("visible");
+
+  quizProgress.style.width =
+    `${((questionIndex + 1) / moonQuestions.length) * 100}%`;
+
+  quizNext.textContent =
+    questionIndex === moonQuestions.length - 1
+      ? "See My Score 🏆"
+      : "Next Question →";
+
+  quizNext.classList.add("visible");
+
+}
+
+/* SHOW RESULT */
+
+function showQuizResult() {
+
+  quizGame.style.display = "none";
+
+  quizResult.classList.add("visible");
+
+  document.getElementById("quiz-score").textContent =
+    `Your Score: ${quizScore} / ${moonQuestions.length}`;
+
+  let icon;
+  let title;
+  let message;
+
+  if (quizScore === 5) {
+
+    icon = "🏆";
+
+    title = "Super Space Explorer!";
+
+    message =
+      "Amazing! You remembered everything. " +
+      "You are now a true deep space explorer!";
+
+  } else if (quizScore >= 3) {
+
+    icon = "🌟";
+
+    title = "Fantastic Explorer!";
+
+    message =
+      "You did a great job! Keep learning and " +
+      "discovering more space secrets.";
+
+  } else {
+
+    icon = "🚀";
+
+    title = "Keep Exploring!";
+
+    message =
+      "Every explorer starts somewhere. " +
+      "Read the stories again and try the quiz one more time!";
+
+  }
+
+  document.getElementById("result-icon").textContent = icon;
+
+  document.getElementById("result-title").textContent = title;
+
+  document.getElementById("result-message").textContent = message;
+
+}
+
+/* NEXT QUESTION */
+
+quizNext.addEventListener("click", () => {
+
+  if (!hasAnswered) return;
+
+  questionIndex++;
+
+  if (questionIndex < moonQuestions.length) {
+
+    renderQuestion();
+
+  } else {
+
+    showQuizResult();
+
+  }
+
+});
+
+/* RESTART QUIZ */
+
+document.getElementById("quiz-restart").addEventListener("click", () => {
+
+  questionIndex = 0;
+
+  quizScore = 0;
+
+  hasAnswered = false;
+
+  quizResult.classList.remove("visible");
+
+  quizGame.style.display = "block";
+
+  renderQuestion();
+
+});
+
+/* START */
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>

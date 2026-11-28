@@ -1,0 +1,2554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover the forgotten machines left on the Moon through fun stories, NASA videos and interactive learning.">
+<meta name="theme-color" content="#160b43">
+
+<title>Moon Museum | SPACE ARCHIVE</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/responsive.css">
+
+<style>
+:root {
+  --moon-purple: #160b43;
+  --moon-pink: #ff72b6;
+  --moon-yellow: #ffe66d;
+  --moon-blue: #70dcff;
+  --moon-text: #e8e2ff;
+}
+
+body {
+  background: #0b0625;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.moon-space {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(95,60,180,.25), transparent 32%),
+    radial-gradient(circle at 85% 60%, rgba(40,90,170,.15), transparent 35%),
+    #0b0625;
+}
+
+.moon-stars,
+.moon-stars::before,
+.moon-stars::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    radial-gradient(2px 2px at 40px 60px, white, transparent),
+    radial-gradient(2px 2px at 150px 180px, #ffe66d, transparent),
+    radial-gradient(2px 2px at 280px 100px, white, transparent),
+    radial-gradient(2px 2px at 400px 250px, #70dcff, transparent),
+    radial-gradient(2px 2px at 550px 80px, white, transparent);
+  background-size: 600px 350px;
+  animation: moonTwinkle 5s ease-in-out infinite alternate;
+}
+
+.moon-stars::before {
+  transform: translateY(150px);
+  animation-delay: 1s;
+}
+
+.moon-stars::after {
+  transform: translateY(300px);
+  animation-delay: 2s;
+}
+
+@keyframes moonTwinkle {
+  from { opacity: .2; }
+  to { opacity: 1; }
+}
+
+/* HERO */
+
+.moon-hero {
+  min-height: 500px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 45%, rgba(112,220,255,.13), transparent 30%),
+    linear-gradient(135deg, rgba(48,27,105,.8), rgba(12,7,43,.4));
+}
+
+.moon-hero-copy {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.moon-kicker,
+.moon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--moon-yellow);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.moon-kicker {
+  border: 1px solid rgba(255,230,109,.4);
+  background: rgba(255,230,109,.1);
+  border-radius: 30px;
+  padding: 10px 16px;
+  margin-bottom: 22px;
+}
+
+.moon-hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(35px, 5vw, 64px);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+.moon-hero h1 span {
+  color: var(--moon-yellow);
+}
+
+.moon-hero-copy > p {
+  max-width: 570px;
+  color: var(--moon-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.moon-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.moon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 23px;
+  border-radius: 30px;
+  background: var(--moon-yellow);
+  color: #160b43;
+  font-weight: 900;
+  transition: .3s;
+}
+
+.moon-button:hover {
+  transform: translateY(-4px);
+  background: var(--moon-pink);
+}
+
+.moon-button-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.4);
+  color: white;
+}
+
+.moon-button-outline:hover {
+  background: rgba(255,255,255,.12);
+}
+
+/* BIGGER MOON */
+
+.moon-hero-art {
+  width: 440px;
+  height: 400px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.big-moon {
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 25%, #f9f3df, #c4c0b8 55%, #77758b);
+  box-shadow:
+    0 0 45px rgba(255,255,255,.25),
+    0 0 110px rgba(112,220,255,.28);
+  animation: moonFloat 6s ease-in-out infinite;
+}
+
+.big-moon::before,
+.big-moon::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(95,91,104,.2);
+}
+
+.big-moon::before {
+  width: 65px;
+  height: 65px;
+  top: 65px;
+  left: 70px;
+  box-shadow:
+    105px 85px 0 -15px rgba(95,91,104,.2),
+    30px 150px 0 -12px rgba(95,91,104,.2);
+}
+
+.big-moon::after {
+  width: 40px;
+  height: 40px;
+  top: 180px;
+  left: 205px;
+  box-shadow:
+    -125px -100px 0 -12px rgba(95,91,104,.2);
+}
+
+.moon-astronaut {
+  position: absolute;
+  font-size: 85px;
+  right: 0;
+  bottom: 15px;
+  animation: astronautFloat 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 15px rgba(112,220,255,.35));
+  z-index: 2;
+}
+
+.moon-orbit {
+  position: absolute;
+  width: 420px;
+  height: 150px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+
+.moon-spark {
+  position: absolute;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  animation: sparkle 2s infinite alternate;
+}
+
+.moon-spark.one { top: 20px; left: 20px; }
+.moon-spark.two { right: 5px; top: 60px; animation-delay: .8s; }
+.moon-spark.three { bottom: 20px; left: 50px; animation-delay: 1.2s; }
+
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes astronautFloat {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .3; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+/* INTRO */
+
+.moon-intro {
+  max-width: 850px;
+  margin: auto;
+  padding: 65px 25px 35px;
+  text-align: center;
+}
+
+.moon-intro h2,
+.moon-section-title h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 3vw, 35px);
+  margin: 13px 0;
+}
+
+.moon-intro h2 span,
+.moon-section-title h2 span {
+  color: var(--moon-yellow);
+}
+
+.moon-intro p {
+  color: var(--moon-text);
+  line-height: 1.9;
+}
+
+/* MISSION FACT STRIP */
+
+.moon-stat-strip {
+  max-width: 1000px;
+  margin: 20px auto 60px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.moon-stat {
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+}
+
+.moon-stat strong {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px;
+  color: var(--moon-yellow);
+  margin-bottom: 7px;
+}
+
+.moon-stat span {
+  color: var(--moon-text);
+  font-size: 13px;
+}
+
+/* SECTION HEADING */
+
+.moon-section-title {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 35px;
+  padding: 0 20px;
+}
+
+.moon-section-title p {
+  color: var(--moon-text);
+  line-height: 1.8;
+}
+
+/* MACHINE LIST */
+
+.moon-machines {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 25px 70px;
+}
+
+.moon-machine {
+  margin-bottom: 38px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 23px;
+  background: linear-gradient(145deg, rgba(47,32,94,.8), rgba(18,12,52,.92));
+  box-shadow: 0 15px 35px rgba(0,0,0,.18);
+}
+
+.machine-main {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: stretch;
+}
+
+.machine-photo-wrap {
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  background: #20164c;
+}
+
+.machine-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.moon-machine:hover .machine-photo {
+  transform: scale(1.04);
+}
+
+.machine-photo-tag {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(11,6,37,.85);
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 8px 13px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.machine-copy {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.machine-index {
+  color: var(--moon-pink);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.machine-copy h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(22px, 3vw, 29px);
+  margin: 13px 0;
+  line-height: 1.35;
+}
+
+.machine-copy p {
+  color: var(--moon-text);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.machine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.machine-meta span {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: rgba(112,220,255,.1);
+  border: 1px solid rgba(112,220,255,.2);
+  color: var(--moon-blue);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.story-toggle {
+  align-self: flex-start;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: #1a0b3b;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.story-toggle:hover {
+  background: var(--moon-yellow);
+  transform: translateY(-3px);
+}
+
+/* EXPANDED STORY */
+
+.machine-story {
+  display: none;
+  padding: 32px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  background: rgba(8,5,30,.45);
+}
+
+.machine-story.open {
+  display: block;
+  animation: storyReveal .4s ease;
+}
+
+@keyframes storyReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.story-intro {
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: rgba(255,114,182,.09);
+  border-left: 4px solid var(--moon-pink);
+}
+
+.story-intro strong {
+  display: block;
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.story-intro p,
+.story-block p {
+  color: var(--moon-text);
+  line-height: 1.95;
+  font-size: 14px;
+}
+
+.story-block {
+  margin: 25px 0;
+}
+
+.story-block h4 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-blue);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.story-block p + p {
+  margin-top: 12px;
+}
+
+.story-highlight {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 13px;
+  background: rgba(255,230,109,.09);
+  border: 1px solid rgba(255,230,109,.2);
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.story-highlight strong {
+  color: var(--moon-yellow);
+}
+
+.story-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.story-fact {
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(112,220,255,.08);
+  border: 1px solid rgba(112,220,255,.16);
+}
+
+.story-fact span {
+  display: block;
+  font-size: 11px;
+  color: var(--moon-blue);
+  font-weight: 900;
+  margin-bottom: 7px;
+  letter-spacing: 1px;
+}
+
+.story-fact strong {
+  color: white;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* VIDEO */
+
+.machine-video {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px dashed rgba(255,255,255,.2);
+}
+
+.machine-video h4 {
+  color: var(--moon-yellow);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.machine-video p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 0;
+  border-radius: 15px;
+  background: #050313;
+}
+
+.video-file {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  background: #050313;
+}
+
+.video-caption {
+  margin-top: 9px;
+  color: #bcb4e5;
+  font-size: 11px;
+}
+
+/* NASA SOURCE */
+
+.nasa-source {
+  margin-top: 22px;
+  padding: 19px;
+  border-radius: 14px;
+  background: rgba(112,220,255,.08);
+  border: 1px solid rgba(112,220,255,.2);
+}
+
+.nasa-source strong {
+  display: block;
+  color: var(--moon-yellow);
+  margin-bottom: 10px;
+}
+
+.nasa-source a {
+  display: inline-block;
+  color: var(--moon-blue);
+  font-weight: 900;
+  font-size: 13px;
+  margin: 5px 14px 5px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* MOON FACTS */
+
+.moon-facts {
+  max-width: 1050px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.moon-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.moon-fact-card {
+  padding: 25px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+}
+
+.moon-fact-card .fact-icon {
+  font-size: 35px;
+}
+
+.moon-fact-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.moon-fact-card p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* QUIZ */
+
+.moon-quiz {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.quiz-panel {
+  padding: 35px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #35216f, #171044);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+.quiz-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.quiz-heading .quiz-emoji {
+  font-size: 48px;
+}
+
+.quiz-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: 25px;
+  margin: 12px 0;
+}
+
+.quiz-heading p {
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-progress {
+  height: 9px;
+  background: rgba(255,255,255,.15);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--moon-yellow);
+  transition: width .3s;
+}
+
+.quiz-count {
+  color: var(--moon-blue);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.quiz-question {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 11px;
+}
+
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--moon-yellow);
+  background: rgba(255,230,109,.12);
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.correct {
+  border-color: #63e6a7;
+  background: rgba(99,230,167,.15);
+}
+
+.quiz-option.incorrect {
+  border-color: #ff7190;
+  background: rgba(255,113,144,.15);
+}
+
+.quiz-feedback {
+  display: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 17px;
+  background: rgba(255,255,255,.09);
+  color: var(--moon-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.quiz-feedback.visible {
+  display: block;
+}
+
+.quiz-next {
+  display: none;
+  border: 0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  margin-top: 18px;
+  background: var(--moon-yellow);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.quiz-next.visible {
+  display: inline-block;
+}
+
+.quiz-result {
+  display: none;
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.quiz-result.visible {
+  display: block;
+}
+
+.quiz-result .result-icon {
+  font-size: 65px;
+}
+
+.quiz-result h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: 24px;
+  margin: 15px 0;
+}
+
+.quiz-result p {
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.quiz-score {
+  color: var(--moon-blue);
+  font-size: 25px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.quiz-restart {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--moon-pink);
+  color: var(--moon-purple);
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* NASA RESOURCE CARDS */
+
+.moon-resources {
+  max-width: 1100px;
+  margin: 0 auto 80px;
+  padding: 0 25px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.resource-card {
+  display: block;
+  padding: 23px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.13);
+  transition: .3s;
+}
+
+.resource-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--moon-yellow);
+  background: rgba(255,230,109,.08);
+}
+
+.resource-card .resource-icon {
+  font-size: 32px;
+}
+
+.resource-card h3 {
+  color: var(--moon-pink);
+  margin: 12px 0 8px;
+  font-size: 17px;
+}
+
+.resource-card p {
+  color: var(--moon-text);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.resource-card span {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--moon-yellow);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* NEXT ADVENTURE */
+
+.moon-next {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(120deg, #33206e, #173b70);
+}
+
+.moon-next .next-icon {
+  font-size: 48px;
+}
+
+.moon-next h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--moon-yellow);
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 14px 0;
+}
+
+.moon-next p {
+  max-width: 600px;
+  margin: 0 auto 22px;
+  color: var(--moon-text);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+/* FOOTER */
+
+.site-footer {
+  background: #090522;
+  padding: 58px 6% 20px;
+  border-top: 1px solid #ffffff16;
+}
+
+.footer-top {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 13px;
+}
+
+.footer-brand-col p {
+  max-width: 290px;
+  color: #aaa0c9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.social-dots {
+  display: flex;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.social-dots a {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #24134f;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.footer-made {
+  display: inline-block;
+  margin-top: 17px;
+  color: var(--pink);
+  font-size: 11px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links h4 {
+  font-family: var(--display);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--cyan);
+  margin: 5px 0 8px;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: #bcb3d5;
+  transition: .2s;
+}
+
+.footer-links a:hover {
+  color: var(--yellow);
+  transform: translateX(3px);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: auto;
+  border-top: 1px solid #ffffff18;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #a39abf;
+  font-family: var(--display);
+  font-size: 8px;
+  letter-spacing: 1.3px;
+}
+
+.footer-bottom b {
+  color: var(--pink);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .moon-hero {
+    padding: 60px 5%;
+  }
+
+  .moon-hero-art {
+    width: 340px;
+    height: 340px;
+  }
+
+  .big-moon {
+    width: 270px;
+    height: 270px;
+  }
+
+  .moon-orbit {
+    width: 340px;
+  }
+
+  .machine-main {
+    grid-template-columns: 1fr;
+  }
+
+  .machine-photo-wrap,
+  .machine-photo {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .resource-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .moon-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 22px 35px;
+  }
+
+  .moon-hero-actions {
+    justify-content: center;
+  }
+
+  .moon-hero-art {
+    height: 300px;
+    width: 100%;
+  }
+
+  .big-moon {
+    width: 240px;
+    height: 240px;
+  }
+
+  .moon-orbit {
+    width: 290px;
+  }
+
+  .moon-astronaut {
+    font-size: 65px;
+  }
+
+  .moon-stat-strip {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+  }
+
+  .machine-copy {
+    padding: 23px;
+  }
+
+  .machine-story {
+    padding: 20px;
+  }
+
+  .story-facts,
+  .moon-facts-grid,
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quiz-panel {
+    padding: 23px 18px;
+  }
+
+  .quiz-heading h2 {
+    font-size: 21px;
+  }
+
+  .quiz-question {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon-space" aria-hidden="true">
+  <div class="moon-stars"></div>
+</div>
+
+<!-- HEADER: SAME AS INDEX -->
+
+<header class="site-header">
+
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">✦</span>
+    SPACE <span>ARCHIVE</span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle"
+    aria-label="Open navigation" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav class="main-nav" id="main-nav">
+    <a href="../index.html">Home</a>
+    <a href="explore.html">Explore</a>
+    <a href="stories.html">Stories</a>
+    <a href="games.html">Games</a>
+    <a href="timeline.html">Timeline</a>
+    <a href="learn.html">Learn</a>
+  </nav>
+
+  <a class="nav-cta" href="explore.html">
+    Start Adventure 🚀
+  </a>
+
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="moon-hero">
+
+  <div class="moon-hero-copy">
+
+    <span class="moon-kicker">
+      🌕 MOON MUSEUM · MISSION 01
+    </span>
+
+    <h1>
+      THE MOON'S<br>
+      <span>FORGOTTEN HEROES</span>
+    </h1>
+
+    <p>
+      Long ago, brave astronauts and clever robots travelled
+      to the Moon. They left behind spacecraft, little robots,
+      a special Moon car and even tiny mirrors.
+      Their missions ended, but their stories did not.
+      Come and meet these amazing machines!
+    </p>
+
+    <div class="moon-hero-actions">
+      <a href="#moon-machines" class="moon-button">
+        Meet the Machines ↓
+      </a>
+
+      <a href="#moon-quiz" class="moon-button moon-button-outline">
+        Take the Moon Quiz ✦
+      </a>
+    </div>
+
+  </div>
+
+  <div class="moon-hero-art" aria-hidden="true">
+    <div class="moon-orbit"></div>
+    <div class="big-moon"></div>
+    <div class="moon-astronaut">👨‍🚀</div>
+    <span class="moon-spark one">✦</span>
+    <span class="moon-spark two">✧</span>
+    <span class="moon-spark three">✦</span>
+  </div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="moon-intro">
+
+  <span class="moon-label">✨ A JOURNEY THROUGH HISTORY</span>
+
+  <h2>Every Machine Has a <span>Story</span></h2>
+
+  <p>
+    The Moon is not just a quiet world covered in dust.
+    It is also a museum of human exploration!
+    Some machines helped astronauts land safely.
+    Others explored the ground, carried people across the surface,
+    or helped scientists measure the distance to Earth.
+    Let's discover what each one did.
+  </p>
+
+</section>
+
+<!-- QUICK STATS -->
+
+<section class="moon-stat-strip">
+
+  <div class="moon-stat">
+    <strong>1969</strong>
+    <span>First humans walked on the Moon</span>
+  </div>
+
+  <div class="moon-stat">
+    <strong>4</strong>
+    <span>Moon machines to discover here</span>
+  </div>
+
+  <div class="moon-stat">
+    <strong>50+</strong>
+    <span>Years of lunar science and discoveries</span>
+  </div>
+
+</section>
+
+<!-- MACHINE SECTION -->
+
+<section id="moon-machines">
+
+  <div class="moon-section-title">
+    <span class="moon-label">🛰️ THE LUNAR COLLECTION</span>
+    <h2>Meet Our <span>Moon Machines</span></h2>
+    <p>
+      Look at each machine, open its story, watch its video
+      and discover why it was important.
+    </p>
+  </div>
+
+  <div class="moon-machines">
+
+    <!-- MACHINE 1: EAGLE -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/apollo-lunar-module.jpg"
+            alt="Apollo Lunar Module on the Moon"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">APOLLO 11 · 1969</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MOON MACHINE 01</span>
+
+          <h3>🚀 Eagle Lunar Module</h3>
+
+          <p>
+            Meet Eagle, the spacecraft that carried the first
+            astronauts down to the Moon's surface.
+            It was their special ride from lunar orbit to the ground!
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1969</span>
+            <span>👨‍🚀 Apollo 11</span>
+            <span>🌕 First Moon Landing</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Eagle's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF EAGLE</strong>
+          <p>
+            Imagine you are travelling through space.
+            Earth looks like a tiny blue marble behind you.
+            Ahead, the Moon is getting bigger and bigger.
+            You are about to make history!
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌍 A Very Important Journey</h4>
+
+          <p>
+            In July 1969, NASA sent the Apollo 11 mission
+            to the Moon. Three astronauts travelled together:
+            Neil Armstrong, Buzz Aldrin and Michael Collins.
+          </p>
+
+          <p>
+            Their spacecraft had two important parts.
+            The Command Module, named Columbia, carried
+            Michael Collins around the Moon.
+            The Lunar Module, named Eagle, was the part
+            designed to land on the lunar surface.
+          </p>
+
+          <p>
+            When the spacecraft reached lunar orbit,
+            Armstrong and Aldrin climbed into Eagle.
+            They separated from Columbia and began
+            their careful descent toward the Moon.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🛬 Eagle Touches the Moon</h4>
+
+          <p>
+            Landing was not easy. The Moon's surface was
+            covered with rocks and craters.
+            Armstrong had to guide Eagle toward a safer
+            landing place.
+          </p>
+
+          <p>
+            On July 20, 1969, Eagle landed in the Sea of Tranquility.
+            The astronauts had reached another world!
+            Armstrong stepped outside first, followed by Aldrin.
+          </p>
+
+          <p>
+            They collected Moon rocks, took photographs,
+            set up experiments and explored the area around
+            their landing site.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>👋 What Happened to Eagle?</h4>
+
+          <p>
+            Eagle had two sections. Its lower descent stage
+            stayed on the Moon and acted like a landing platform.
+            Its upper ascent stage carried Armstrong and Aldrin
+            back up to lunar orbit.
+          </p>
+
+          <p>
+            They reunited with Michael Collins in Columbia
+            and travelled back to Earth.
+            The lower part of Eagle remained at the Apollo 11
+            landing site.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Eagle helped humans make their first landing
+          on another world. Its mission changed space exploration forever!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>MISSION</span>
+            <strong>Apollo 11</strong>
+          </div>
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>July 20, 1969</strong>
+          </div>
+          <div class="story-fact">
+            <span>LANDING PLACE</span>
+            <strong>Sea of Tranquility</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch the Real Moon Landing</h4>
+          <p>
+            Watch NASA's original Apollo 11 landing footage.
+            See the historic moment when Eagle reached the Moon.
+          </p>
+
+          <iframe
+            class="video-frame"
+            src="https://www.youtube-nocookie.com/embed/nOcDftgR5UQ"
+            title="NASA Apollo 11 Moon Landing"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+          <div class="video-caption">
+            Video: NASA · Apollo 11: Landing on the Moon
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://www.nasa.gov/the-apollo-program/"
+             target="_blank" rel="noopener">
+            Apollo Program →
+          </a>
+          <a href="https://www.nasa.gov/specials/apollo50th/videos.html"
+             target="_blank" rel="noopener">
+            Apollo Videos →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- MACHINE 2: SURVEYOR 3 -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/surveyor-3.jpg"
+            alt="Surveyor 3 robotic spacecraft on the Moon"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">SURVEYOR PROGRAM · 1967</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MOON MACHINE 02</span>
+
+          <h3>🤖 Surveyor 3</h3>
+
+          <p>
+            A robotic visitor that arrived before astronauts.
+            Surveyor 3 studied the Moon's surface and sent
+            thousands of pictures back to Earth.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1967</span>
+            <span>🤖 Robotic Lander</span>
+            <span>📷 Moon Science</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Surveyor's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF SURVEYOR 3</strong>
+          <p>
+            Before sending people to a new place,
+            wouldn't you want to check if it is safe?
+            NASA scientists wanted to do exactly that
+            before landing astronauts on the Moon.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🤖 A Robot Goes First</h4>
+
+          <p>
+            In 1967, NASA sent a robotic spacecraft called
+            Surveyor 3 to the Moon.
+            It did not need an astronaut to control it
+            from inside. It was designed to work by itself
+            after landing.
+          </p>
+
+          <p>
+            Surveyor 3 reached the Moon on April 20, 1967.
+            It landed in a crater called Mare Cognitum.
+            Its job was to help scientists understand
+            what the lunar surface was like.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>📷 Its Special Tools</h4>
+
+          <p>
+            Surveyor 3 carried a television camera.
+            The camera took pictures of the strange
+            grey landscape and sent them back to Earth.
+          </p>
+
+          <p>
+            It also had a small mechanical scoop.
+            The scoop could dig and move some lunar soil.
+            Scientists studied how the soil behaved
+            when the scoop touched it.
+          </p>
+
+          <p>
+            This information helped engineers understand
+            the ground where future spacecraft might land.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>👨‍🚀 A Surprise Visitor: Apollo 12</h4>
+
+          <p>
+            Surveyor 3 had been sitting on the Moon
+            for more than two years when another mission arrived.
+            In November 1969, Apollo 12 astronauts
+            Pete Conrad and Alan Bean landed nearby.
+          </p>
+
+          <p>
+            They walked over to Surveyor 3 and examined it.
+            They removed its television camera and some other
+            parts and brought them back to Earth.
+          </p>
+
+          <p>
+            Scientists studied those parts to learn how
+            being on the Moon for a long time had affected them.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          Surveyor 3 was visited by real astronauts!
+          It helped NASA prepare for human exploration
+          and became part of the Apollo 12 story.
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>LANDING DATE</span>
+            <strong>April 20, 1967</strong>
+          </div>
+          <div class="story-fact">
+            <span>MISSION TYPE</span>
+            <strong>Robotic Lander</strong>
+          </div>
+          <div class="story-fact">
+            <span>VISITED BY</span>
+            <strong>Apollo 12</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch Surveyor 3 Land</h4>
+          <p>
+            This NASA Jet Propulsion Laboratory video
+            shows Surveyor 3 travelling to the Moon
+            and making its landing.
+          </p>
+
+          <video class="video-file" controls preload="metadata">
+            <source
+              src="https://d2pn8kiwq2w21t.cloudfront.net/media/videossurveyorVideo-surveyor-3-lands-020530.m4v"
+              type="video/mp4">
+            Your browser does not support this video.
+          </video>
+
+          <div class="video-caption">
+            Video: NASA Jet Propulsion Laboratory · Surveyor 3 Lands on Moon
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA JPL</strong>
+          <a href="https://www.jpl.nasa.gov/videos/surveyor-3-lands-on-moon/"
+             target="_blank" rel="noopener">
+            Surveyor 3 Landing Video →
+          </a>
+          <a href="https://www.jpl.nasa.gov/videos/surveyor-3-launches/"
+             target="_blank" rel="noopener">
+            Surveyor 3 Launch →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- MACHINE 3: LUNAR ROVER -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/lunar-roving-vehicle.jpg"
+            alt="Apollo Lunar Roving Vehicle on the Moon"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">APOLLO 15 · 1971</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MOON MACHINE 03</span>
+
+          <h3>🚙 Lunar Roving Vehicle</h3>
+
+          <p>
+            What if astronauts needed to travel farther
+            across the Moon? They needed a car!
+            Meet the special electric vehicle built
+            to drive on the lunar surface.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1971</span>
+            <span>🔋 Electric Vehicle</span>
+            <span>👨‍🚀 Two Astronauts</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Moon Rover's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF THE MOON CAR</strong>
+          <p>
+            Imagine exploring a giant desert.
+            There are rocks everywhere, no roads,
+            and your spacesuit makes walking difficult.
+            Wouldn't a little car be helpful?
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🚙 Why Did NASA Need a Moon Car?</h4>
+
+          <p>
+            During the early Moon missions, astronauts
+            mostly walked near their landing spacecraft.
+            But scientists wanted them to explore much
+            larger areas and collect more interesting rocks.
+          </p>
+
+          <p>
+            NASA developed a special vehicle called
+            the Lunar Roving Vehicle, or LRV.
+            It was not an ordinary car.
+            It was designed to work in the Moon's
+            low gravity and airless environment.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🔋 How Did It Work?</h4>
+
+          <p>
+            The Moon Rover had four wheels and was powered
+            by batteries. It had two seats, a steering system
+            and special equipment to help astronauts
+            navigate across the surface.
+          </p>
+
+          <p>
+            It could carry two astronauts, their spacesuits,
+            tools and collected Moon samples.
+            The astronauts controlled it while wearing
+            their bulky spacesuits.
+          </p>
+
+          <p>
+            The rover was folded up and carried on the
+            Lunar Module during the journey.
+            Once the astronauts landed, they unfolded it
+            and prepared it for driving.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌕 Three Missions, One Amazing Car</h4>
+
+          <p>
+            The Lunar Roving Vehicle was used on Apollo 15,
+            Apollo 16 and Apollo 17.
+            It helped astronauts travel farther from
+            their landing sites and explore new places.
+          </p>
+
+          <p>
+            They used it to visit interesting geological
+            locations, take photographs and collect Moon rocks.
+            Those samples helped scientists understand
+            how the Moon formed and changed.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>👋 Where Are the Moon Rovers Now?</h4>
+
+          <p>
+            The three Apollo rovers were left on the Moon
+            after their missions ended.
+            They are still at their respective landing sites.
+            Their journeys are over, but their discoveries
+            continue to help scientists.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          The Lunar Roving Vehicle was the first crewed
+          vehicle driven on the Moon. It helped astronauts
+          explore much more of the lunar landscape!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>FIRST USED</span>
+            <strong>Apollo 15 · 1971</strong>
+          </div>
+          <div class="story-fact">
+            <span>POWER</span>
+            <strong>Electric Batteries</strong>
+          </div>
+          <div class="story-fact">
+            <span>CREW</span>
+            <strong>Two Astronauts</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch the Moon Rover in Action</h4>
+          <p>
+            See historical footage of the Lunar Rover
+            travelling across the Moon during Apollo 15.
+          </p>
+
+          <iframe
+            class="video-frame"
+            src="https://www.youtube-nocookie.com/embed/J22hKd8SZp8"
+            title="Apollo 15 Lunar Rover on the Moon"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+          <div class="video-caption">
+            Archival NASA mission footage · Apollo 15 Rover
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real mission with NASA</strong>
+          <a href="https://www.nasa.gov/specials/apollo50th/videos.html"
+             target="_blank" rel="noopener">
+            Apollo Mission Videos →
+          </a>
+          <a href="https://www.nasa.gov/moonbase/lunar-terrain-vehicle/"
+             target="_blank" rel="noopener">
+            NASA Lunar Vehicle Information →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+    <!-- MACHINE 4: LASER REFLECTOR -->
+
+    <article class="moon-machine">
+
+      <div class="machine-main">
+
+        <div class="machine-photo-wrap">
+          <img
+            class="machine-photo"
+            src="../assets/images/lunar-laser-reflector.jpg"
+            alt="Apollo lunar laser retroreflector array"
+            loading="lazy"
+          >
+          <span class="machine-photo-tag">APOLLO EXPERIMENT · 1969</span>
+        </div>
+
+        <div class="machine-copy">
+
+          <span class="machine-index">MOON MACHINE 04</span>
+
+          <h3>🔦 Lunar Laser Reflector</h3>
+
+          <p>
+            This little device does not drive or fly.
+            It quietly reflects laser light back toward Earth,
+            helping scientists measure the distance to the Moon.
+          </p>
+
+          <div class="machine-meta">
+            <span>📅 1969</span>
+            <span>🔦 Science Experiment</span>
+            <span>🌍 Earth to Moon</span>
+          </div>
+
+          <button class="story-toggle" aria-expanded="false">
+            Open Laser Reflector's Story ↓
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="machine-story">
+
+        <div class="story-intro">
+          <strong>📖 THE STORY OF THE MOON MIRROR</strong>
+          <p>
+            Imagine shining a flashlight at a special mirror
+            far away. The light bounces back to you.
+            Now imagine doing that across the enormous
+            distance between Earth and the Moon!
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🔦 A Tiny Device with a Big Job</h4>
+
+          <p>
+            During the Apollo missions, astronauts placed
+            special devices on the Moon called
+            laser retroreflector arrays.
+          </p>
+
+          <p>
+            These devices look a little like a panel
+            filled with tiny glass corners.
+            They are not ordinary mirrors.
+            They are designed to send incoming laser light
+            back toward the direction it came from.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🌍 How Does It Talk to Earth?</h4>
+
+          <p>
+            Scientists on Earth send a short pulse of laser
+            light toward the Moon.
+            The light travels through space and reaches
+            the reflector.
+          </p>
+
+          <p>
+            The tiny reflectors send some of that light
+            back toward Earth. Special telescopes detect
+            the returning light.
+          </p>
+
+          <p>
+            Scientists measure how long the journey took.
+            Because they know the speed of light,
+            they can calculate the distance between
+            Earth and the Moon very accurately.
+          </p>
+        </div>
+
+        <div class="story-block">
+          <h4>🧪 What Have Scientists Learned?</h4>
+
+          <p>
+            Lunar laser ranging has helped scientists
+            study the Moon's orbit, rotation and movement.
+            It has also helped researchers understand
+            how Earth and the Moon affect each other.
+          </p>
+
+          <p>
+            The Moon is slowly moving away from Earth.
+            Measurements show that it moves away by
+            about 3.8 centimetres each year.
+            Laser experiments help scientists measure
+            this tiny change across a huge distance.
+          </p>
+        </div>
+
+        <div class="story-highlight">
+          <strong>✨ Amazing Discovery</strong><br>
+          The reflectors left by Apollo astronauts
+          have supported scientific measurements for decades.
+          A small device can help answer very big questions!
+        </div>
+
+        <div class="story-facts">
+          <div class="story-fact">
+            <span>DEVICE</span>
+            <strong>Retroreflector Array</strong>
+          </div>
+          <div class="story-fact">
+            <span>USED FOR</span>
+            <strong>Laser Distance Measurement</strong>
+          </div>
+          <div class="story-fact">
+            <span>SCIENTISTS STUDY</span>
+            <strong>Moon's Orbit and Motion</strong>
+          </div>
+        </div>
+
+        <div class="machine-video">
+          <h4>🎬 Watch a Laser Science Experiment</h4>
+          <p>
+            Learn how scientists use laser light and
+            reflectors to study objects in space.
+          </p>
+
+          <iframe
+            class="video-frame"
+            src="https://www.youtube-nocookie.com/embed/RMLGkrpxaSQ"
+            title="Lunar Laser Ranging and the Moon Reflector"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+
+          <div class="video-caption">
+            Educational video: Lunar Laser Ranging
+          </div>
+        </div>
+
+        <div class="nasa-source">
+          <strong>🔭 Explore the real science with NASA</strong>
+          <a href="https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+             target="_blank" rel="noopener">
+            Laser Beams Between Earth and Moon →
+          </a>
+          <a href="https://data.nasa.gov/dataset/cddis-llr-data"
+             target="_blank" rel="noopener">
+            NASA Lunar Laser Ranging Data →
+          </a>
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+</section>
+
+<!-- MOON FACTS -->
+
+<section class="moon-facts">
+
+  <div class="moon-section-title">
+    <span class="moon-label">🌙 QUICK DISCOVERIES</span>
+    <h2>Little <span>Moon Facts</span></h2>
+    <p>Here are a few more things every Moon explorer should know!</p>
+  </div>
+
+  <div class="moon-facts-grid">
+
+    <div class="moon-fact-card">
+      <div class="fact-icon">👣</div>
+      <h3>Footprints Stay</h3>
+      <p>
+        The Moon has almost no atmosphere, so wind and rain
+        do not wash away astronaut footprints.
+      </p>
+    </div>
+
+    <div class="moon-fact-card">
+      <div class="fact-icon">🌑</div>
+      <h3>No Air to Breathe</h3>
+      <p>
+        The Moon has no breathable atmosphere.
+        Astronauts need spacesuits to stay safe.
+      </p>
+    </div>
+
+    <div class="moon-fact-card">
+      <div class="fact-icon">🌍</div>
+      <h3>Earth's Neighbour</h3>
+      <p>
+        The Moon is Earth's natural satellite.
+        It travels around our planet.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="moon-quiz" id="moon-quiz">
+
+  <div class="quiz-panel">
+
+    <div class="quiz-heading">
+      <div class="quiz-emoji">🧠🌕</div>
+      <h2>MOON EXPLORER QUIZ</h2>
+      <p>
+        You have met the machines. Now let's see
+        how much you remember!
+      </p>
+    </div>
+
+    <div id="quiz-game">
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+      </div>
+
+      <div class="quiz-count" id="quiz-count">
+        QUESTION 1 OF 5
+      </div>
+
+      <h3 class="quiz-question" id="quiz-question"></h3>
+
+      <div class="quiz-options" id="quiz-options"></div>
+
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+
+      <button class="quiz-next" id="quiz-next">
+        Next Question →
+      </button>
+
+    </div>
+
+    <div class="quiz-result" id="quiz-result">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <h3 id="result-title">Amazing Explorer!</h3>
+      <div class="quiz-score" id="quiz-score"></div>
+      <p id="result-message"></p>
+      <button class="quiz-restart" id="quiz-restart">
+        🔄 Play Again
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- NASA RESOURCES -->
+
+<section class="moon-resources">
+
+  <div class="moon-section-title">
+    <span class="moon-label">🔭 KEEP EXPLORING</span>
+    <h2>Discover More with <span>NASA</span></h2>
+    <p>
+      Want to see more real space pictures, videos and discoveries?
+      Visit these official NASA learning resources.
+    </p>
+  </div>
+
+  <div class="resource-grid">
+
+    <a class="resource-card"
+       href="https://images.nasa.gov/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">📸</div>
+      <h3>NASA Image Library</h3>
+      <p>Explore real photographs and videos from space missions.</p>
+      <span>Explore Images ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://www.nasa.gov/the-apollo-program/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🚀</div>
+      <h3>Apollo Missions</h3>
+      <p>Discover the missions that carried humans to the Moon.</p>
+      <span>Explore Apollo ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://science.nasa.gov/moon/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🌕</div>
+      <h3>NASA Moon Science</h3>
+      <p>Learn about the Moon, its surface and its secrets.</p>
+      <span>Explore the Moon ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://spaceplace.nasa.gov/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🎮</div>
+      <h3>NASA Space Place</h3>
+      <p>Fun space facts, activities and games for young explorers.</p>
+      <span>Play and Learn ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://www.nasa.gov/specials/apollo50th/videos.html"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">🎬</div>
+      <h3>Apollo Video Collection</h3>
+      <p>Watch historical videos from the Apollo missions.</p>
+      <span>Watch Videos ↗</span>
+    </a>
+
+    <a class="resource-card"
+       href="https://api.nasa.gov/"
+       target="_blank" rel="noopener">
+      <div class="resource-icon">💻</div>
+      <h3>NASA Open APIs</h3>
+      <p>Explore NASA's public data and tools for developers.</p>
+      <span>Explore APIs ↗</span>
+    </a>
+
+  </div>
+
+</section>
+
+<!-- NEXT ADVENTURE -->
+
+<section class="moon-next">
+
+  <div class="next-icon">🔴</div>
+
+  <h2>Ready for the Red Planet?</h2>
+
+  <p>
+    The Moon was just the beginning.
+    Let's travel to Mars and meet the brave robots
+    that explored another world!
+  </p>
+
+  <a href="mars.html" class="moon-button">
+    Explore Mars →
+  </a>
+
+</section>
+
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+
+  <div class="footer-top">
+
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="../index.html">
+        <span class="brand-mark">✦</span>
+        SPACE <span>ARCHIVE</span>
+      </a>
+
+      <p>
+        A universe of stories waiting to be discovered.
+        Learn, explore and remember the forgotten heroes of space.
+      </p>
+
+      <div class="social-dots">
+        <a href="https://www.nasa.gov/"
+           target="_blank" rel="noopener">N</a>
+
+        <a href="https://images.nasa.gov/"
+           target="_blank" rel="noopener">✦</a>
+
+        <a href="sources.html">↗</a>
+      </div>
+
+      <span class="footer-made">Made with curiosity 💜</span>
+    </div>
+
+    <div class="footer-links">
+      <h4>EXPLORE WORLDS</h4>
+      <a href="moon.html">The Moon</a>
+      <a href="mars.html">Mars</a>
+      <a href="deep-space.html">Deep Space</a>
+      <a href="explore.html">All Destinations</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>DISCOVER</h4>
+      <a href="stories.html">Mission Stories</a>
+      <a href="learn.html">Learning Zone</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="games.html">Space Games</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>SPACE ARCHIVE</h4>
+      <a href="ai-guide.html">AI Space Guide</a>
+      <a href="sources.html">Sources & Credits</a>
+      <a href="../index.html#destinations">About the project</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 SPACE ARCHIVE</span>
+    <span>Created for the NASA Space Apps Challenge</span>
+    <b>KEEP LOOKING UP! ✨</b>
+  </div>
+
+</footer>
+<!-- FLOATING SPACE BUDDY -->
+
+<a class="floating-guide"
+   href="ai-guide.html"
+   aria-label="Open Space Buddy">
+  💬 <span>Ask Space Buddy</span>
+</a>
+
+<!-- JAVASCRIPT -->
+
+<script src="../js/navigation.js" defer></script>
+<script src="../js/animations.js" defer></script>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menu-toggle");
+const mainNav = document.getElementById("main-nav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+  });
+
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+  });
+}
+
+/* MACHINE STORY ACCORDION */
+
+const storyButtons = document.querySelectorAll(".story-toggle");
+
+storyButtons.forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const machine = button.closest(".moon-machine");
+    const story = machine.querySelector(".machine-story");
+    const wasOpen = story.classList.contains("open");
+
+    document.querySelectorAll(".machine-story").forEach(item => {
+      item.classList.remove("open");
+    });
+
+    document.querySelectorAll(".story-toggle").forEach(btn => {
+      btn.textContent = "Open Story ↓";
+      btn.setAttribute("aria-expanded", "false");
+    });
+
+    if (!wasOpen) {
+      story.classList.add("open");
+      button.textContent = "Close Story ↑";
+      button.setAttribute("aria-expanded", "true");
+    }
+
+  });
+
+});
+
+/* MOON EXPLORER QUIZ */
+
+const moonQuestions = [
+  {
+    question: "What was the main job of Eagle Lunar Module?",
+    options: [
+      "Carry astronauts down to the Moon",
+      "Explore the planet Mars",
+      "Take pictures of Jupiter",
+      "Study Earth's oceans"
+    ],
+    answer: 0,
+    explanation:
+      "Correct! Eagle carried Neil Armstrong and Buzz Aldrin from lunar orbit down to the Moon's surface."
+  },
+
+  {
+    question: "What did Surveyor 3 use to study the Moon?",
+    options: [
+      "A rocket engine",
+      "A camera and a mechanical scoop",
+      "A space telescope",
+      "A pair of wheels"
+    ],
+    answer: 1,
+    explanation:
+      "That's right! Surveyor 3 used its camera and scoop to study the Moon's surface and soil."
+  },
+
+  {
+    question: "What was the Lunar Roving Vehicle?",
+    options: [
+      "A Moon car",
+      "A Moon house",
+      "A rocket",
+      "A satellite"
+    ],
+    answer: 0,
+    explanation:
+      "Yes! It was a battery-powered vehicle that helped astronauts travel across the Moon."
+  },
+
+  {
+    question: "What does a lunar laser reflector do?",
+    options: [
+      "Makes the Moon brighter",
+      "Takes photographs",
+      "Reflects laser light back toward its source",
+      "Moves astronauts around"
+    ],
+    answer: 2,
+    explanation:
+      "Amazing! Scientists measure the time taken by laser light to travel to the Moon and return."
+  },
+
+  {
+    question: "Which mission first landed humans on the Moon?",
+    options: [
+      "Apollo 11",
+      "Apollo 12",
+      "Apollo 15",
+      "Surveyor 3"
+    ],
+    answer: 0,
+    explanation:
+      "Fantastic! Apollo 11 made the first crewed Moon landing in July 1969."
+  }
+];
+
+let questionIndex = 0;
+let quizScore = 0;
+let hasAnswered = false;
+
+const quizGame = document.getElementById("quiz-game");
+const quizQuestion = document.getElementById("quiz-question");
+const quizCount = document.getElementById("quiz-count");
+const quizOptions = document.getElementById("quiz-options");
+const quizFeedback = document.getElementById("quiz-feedback");
+const quizNext = document.getElementById("quiz-next");
+const quizProgress = document.getElementById("quiz-progress-fill");
+const quizResult = document.getElementById("quiz-result");
+
+function renderQuestion() {
+
+  hasAnswered = false;
+
+  const current = moonQuestions[questionIndex];
+
+  quizCount.textContent =
+    `QUESTION ${questionIndex + 1} OF ${moonQuestions.length}`;
+
+  quizQuestion.textContent = current.question;
+
+  quizOptions.innerHTML = "";
+  quizFeedback.textContent = "";
+  quizFeedback.classList.remove("visible");
+  quizNext.classList.remove("visible");
+
+  quizProgress.style.width =
+    `${(questionIndex / moonQuestions.length) * 100}%`;
+
+  current.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "quiz-option";
+    button.textContent = option;
+
+    button.addEventListener("click", () => {
+      selectAnswer(index, button);
+    });
+
+    quizOptions.appendChild(button);
+
+  });
+
+}
+
+function selectAnswer(selectedIndex, selectedButton) {
+
+  if (hasAnswered) return;
+
+  hasAnswered = true;
+
+  const current = moonQuestions[questionIndex];
+  const allOptions = quizOptions.querySelectorAll(".quiz-option");
+
+  allOptions.forEach((button, index) => {
+
+    button.disabled = true;
+
+    if (index === current.answer) {
+      button.classList.add("correct");
+    }
+
+  });
+
+  if (selectedIndex === current.answer) {
+
+    quizScore++;
+
+    quizFeedback.innerHTML =
+      "🎉 <strong>Brilliant! Correct answer!</strong><br>" +
+      current.explanation;
+
+  } else {
+
+    selectedButton.classList.add("incorrect");
+
+    quizFeedback.innerHTML =
+      "💫 <strong>Good try! Let's learn something new.</strong><br>" +
+      current.explanation;
+
+  }
+
+  quizFeedback.classList.add("visible");
+
+  quizProgress.style.width =
+    `${((questionIndex + 1) / moonQuestions.length) * 100}%`;
+
+  quizNext.textContent =
+    questionIndex === moonQuestions.length - 1
+      ? "See My Score 🏆"
+      : "Next Question →";
+
+  quizNext.classList.add("visible");
+
+}
+
+function showQuizResult() {
+
+  quizGame.style.display = "none";
+  quizResult.classList.add("visible");
+
+  document.getElementById("quiz-score").textContent =
+    `Your Score: ${quizScore} / ${moonQuestions.length}`;
+
+  let icon;
+  let title;
+  let message;
+
+  if (quizScore === 5) {
+
+    icon = "🏆";
+    title = "Super Moon Explorer!";
+    message =
+      "Amazing! You remembered everything. " +
+      "You are now a true Moon mission expert!";
+
+  } else if (quizScore >= 3) {
+
+    icon = "🌟";
+    title = "Fantastic Explorer!";
+    message =
+      "You did a great job! Keep learning and " +
+      "discovering more space secrets.";
+
+  } else {
+
+    icon = "🚀";
+    title = "Keep Exploring!";
+    message =
+      "Every explorer starts somewhere. " +
+      "Read the stories again and try the quiz one more time!";
+
+  }
+
+  document.getElementById("result-icon").textContent = icon;
+  document.getElementById("result-title").textContent = title;
+  document.getElementById("result-message").textContent = message;
+
+}
+
+quizNext.addEventListener("click", () => {
+
+  if (!hasAnswered) return;
+
+  questionIndex++;
+
+  if (questionIndex < moonQuestions.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+
+});
+
+document.getElementById("quiz-restart").addEventListener("click", () => {
+
+  questionIndex = 0;
+  quizScore = 0;
+  hasAnswered = false;
+
+  quizResult.classList.remove("visible");
+  quizGame.style.display = "block";
+
+  renderQuestion();
+
+});
+
+renderQuestion();
+
+</script>
+
+</body>
+</html>
